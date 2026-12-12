@@ -504,6 +504,16 @@ function tickConexao4() {
         HiitsumoEstado3 = 161;
 
     } else if (HiitsumoEstado3 === 161) {
+        // Fundo em tela cheia: final-cidade.png
+        fundo.style.display = "flex";
+        fundoImg.src = "./src/img/final-cidade.png";
+        fundoImg.style.display = "flex";
+
+        // Hiitsumo "presente mas invisível": mantém a caixa de fala mais baixa
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "0";
+        hiitsumoInicial.style.visibility = "hidden";
+
         cabecaIntro.style.display = "none";
         digitarMensagemIntro("(Hiitsumo dá as costas pra você, escondendo a expressão em seu rosto.)", "falaHiitsumoIntro", "costas");
         HiitsumoEstado3 += 1;
@@ -689,6 +699,107 @@ function tickConexao4() {
         cabecaIntro.style.display = "flex";
         digitarMensagemIntro("Ela tá bem melhor agora? Né?", "falaHiitsumoIntro", "normal");
         HiitsumoEstado3 += 1;
-        // continua em "... sabe, {nome}, essa é minha maior invenção até agora..." (estado 219)
+    } else if (HiitsumoEstado3 === 219) {
+        digitarMensagemIntro(`... sabe, ${nomePlayer}, essa é minha maior invenção até agora. Meu pai dizia que isso seria a maior invenção da humanidade.`, "falaHiitsumoIntro", "normal");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 220) {
+        digitarMensagemIntro("Mas, tem umas ideias na minha cabeça já há bastante tempo, e eu nunca tive tempo de desenvolver.", "falaHiitsumoIntro", "coradaDedo");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 221) {
+        digitarMensagemIntro("Eu queria criar… confeccionar! Essa é a palavra certa! Eu queria confeccionar brinquedos", "falaHiitsumoIntro", "feliz");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 222) {
+        digitarMensagemIntro("Eu sei, eu sei que é muito infantil falando assim, mas eu tenho meus motivos.", "falaHiitsumoIntro", "coradaDedo");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 223) {
+        digitarMensagemIntro("Ninguém liga pra um monte de invenção inútil, mas se você dizer que são brinquedos e que vai empreender com isso, boom! Todo mundo diz que é uma ideia inovadora!", "falaHiitsumoIntro", "beicinho");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 224) {
+        digitarMensagemIntro("Mas sério, pensa comigo, as opções de invenções são infinitas! E o processo é muito divertido!", "falaHiitsumoIntro", "bracoEsticado");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 225) {
+        digitarMensagemIntro("Você pode fazer eles com madeira e usar um mecanismo tipo autômato com manivela! Ou fazer um carro que boia na água e que plana que nem um aviãozinho de papel! Ou uma metralhadora hiperrealista que atira água!", "falaHiitsumoIntro", "animada");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 226) {
+        digitarMensagemIntro("Os meus preferidos são os tipos robôs, programar o movimento deles e ainda poder personalizar o controle remoto para ficar combinando, é a coisinha mais lindinha do mundo!", "falaHiitsumoIntro", "bracoEsticado");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 227) {
+        digitarMensagemIntro("É o que eu acho, pelo menos…", "falaHiitsumoIntro", "normal");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 228) {
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"É bem legal."', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"Ainda me parece um pouco infantil."', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado3 = 229; tickConexao4(); };
+        opcB.onclick = () => { HiitsumoEstado3 = 231; tickConexao4(); };
+
+    } else if (HiitsumoEstado3 === 229) {
+        mensagem.style.display = "flex";
+        cabecaIntro.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("Eu sabia que você ia entender.", "falaHiitsumoIntro", "animada");
+        HiitsumoEstado3 = 230;
+
+    } else if (HiitsumoEstado3 === 230) {
+        digitarMensagemIntro("Depois eu te mostro meu caderno, tenho vários esboços das minhas ideias. Tá bom?", "falaHiitsumoIntro", "V");
+        HiitsumoEstado3 = 233; // pula a resposta da outra opção
+
+    } else if (HiitsumoEstado3 === 231) {
+        mensagem.style.display = "flex";
+        cabecaIntro.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("É o que meu pai dizia, o que a maior parte diz… ou querem dizer nas entrelinhas.", "falaHiitsumoIntro", "beicinho");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 232) {
+        digitarMensagemIntro("Mas é o que eu quero fazer, e eu vou te mostrar o quão legal minhas outras invenções podem ser!", "falaHiitsumoIntro", "feliz");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 233) {
+        digitarMensagemIntro("Sem mais delongas, temos uma coisa pra fazer, e eu acho que você também deve estar ansioso para isso…", "falaHiitsumoIntro", "normal");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 234) {
+        digitarMensagemIntro("Vamos para a última.", "falaHiitsumoIntro", "feliz");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 235) {
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Hiitsumo olhou para você com um brilho nos olhos e sorriu.)", "falaHiitsumoIntro");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 236) {
+        digitarMensagemIntro("(Mesmo que ela estivesse o tempo todo sorrindo, desta vez foi um pouco diferente.)", "falaHiitsumoIntro");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 237) {
+        digitarMensagemIntro("(Apenas você podia contemplar a sinceridade daquele sorriso.)", "falaHiitsumoIntro");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 238) {
+        digitarMensagemIntro("(Por um breve momento, o sorriso de Hiitsumo pareceu muito mais raro.)", "falaHiitsumoIntro");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 239) {
+        digitarMensagemIntro("(E vocês dois entraram na máquina do tempo, prontos para mais uma viagem.)", "falaHiitsumoIntro");
+        HiitsumoEstado3 += 1;
+
+    } else if (HiitsumoEstado3 === 240) {
+        // Passa o controle para o arquivo final-verdadeiro.js (mesmo esquema do boss4 → conexao4)
+        faseAtual = 5;
+        HiitsumoEstado2 = 0;
+        HiitsumoEstado4 = 1;
+        tickFinalVerdadeiro();
     }
 }

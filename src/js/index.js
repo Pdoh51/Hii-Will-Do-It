@@ -93,6 +93,8 @@ const antesEspaco = document.getElementById("antesEspaco");
 const duranteEspaco = document.getElementById("duranteEspaco");
 const resolucaoBoa = document.getElementById("resolucaoBoa");
 const resolucaoErrada = document.getElementById("resolucaoErrada");
+const aparicaoFinal = document.getElementById("aparicaoFinal");
+const duranteFinal = document.getElementById("duranteFinal");
 // ================================================================================================================
 // UTILITÁRIOS
 // ================================================================================================================
@@ -171,6 +173,7 @@ document.addEventListener("click", (e) => {
     if (faseAtual === 3 && HiitsumoEstado2 === 0) { tickConexao3(); return; }
     if (faseAtual === 3 && HiitsumoEstado2 > 0) { tickBoss4(); return; }
     if (faseAtual === 4 && HiitsumoEstado2 === 0) { tickConexao4(); return; }
+    if (faseAtual === 5 && HiitsumoEstado2 === 0) { tickFinalVerdadeiro(); return; }
 });
 
 
