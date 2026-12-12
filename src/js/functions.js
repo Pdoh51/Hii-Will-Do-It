@@ -114,6 +114,18 @@ const _INTRO_GIFS = {
     bracoEsticado: { cabFalando: "cabeca-braco-esticado-falando.gif", cabIdle: "cabeca-braco-esticado.gif", hFalando: "hiitsumo-frente-seria-falando.gif", hIdle: "hiitsumo-frente-seria.gif", salvarAudio: false },
     surpresaClassico: { cabFalando: "cabeca-surpresa-classico-falando.gif", cabIdle: "cabeca-surpresa-classico.gif", hFalando: "hiitsumo-surpresa-classico-falando.gif", hIdle: "hiitsumo-surpresa-classico.gif", salvarAudio: true },
     bracoMecanico: { cabFalando: "", cabIdle: "", hFalando: "braco-mecanico.png", hIdle: "braco-mecanico.png", salvarAudio: false },
+    angustiada: { cabFalando: "cabeca-angustiada-falando.gif", cabIdle: "cabeca-angustiada.gif", hFalando: "hiitsumo-angustiada-falando.gif", hIdle: "hiitsumo-angustiada.gif", salvarAudio: false },
+
+    sujaNormal: { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaAngustiada: { cabFalando: "cabeca-suja-angustiada-falando.gif", cabIdle: "cabeca-suja-angustiada.gif", hFalando: "hiitsumo-suja-angustiada-falando.gif", hIdle: "hiitsumo-suja-angustiada.gif", salvarAudio: false },
+    sujaChoque: { cabFalando: "cabeca-suja-choque-falando.gif", cabIdle: "cabeca-suja-choque.gif", hFalando: "hiitsumo-suja-choque-falando.gif", hIdle: "hiitsumo-suja-choque.gif", salvarAudio: false },
+    sujaBracosSoltos: { cabFalando: "cabeca-suja-choque-falando.gif", cabIdle: "cabeca-suja-choque.gif", hFalando: "hiitsumo-suja-choque-falando.gif", hIdle: "hiitsumo-suja-choque.gif", salvarAudio: false },
+    sujaSuspiro: { cabFalando: "cabeca-suja-suspiro-falando.png", cabIdle: "cabeca-suja-suspiro.gif", hFalando: "hiitsumo-suja-suspiro-falando.png", hIdle: "hiitsumo-suja-suspiro.gif", salvarAudio: false },
+    sujaRaiva: { cabFalando: "cabeca-suja-raiva-falando.gif", cabIdle: "cabeca-suja-raiva.gif", hFalando: "hiitsumo-suja-raiva-falando.gif", hIdle: "hiitsumo-suja-raiva.gif", salvarAudio: false },
+    sujaFranzida: { cabFalando: "cabeca-suja-franzida-falando.gif", cabIdle: "cabeca-suja-franzida.gif", hFalando: "hiitsumo-suja-franzida-falando.gif", hIdle: "hiitsumo-suja-franzida.gif", salvarAudio: false },
+    sujaChorando: { cabFalando: "cabeca-suja-chorando-falando.gif", cabIdle: "cabeca-suja-chorando.gif", hFalando: "hiitsumo-suja-chorando-falando.gif", hIdle: "hiitsumo-suja-chorando.gif", salvarAudio: false },
+    sujaTriste: { cabFalando: "cabeca-suja-triste-falando.gif", cabIdle: "cabeca-suja-triste.gif", hFalando: "hiitsumo-suja-triste-falando.gif", hIdle: "hiitsumo-suja-triste.gif", salvarAudio: false },
+    sujaRindo: { cabFalando: "cabeca-suja-rindo.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-rindo.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
 };
 
 function dispararAvancoDepoisDeDigitacao() {
