@@ -469,11 +469,13 @@ function tickFinalVerdadeiro() {
         digitarMensagemIntro("(E você anda, porque em algum lugar dentro do seu peito você sabia que tinha que ir.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
-    } else if (HiitsumoEstado4 === 86) {
-        // IMAGEM EM TELA CHEIA: maquina-identica.png
+        } else if (HiitsumoEstado4 === 86) {
         const maquinaLonge = document.getElementById("maquinaLonge");
         if (maquinaLonge) maquinaLonge.remove();
-        fundoImg.src = "./src/img/maquina-identica.png";
+
+        // IMAGEM EM TELA CHEIA (fundo): fundo-maquina.webp
+        fundo.style.display = "flex";
+        fundoImg.src = "./src/img/fundo-maquina.png";
         fundoImg.style.display = "flex";
 
         digitarMensagemIntro("(É uma máquina do tempo idêntica a de Hiitsumo.)", "falaHiitsumoIntro");
@@ -515,10 +517,11 @@ function tickFinalVerdadeiro() {
         digitarMensagemIntro("(Só lhe resta entrar na máquina e explorar.)", "falaHiitsumoIntro");
         HiitsumoEstado4 = 95; // pula a outra opção
 
-    } else if (HiitsumoEstado4 === 94) {
-        mensagem.style.display = "flex";
-        document.getElementById("opcoes").style.display = "none";
-        digitarMensagemIntro("(Você põe a mão na porta. Ela abre com o comando.)", "falaHiitsumoIntro");
+        } else if (HiitsumoEstado4 === 95) {
+        duranteFinal.loop = true;
+        duranteFinal.play();
+
+        digitarMensagemIntro("(É realmente a mesma máquina do tempo que você conhece.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 95) {
