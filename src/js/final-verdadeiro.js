@@ -538,6 +538,103 @@ function tickFinalVerdadeiro() {
     } else if (HiitsumoEstado4 === 96) {
         digitarMensagemIntro("(Você vê cinco medalhas, indo da 123º até a 127º edição, sendo a da 123º edição do primeiro lugar e todo o resto são medalhas de prata.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
-        // continua em "Tem um caderno aberto em cima da mesa." + imagem do diário (TELA) (estado 97)
+    } else if (HiitsumoEstado4 === 97) {
+        // IMAGEM EM TELA CHEIA (fundo): diario.webp
+        fundo.style.display = "flex";
+        fundoImg.src = "./src/img/diario.webp";
+        fundoImg.style.display = "flex";
+
+        digitarMensagemIntro("(Tem um caderno aberto em cima da mesa.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 98) {
+        digitarMensagemIntro("(Sem pensar muito, você se encontra lendo ele.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 99) {
+        // TEXTO DO DIÁRIO — caixa grande (70% da tela), fundo escurecido e desfocado
+        mensagem.style.display = "none";
+        abrirDiario();
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 100) {
+        fecharDiario();
+        // continua aqui (depois do diário)
     }
+}
+
+
+// ================================================================================================================
+// DIÁRIO — texto em tela grande (70% da tela) com filtro escuro + desfoque no fundo
+// ================================================================================================================
+
+const DIARIO_TEXTO = [
+    "18 de Julho de 2035",
+    "Nunca estivemos tão próximos! Sinceramente, eu devo muito muito muito mesmo pro meu pai, ele é um ótimo professor e um inventor ainda melhor, eu não conseguiria estar fazendo tanto sem ele. Eu ainda fico um pouco tensa quando vou mostrar minhas ideias pra ele, eu não quero que ele ache que eu não consiga pegar o ritmo. Mas eu sei que eu consigo!",
+    "Preciso criar um sensor de reconhecimento de terrenos pra máquina, tô pensando em pedir ajuda pro pessoal da minha sala, acho que posso fazer alguns amigos assim…",
+    "Mas meu foco ainda é a máquina do tempo! Eu posso fazer amigos depois, posso viajar depois e posso fazer o que eu quiser depois que terminar isso. Tenho o apoio total do meu pai pra isso agora, então vou aproveitar!",
+    "E já que eu não consigo dormir agora, acho que vou voltar pro sensor, parece uma boa pra mim."
+].join("\n\n");
+
+const DIARIO_ESPERA_MS = 2000; // pausa antes da fala começar
+
+function abrirDiario() {
+    if (document.getElementById("diarioOverlay")) return;
+
+    if (!document.getElementById("diarioEstilo")) {
+        const estilo = document.createElement("style");
+        estilo.id = "diarioEstilo";
+        estilo.textContent = `
+            #diarioOverlay {
+                position: fixed; inset: 0; z-index: 1000;
+                display: flex; align-items: center; justify-content: center;
+                background: rgba(0, 0, 0, 0.55);
+                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(5px);
+                opacity: 0; transition: opacity 1s ease;
+            }
+            #diarioOverlay.visivel { opacity: 1; }
+            #diarioCaixa {
+                width: 70vw; height: 70vh; box-sizing: border-box;
+                padding: 4vh 4vw; overflow-y: auto;
+                background: rgba(0, 0, 0, 0.75);
+                border: 3px solid #fff; border-radius: 12px;
+                color: #fff; font-family: inherit;
+                font-size: clamp(16px, 2.2vh, 30px); line-height: 1.6;
+            }
+            #textoDiario { white-space: pre-wrap; }
+        `;
+        document.head.appendChild(estilo);
+    }
+
+    const overlay = document.createElement("div");
+    overlay.id = "diarioOverlay";
+    const caixa = document.createElement("div");
+    caixa.id = "diarioCaixa";
+    const texto = document.createElement("div");
+    texto.id = "textoDiario";
+    caixa.appendChild(texto);
+    overlay.appendChild(caixa);
+    document.body.appendChild(overlay);
+
+    // Durante a espera, cliques não avançam a história
+    window.diarioAguardando = true;
+    overlay.addEventListener("click", (e) => {
+        if (window.diarioAguardando) e.stopPropagation();
+    });
+
+    requestAnimationFrame(() => overlay.classList.add("visivel"));
+
+    setTimeout(() => {
+        window.diarioAguardando = false;
+        digitarMensagemIntro(DIARIO_TEXTO, "textoDiario", "normal", 25);
+    }, DIARIO_ESPERA_MS);
+}
+
+function fecharDiario() {
+    const overlay = document.getElementById("diarioOverlay");
+    if (!overlay) return;
+    window.diarioAguardando = false;
+    overlay.classList.remove("visivel");
+    setTimeout(() => overlay.remove(), 1000);
 }
