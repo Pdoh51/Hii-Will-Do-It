@@ -103,7 +103,7 @@ function iniciarIntro() {
             mensagem.style.display        = "flex";
             cabecaIntro.style.display     = "block";
             mensagem.style.maxWidth       = "750px";
-            digitarMensagemIntro(`Pra resumir o que está acontecendo: eutenhoumamáquinadotempoquenãofuncionamuitobemequandoeutenteiusarelaváriaspeçascaíramemépocaselugaresdiferentesentãoeuestoutentandoresgatarelaspraconsertaramáquinaevoltarpraminhacasasóqueeladevetertepuxadoproraiodedistorçãotemporalporacidenteentendeu?`, "falaHiitsumoIntro", "intro");
+            digitarMensagemIntro(`Pra resumir o que está acontecendo: eutenhoumamáquinadotempoquenãofuncionamuitobemequando eutenteiusarelaváriaspeçascaíramemépocaselugares diferentesentãoeuestoutentandoresgatarelaspra consertaramáquinaevoltarpraminhacasasóqueeladeve tertepuxadoproraiodedistorçãotemporalporacidenteentendeu?`, "falaHiitsumoIntro", "intro");
             HiitsumoEstado += 1;
 
         } else if (HiitsumoEstado === 15) {
