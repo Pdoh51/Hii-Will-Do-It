@@ -436,7 +436,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 79) {
-        digitar_Mensagem(`IYACK Y ZOACK!!!`, "falaHiitsumo", "chapeuMagia");
+        digitar_Mensagem(`JYAUL Y ZOACL!!!`, "falaHiitsumo", "chapeuMagia");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 80) {
