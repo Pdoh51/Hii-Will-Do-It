@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 1, estado2: 1, estado3: 0 }; // fase 1 + estado2 0 + estado3 0 = começa no Boss 2, na 1ª fala
+const TESTE = { ativo: true, fase: 2, estado2: 0, estado3: 0 };
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -253,6 +253,7 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             mensagem1.style.display = "none";
             mensagem2.style.display = "none";
             if (faseAtual === 1) setTimeout(tickBoss2Pre, 1000); // 1ª fala: "(Vocês estão num lugar escuro de novo.)"
+            if (faseAtual === 2) setTimeout(tickConexao2, 1000); // 1ª fala da conexão 2: "(A máquina aparece na frente de vocês dois.)"
         } else if (faseAtual === 2 && HiitsumoEstado2 > 0) {
             // Boss 3 — tela de boss
             mensagem1.style.display = "flex";

@@ -23,6 +23,7 @@ function tickBoss2Pre() {
     if (HiitsumoEstado2 !== 0) return;
     if (HiitsumoEstado2 === 0) {
         if (HiitsumoEstado3 === 0) {
+            somFundo.pause();
             cabecaIntro.style.display = "none";
             hiitsumoInicial.style.display = "none";
             digitarMensagemIntro("(Vocês estão num lugar escuro de novo.)", "falaHiitsumoIntro", "paradaFeliz");
@@ -1368,7 +1369,6 @@ function tickBoss2() {
 
     } else if (HiitsumoEstado2 === 223) {
         trocarMusicaShow(posResolucaoShow); 
-        somFundo.pause();
         
         // monta a tela e digita — a troca de fase só acontece no próximo clique (224)
         cabeca1.style.display = "none";
