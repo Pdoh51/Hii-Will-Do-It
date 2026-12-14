@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 2, estado2: 0, estado3: 0 };
+const TESTE = { ativo: true, fase: 3, estado2: 0, estado3: 0 };
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -98,6 +98,11 @@ const resolucaoBoa = document.getElementById("resolucaoBoa");
 const resolucaoErrada = document.getElementById("resolucaoErrada");
 const aparicaoFinal = document.getElementById("aparicaoFinal");
 const duranteFinal = document.getElementById("duranteFinal");
+const antesAparicaoDinossauro = document.getElementById("antesAparicaoDinossauro");
+const antesDinossauro = document.getElementById("antesDinossauro");
+const duranteDinossauro = document.getElementById("duranteDinossauro");
+const depoisDinossauro = document.getElementById("depoisDinossauro");
+const depoisChinesaDinossauro = document.getElementById("depoisChinesaDinossauro");
 // ================================================================================================================
 // UTILITÁRIOS
 // ================================================================================================================
@@ -242,8 +247,8 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             mensagem2.style.display = "flex";
             cabeca1.style.display = "none";
             bossImg.style.display = "flex";
-        } else if ((faseAtual === 1 || faseAtual === 2) && HiitsumoEstado2 === 0) {
-            // Pré-boss 2 / Conexão 2 — tela de intro (fundo + introducao)
+        } else if ((faseAtual === 1 || faseAtual === 2 || faseAtual === 3) && HiitsumoEstado2 === 0) {
+            // Pré-boss 2 / Conexão 2 / Conexão 3 — tela de intro (fundo + introducao)
             fundo.style.display = "flex";
             introducao.style.display = "flex";
             mensagem.style.display = "flex";
@@ -254,6 +259,7 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             mensagem2.style.display = "none";
             if (faseAtual === 1) setTimeout(tickBoss2Pre, 1000); // 1ª fala: "(Vocês estão num lugar escuro de novo.)"
             if (faseAtual === 2) setTimeout(tickConexao2, 1000); // 1ª fala da conexão 2: "(A máquina aparece na frente de vocês dois.)"
+            if (faseAtual === 3) setTimeout(tickConexao3, 1000); // 1ª fala da conexão 3: "(Em seguida, entrou na máquina do tempo e ligou.)"
         } else if (faseAtual === 2 && HiitsumoEstado2 > 0) {
             // Boss 3 — tela de boss
             mensagem1.style.display = "flex";

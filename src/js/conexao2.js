@@ -4,6 +4,19 @@
 // ================================================================================================================
 
 function iniciarConexao2() { /* chamada após boss2 estado 223 */ }
+// ── Controle das músicas do dinossauro ─────────────────────────────────────
+// Só uma toca por vez. Se a faixa pedida já está tocando, NÃO reinicia.
+const VOLUME_DINO = 0.05;
+function trocarMusicaDino(nova) {
+    [antesAparicaoDinossauro, antesDinossauro, duranteDinossauro, depoisDinossauro, depoisChinesaDinossauro].forEach(f => {
+        if (f && f !== nova) { f.pause(); f.currentTime = 0; }
+    });
+    if (!nova) return;
+    nova.loop = true;
+    nova.volume = VOLUME_DINO;
+    if (nova.paused) nova.play().catch(() => { }); // o catch evita erro no console enquanto o durante-dinossauro.mp3 não existe
+}
+function pararMusicasDino() { trocarMusicaDino(null); }
 
 // Chamado ao clicar numa opção: soma o incremento, esconde as opções e já avança a fala.
 // (O listener global de clique ignora cliques dentro de #opcoes, então sem isso o estado
@@ -19,16 +32,16 @@ function opcaoConexao2(incremento) {
 // Garante que as opções recebam o clique (a máquina "carregar" não pode ficar por cima)
 function prepararOpcoesConexao2() {
     carregar.style.pointerEvents = "none";
-    opcoes.style.pointerEvents   = "auto";
-    opcA.style.pointerEvents     = "auto";
-    opcB.style.pointerEvents     = "auto";
+    opcoes.style.pointerEvents = "auto";
+    opcA.style.pointerEvents = "auto";
+    opcB.style.pointerEvents = "auto";
 }
 
 function tickConexao2() {
     if (HiitsumoEstado3 === 0) {
-        cabecaIntro.style.display     = "none";
-        carregar.style.display        = "flex";
-        maquina.src                   = "./src/img/maquina-tempo2.gif";
+        cabecaIntro.style.display = "none";
+        carregar.style.display = "flex";
+        maquina.src = "./src/img/maquina-tempo2.gif";
         aparecerMaquina();
         hiitsumoInicial.style.display = "flex";
         hiitsumoInicial.style.opacity = "0";
@@ -37,25 +50,25 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 1) {
-        hiitsumoInicial.style.opacity    = "1";
+        hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
-        cabecaIntro.style.display        = "flex";
+        cabecaIntro.style.display = "flex";
         digitarMensagemIntro("Quer um pouco de refri?", "falaHiitsumoIntro", "refri");
         HiitsumoEstado3 += 1; // apagar depois (colocar 1)
 
     } else if (HiitsumoEstado3 === 2) {
         mensagem.style.display = "none";
-        opcoes.style.display   = "block"; prepararOpcoesConexao2();
+        opcoes.style.display = "block"; prepararOpcoesConexao2();
 
-        opcA.style.display = "block"; digitarOpcao('"Tô bem."',  "opcaoA");
+        opcA.style.display = "block"; digitarOpcao('"Tô bem."', "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Aceito."', "opcaoB");
-        
+
         opcA.onclick = () => { opcaoConexao2(1); };
         opcB.onclick = () => { opcaoConexao2(13); };
 
     } else if (HiitsumoEstado3 === 3) {
         mensagem.style.display = "flex";
-        opcoes.style.display   = "none";
+        opcoes.style.display = "none";
         digitarMensagemIntro("Em algum momento você vai ter que tomar pelo menos um copo. Não consigo tomar tudo sozinha.", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -73,15 +86,15 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 7) {
         mensagem.style.display = "none";
-        opcoes.style.display   = "block"; prepararOpcoesConexao2();
-        opcA.style.display = "block"; digitarOpcao('"Sim."',          "opcaoA");
+        opcoes.style.display = "block"; prepararOpcoesConexao2();
+        opcA.style.display = "block"; digitarOpcao('"Sim."', "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Aceito o refri."', "opcaoB");
         opcA.onclick = () => { opcaoConexao2(4); };
         opcB.onclick = () => { opcaoConexao2(1); };
 
     } else if (HiitsumoEstado3 === 8) {
         mensagem.style.display = "flex";
-        opcoes.style.display   = "none";
+        opcoes.style.display = "none";
         digitarMensagemIntro("Me dá a engrenagem e pode aproveitar seu refri, vou arrumando as coisas aqui.", "falaHiitsumoIntro", "refri");
         HiitsumoEstado3 += 1;
 
@@ -96,7 +109,7 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 11) {
         mensagem.style.display = "flex";
-        opcoes.style.display   = "none";
+        opcoes.style.display = "none";
         digitarMensagemIntro("Bom, entendo. Também não quero nada agora. Vou deixar ele em algum canto.", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -115,7 +128,7 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 15) {
         mensagem.style.display = "flex";
-        opcoes.style.display   = "none";
+        opcoes.style.display = "none";
         digitarMensagemIntro("Que ótimo, deixa eu colocar num copo pra você.", "falaHiitsumoIntro", "refri");
         HiitsumoEstado3 += 1;
 
@@ -146,8 +159,8 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 22) {
-        mensagem.style.display    = "flex";
-        opcoes.style.display      = "none";
+        mensagem.style.display = "flex";
+        opcoes.style.display = "none";
         cabecaIntro.style.display = "none";
         digitarMensagemIntro("(Hiitsumo encaixa as engrenagens de volta no lugar, tanto a primeira quanto a segunda.)", "falaHiitsumoIntro", "paradaFeliz");
         HiitsumoEstado3 += 1;
@@ -188,6 +201,7 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 31) {
+        pararMusicasShow(); // PDF: "(Música para)" quando algo ruim acontece
         cabecaIntro.style.display = "none";
         mensagem.classList.add("tremer");
         carregar.classList.add("tremer");
@@ -265,7 +279,7 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 47) {
         hiitsumoInicial.style.display = "flex";
-        cabecaIntro.style.display     = "flex";
+        cabecaIntro.style.display = "flex";
         digitarMensagemIntro("Ai… Que droga…", "falaHiitsumoIntro", "raiva");
         HiitsumoEstado3 += 1;
 
@@ -275,9 +289,9 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 49) {
         mensagem.style.display = "none";
-        opcoes.style.display   = "block"; prepararOpcoesConexao2();
+        opcoes.style.display = "block"; prepararOpcoesConexao2();
 
-        opcA.style.display = "block"; digitarOpcao('"Você está bem?"',       "opcaoA");
+        opcA.style.display = "block"; digitarOpcao('"Você está bem?"', "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Por que ela está assim?"', "opcaoB");
 
         opcA.onclick = () => { opcaoConexao2(1); };
@@ -285,7 +299,7 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 50) {
         mensagem.style.display = "flex";
-        opcoes.style.display   = "none";
+        opcoes.style.display = "none";
         digitarMensagemIntro("Estou… estou bem sim…", "falaHiitsumoIntro", "triste");
         HiitsumoEstado3 += 1;
 
@@ -303,7 +317,7 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 54) {
         mensagem.style.display = "none";
-        opcoes.style.display   = "block"; prepararOpcoesConexao2();
+        opcoes.style.display = "block"; prepararOpcoesConexao2();
         opcA.style.display = "block"; digitarOpcao('"Sim."', "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Não."', "opcaoB");
         opcA.onclick = () => { opcaoConexao2(1); };
@@ -311,19 +325,19 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 55) {
         mensagem.style.display = "flex";
-        opcoes.style.display   = "none";
+        opcoes.style.display = "none";
         digitarMensagemIntro("Entendo. Que bom…", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 2;
 
     } else if (HiitsumoEstado3 === 56) {
         mensagem.style.display = "flex";
-        opcoes.style.display   = "none";
+        opcoes.style.display = "none";
         digitarMensagemIntro("Nós vamos ficar bem, não se preocupa, tá certo?", "falaHiitsumoIntro", "empatica");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 57) {
         mensagem.style.display = "flex";
-        opcoes.style.display   = "none";
+        opcoes.style.display = "none";
         digitarMensagemIntro("Bem, nossa situação…", "falaHiitsumoIntro", "seria");
         HiitsumoEstado3 += 1;
 
@@ -364,7 +378,7 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 67) {
-        cabecaIntro.style.display     = "none";
+        cabecaIntro.style.display = "none";
         hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Você coloca a mão na maçaneta.)", "falaHiitsumoIntro", "paradaFeliz");
         HiitsumoEstado3 += 1;
@@ -374,6 +388,7 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 69) {
+        trocarMusicaDino(antesAparicaoDinossauro);
         digitarMensagemIntro("(E você é bem vindo com um matagal imenso.)", "falaHiitsumoIntro", "paradaFeliz");
         HiitsumoEstado3 += 1;
 
@@ -387,7 +402,7 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 72) {
         hiitsumoInicial.style.display = "flex";
-        cabecaIntro.style.display     = "flex";
+        cabecaIntro.style.display = "flex";
         digitarMensagemIntro("Hahahaha você só pode estar de brincadeira comigo.", "falaHiitsumoIntro", "rindo");
         HiitsumoEstado3 += 1;
 
@@ -440,24 +455,24 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 84) {
         cabecaIntro.style.display = "none";
-        bossImg.src               = "./src/img/boss2.gif";
+        bossImg.src = "./src/img/boss2.gif";
         digitarMensagemIntro("(Algo está se movendo nas folhas, e muito mais perto do que vocês esperavam.)", "falaHiitsumoIntro", "surpresaParada");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 85) {
         // Transição para Boss 3
-        mensagem.style.display              = "none";
-        fundo.style.display                 = "none";
-        introducao.style.pointerEvents      = "none";
-        mensagem2.style.pointerEvents       = "auto";
-        mensagem2.style.display             = "none";
-        mensagem2.style.maxWidth            = "600px";
-        mensagem1.style.display             = "flex";
-        hiitsumoInicial.style.display       = "none";
-        cabeca1.style.display               = "flex";
-        bossImg.style.display               = "flex";
-        bossImg.src                         = "./src/img/boss2.gif";
-        Hiitsumo.src                        = "./src/img/hiitsumo-surpresa.gif";
+        mensagem.style.display = "none";
+        fundo.style.display = "none";
+        introducao.style.pointerEvents = "none";
+        mensagem2.style.pointerEvents = "auto";
+        mensagem2.style.display = "none";
+        mensagem2.style.maxWidth = "600px";
+        mensagem1.style.display = "flex";
+        hiitsumoInicial.style.display = "none";
+        cabeca1.style.display = "flex";
+        bossImg.style.display = "flex";
+        bossImg.src = "./src/img/boss2.gif";
+        Hiitsumo.src = "./src/img/hiitsumo-surpresa.gif";
         digitar_Mensagem(`A-a-a—a-a–aaa—... ${nomePlayer}-`, "falaHiitsumo", "surpresa");
         HiitsumoEstado2 = 1;
         HiitsumoEstado3 = 0;

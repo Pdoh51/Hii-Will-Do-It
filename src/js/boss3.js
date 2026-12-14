@@ -318,7 +318,7 @@ function tickBoss3() {
         digitarMensagem_Boss(`Ora…`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 52) {
-        // TODO: música faroeste começa aqui
+        trocarMusicaDino(antesDinossauro); // PDF: música de faroeste começa
 
         digitarMensagem_Boss(`Because this town ain't big enough for the three of us, folk.`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
@@ -334,7 +334,7 @@ function tickBoss3() {
     } else if (HiitsumoEstado2 === 56) {
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
-        // TODO: música faroeste termina aqui
+        pararMusicasDino(); // PDF: música de faroeste termina
 
         digitar_Mensagem(`E o meteoro?`, "falaHiitsumo");
         HiitsumoEstado2 += 1;
@@ -360,7 +360,7 @@ function tickBoss3() {
         digitarMensagem_Boss(`.....`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 61) {
-        // TODO: música faroeste começa aqui
+        trocarMusicaDino(duranteDinossauro); // PDF: música de faroeste volta
 
         digitarMensagem_Boss(`SE VOCÊS QUISEREM MINHA AJUDA, VÃO PRECISAR ME VENCER EM UM DUELO!`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
@@ -754,6 +754,7 @@ function tickBoss3() {
         digitarMensagem_Boss(`Não... ainda não é isso...`, "falaBoss", "dinossauro");
         HiitsumoEstado2 = 96;
     } else if (HiitsumoEstado2 === 130) {
+        trocarMusicaDino(depoisDinossauro); // PDF: "É isso! É isso!" -> música resolução
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 
@@ -899,6 +900,7 @@ function tickBoss3() {
         digitarMensagem_Boss(`Vejam bem só, look at the new me, folks!`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 162) {
+        trocarMusicaDino(depoisChinesaDinossauro); // PDF: sprite chinês -> música resolução chinesa
         digitarMensagem_Boss(`我将永远感激前人为我指明方向。`, "falaBoss", "dinossauroChines");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 163) {
@@ -914,6 +916,7 @@ function tickBoss3() {
         digitarMensagem_Boss(`不要叫我恐龙先生，是 “Dinossauro nín”!`, "falaBoss", "dinossauroChines");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 165) {
+        pararMusicasDino(); // PDF: "(Acaba aqui)" — apague esta linha se a chinesa deve tocar até o 180
         digitarMensagem_Boss(`这只是形式上的问题。`, "falaBoss", "dinossauroChines");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 166) {
@@ -981,6 +984,7 @@ function tickBoss3() {
         digitarMensagem_Boss(`(Depois de ele sumir no meio das enormes árvores, você, com a terceira engrenagem em mãos, volta pra máquina do tempo.)`, "falaBoss", "dinossauroChinesParado");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 180) {
+        pararMusicasDino(); // PDF: "(música para)" em "vamos pra próxima, ok?"
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
         cabeca1.style.display = "flex";
