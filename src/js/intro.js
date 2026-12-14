@@ -103,7 +103,7 @@ function iniciarIntro() {
             mensagem.style.display        = "flex";
             cabecaIntro.style.display     = "block";
             mensagem.style.maxWidth       = "750px";
-            digitarMensagemIntro(`Pra resumir o que está acontecendo, eu tenho uma máquina do tempo que não funciona muito bem, e quando eu tentei usar ela várias peças caíram em épocas e lugares diferentes, então eu estou tentando resgatar elas pra consertar a máquina e voltar pra minha casa, só que ela deve ter te puxado pro raio de distorção temporal por acidente, entendeu?`, "falaHiitsumoIntro", "intro");
+            digitarMensagemIntro(`Pra resumir o que está acontecendo: eutenhoumamáquinadotempoquenãofuncionamuitobemequandoeutenteiusarelaváriaspeçascaíramemépocaselugaresdiferentesentãoeuestoutentandoresgatarelaspraconsertaramáquinaevoltarpraminhacasasóqueeladevetertepuxadoproraiodedistorçãotemporalporacidenteentendeu?`, "falaHiitsumoIntro", "intro");
             HiitsumoEstado += 1;
 
         } else if (HiitsumoEstado === 15) {
