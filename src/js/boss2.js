@@ -3,6 +3,21 @@
 // Listener .apertar para HiitsumoEstado2 === 0 (pre-boss) + tickBoss2 para o jogo
 // ================================================================================================================
 
+// ── Controle das músicas do show (Graciane) ────────────────────────────────
+// Faixas: perguntaShow (pergunta) · duranteShow (resultado da pergunta) · resolucaoShow · posResolucaoShow
+// Só uma toca por vez. Se a faixa pedida já está tocando, NÃO reinicia (os trechos de dica/loop podem repetir o estado).
+const VOLUME_SHOW = 0.05;
+function trocarMusicaShow(nova) {
+    [perguntaShow, duranteShow, resolucaoShow, posResolucaoShow].forEach(f => {
+        if (f && f !== nova) { f.pause(); f.currentTime = 0; }
+    });
+    if (!nova) return;
+    nova.loop = true;
+    nova.volume = VOLUME_SHOW;
+    if (nova.paused) nova.play();
+}
+function pararMusicasShow() { trocarMusicaShow(null); }
+
 // ── Pre-boss: conexão do escuro até acender as luzes ──────────────────────
 function tickBoss2Pre() {
     if (HiitsumoEstado2 !== 0) return;
@@ -11,7 +26,7 @@ function tickBoss2Pre() {
             cabecaIntro.style.display = "none";
             hiitsumoInicial.style.display = "none";
             digitarMensagemIntro("(Vocês estão num lugar escuro de novo.)", "falaHiitsumoIntro", "paradaFeliz");
-            HiitsumoEstado3 += 1; // apagar depois (colocar 1)
+            HiitsumoEstado3 += 1;
 
         } else if (HiitsumoEstado3 === 1) {
             hiitsumoInicial.style.display = "flex";
@@ -144,6 +159,10 @@ function tickBoss2Pre() {
 // ── Tick principal do boss 2 ───────────────────────────────────────────────
 
 function tickBoss2() {
+    // Bancada na frente da Hiitsumo: aparece a partir da fala 1 e some quando ela diz "Pode deixar." (221)
+    const bancada = document.getElementById("bancadaShow");
+    if (bancada) bancada.style.display = (HiitsumoEstado2 >= 1 && HiitsumoEstado2 <= 220) ? "block" : "none";
+
     if (HiitsumoEstado2 === 1) {
         mensagem2.style.maxWidth = "470px";
         digitarMensagem_Boss("(Você e Hiitsumo estão atrás de bancadas, daquelas de programas de TV.)", "falaBoss", "showParado1");
@@ -173,9 +192,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 7) {
-        duranteShow.loop = true;
-        duranteShow.volume = 0.05;
-        duranteShow.play();
+        // (sem música aqui — o PDF só marca a música de PERGUNTA depois da salva de palmas)
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         cabeca1.style.display = "flex";
@@ -350,6 +367,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 41) {
+        trocarMusicaShow(perguntaShow); // PDF: começa MÚSICA PERGUNTA (depois das palmas)
         document.querySelector(".Hiitsumo").src = "./src/img/hiitsumo.gif";
         digitarMensagem_Boss(`E para a primeira pergunta vamos ver um pouco de história!`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
@@ -388,6 +406,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 44;
 
     } else if (HiitsumoEstado2 === 47) {
+        trocarMusicaShow(duranteShow); // erro P1
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
@@ -424,6 +443,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 6;
 
     } else if (HiitsumoEstado2 === 53) {
+        trocarMusicaShow(duranteShow); // acerto P1
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         cabeca1.style.display = "flex";
@@ -457,6 +477,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 58) {
+        trocarMusicaShow(perguntaShow); // pergunta da air fryer
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         cabeca1.style.display = "flex";
@@ -505,6 +526,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 61;
 
     } else if (HiitsumoEstado2 === 66) {
+        trocarMusicaShow(duranteShow); // erro P2
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
@@ -552,6 +574,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 84;
 
     } else if (HiitsumoEstado2 === 74) {
+        trocarMusicaShow(duranteShow); // acerto P2
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
@@ -600,6 +623,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 84) {
+        trocarMusicaShow(perguntaShow); // próxima pergunta (Arcane)
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         cabeca1.style.display = "flex";
@@ -698,6 +722,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 90;
 
     } else if (HiitsumoEstado2 === 102) {
+        trocarMusicaShow(duranteShow); // erro P3
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
@@ -731,6 +756,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 112;
 
     } else if (HiitsumoEstado2 === 108) {
+        trocarMusicaShow(duranteShow); // acerto P3
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
@@ -752,6 +778,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 112) {
+        trocarMusicaShow(perguntaShow); // próxima pergunta (Chainsaw Man)
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         digitarMensagem_Boss(`Agora, para a próxima pergunta!`, "falaBoss", "show");
@@ -819,6 +846,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 119;
 
     } else if (HiitsumoEstado2 === 124) {
+        trocarMusicaShow(duranteShow); // erro P4
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
@@ -886,6 +914,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 151;
 
     } else if (HiitsumoEstado2 === 137) {
+        trocarMusicaShow(duranteShow); // acerto P4
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
@@ -959,6 +988,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 151) {
+        trocarMusicaShow(perguntaShow); // última pergunta
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         digitarMensagem_Boss(`Agora, para a última pergunta do quadro, vamos para algo um pouco mais filosófico.`, "falaBoss", "showPisca");
@@ -1032,6 +1062,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 160;
 
     } else if (HiitsumoEstado2 === 164) {
+        pararMusicasShow(); // PDF: erro na última -> "Fica sem música"
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
@@ -1096,7 +1127,7 @@ function tickBoss2() {
         setTimeout(() => { palmas.play(); }, 3500);
 
     } else if (HiitsumoEstado2 === 176) {
-        duranteShow.pause();
+        pararMusicasShow(); // PDF: "*som de palmas* (Fica sem música)"
         digitarMensagem_Boss(`Bom, agora posso falar o que eu quiser pra vocês sem me preocupar com os patrocinadores.`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -1111,9 +1142,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 179) {
-        depoisShow.loop = true;
-        depoisShow.volume = 0.05;
-        depoisShow.play();
+        trocarMusicaShow(resolucaoShow); // PDF: "(Começa a música com a resposta da Graciane)"
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         digitarMensagem_Boss(`Eu aprecio essa intimidade e já me dar um apelido, Hiitsumo.`, "falaBoss", "showFechada");
@@ -1144,6 +1173,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 185) {
+        trocarMusicaShow(resolucaoShow); // PDF: MÚSICA RESOLUÇÃO (se já tocando, não reinicia)
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         digitarMensagem_Boss(`As três opções são muito infantis, são respostas muito simples e que não significam nada sério. Amizade, honestidade e cooperação.`, "falaBoss", "show");
@@ -1324,6 +1354,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 221) {
+        document.getElementById("bancadaShow").style.display = "none";
         mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
         digitar_Mensagem(`Pode deixar.`, "falaHiitsumo", "V");
@@ -1336,6 +1367,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 223) {
+        trocarMusicaShow(posResolucaoShow); // PDF: MÚSICA PÓS RESOLUÇÃO
         // monta a tela e digita — a troca de fase só acontece no próximo clique (224)
         cabeca1.style.display = "none";
         mensagem1.style.display = "none";
