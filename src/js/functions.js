@@ -396,18 +396,21 @@ function derrotarBoss() {
     boss.classList.add("boss-derrotado");
 }
 
+let _timerDesaparecer = null;
+
 function aparecerHiitsumo() {
-    const aparecer = document.getElementById("HiitsumoIntro");
-    aparecer.classList.remove("aparecer");
-    void aparecer.offsetWidth;
-    aparecer.classList.add("aparecer");
+    clearTimeout(_timerDesaparecer);
+    const el = document.getElementById("HiitsumoIntro");
+    el.classList.remove("aparecer", "desaparecer");
+    void el.offsetWidth;
+    el.classList.add("aparecer");
 }
 
 function desaparecerHiitsumo() {
-    const desaparecer = document.getElementById("HiitsumoIntro");
-    desaparecer.classList.remove("desaparecer");
-    void desaparecer.offsetWidth;
-    desaparecer.classList.add("desaparecer");
+    const el = document.getElementById("HiitsumoIntro");
+    el.classList.remove("aparecer", "desaparecer");
+    void el.offsetWidth;
+    el.classList.add("desaparecer");
 }
 
 function aparecerMaquina() {
