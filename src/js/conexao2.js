@@ -265,6 +265,7 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 47) {
         hiitsumoInicial.style.display = "flex";
+        cabecaIntro.style.display     = "flex";
         digitarMensagemIntro("Ai… Que droga…", "falaHiitsumoIntro", "raiva");
         HiitsumoEstado3 += 1;
 
