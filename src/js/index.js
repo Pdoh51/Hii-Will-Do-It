@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 1, estado2: 0, estado3: 0 };
+const TESTE = { ativo: true, fase: 1, estado2: 0, estado3: 0 }; // fase 1 + estado2 0 + estado3 0 = começa no Boss 2, na 1ª fala
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -203,15 +203,18 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
 
     setTimeout(() => { blang.play(); }, 2000);
     setTimeout(() => { somFundo.loop = true; somFundo.play(); }, 2500);
-    setTimeout(() => {
-        mensagem.style.display = "block";
-        digitarMensagemIntro("AAAHH! Isso é ruim! Ruim!", "falaHiitsumoIntro");
-    }, 5000);
+    if (!TESTE.ativo) {
+        setTimeout(() => {
+            mensagem.style.display = "block";
+            digitarMensagemIntro("AAAHH! Isso é ruim! Ruim!", "falaHiitsumoIntro");
+        }, 5000);
+    }
 
     if (TESTE.ativo) {
         faseAtual = TESTE.fase;
         HiitsumoEstado2 = TESTE.estado2;
         HiitsumoEstado3 = TESTE.estado3 ?? 0;
+        if (!nomePlayer) nomePlayer = "Teste"; // as falas usam ${nomePlayer}
 
         // Monta a tela de acordo com a fase de teste
         tela.style.display = "none";
@@ -230,14 +233,14 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             mensagem2.style.display = "none";
             cabeca1.style.display = "flex";
             bossImg.style.display = "flex";
-        } else if (faseAtual === 1) {
+        } else if (faseAtual === 1 && HiitsumoEstado2 > 0) {
             // Boss 2 — tela de boss
             mensagem1.style.display = "none";
             mensagem2.style.display = "flex";
             cabeca1.style.display = "none";
             bossImg.style.display = "flex";
-        } else if (faseAtual === 2 && HiitsumoEstado2 === 0) {
-            // Conexão 2 — tela de intro (fundo + introducao)
+        } else if ((faseAtual === 1 || faseAtual === 2) && HiitsumoEstado2 === 0) {
+            // Pré-boss 2 / Conexão 2 — tela de intro (fundo + introducao)
             fundo.style.display = "flex";
             introducao.style.display = "flex";
             mensagem.style.display = "flex";
@@ -246,6 +249,7 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             mensagem.style.pointerEvents = "auto";
             mensagem1.style.display = "none";
             mensagem2.style.display = "none";
+            if (faseAtual === 1) setTimeout(tickBoss2Pre, 1000); // 1ª fala: "(Vocês estão num lugar escuro de novo.)"
         } else if (faseAtual === 2 && HiitsumoEstado2 > 0) {
             // Boss 3 — tela de boss
             mensagem1.style.display = "flex";
