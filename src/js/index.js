@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 1, estado2: 0, estado3: 0 }; // fase 1 + estado2 0 + estado3 0 = começa no Boss 2, na 1ª fala
+const TESTE = { ativo: true, fase: 1, estado2: 40, estado3: 0 }; // fase 1 + estado2 0 + estado3 0 = começa no Boss 2, na 1ª fala
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
