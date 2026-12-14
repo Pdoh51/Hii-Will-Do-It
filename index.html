@@ -38,6 +38,9 @@
             <p class="fala_Hiitsumo" id="falaHiitsumo"></p>
         </div>
         <img id="Hiitsumo" class="Hiitsumo" src="./src/img/hiitsumo.gif" alt="">
+        <!-- Bancada do Boss 2: mesma classe da Hiitsumo = mesmo tamanho/posição. Fica POR CIMA dela. -->
+        <img id="bancadaShow" class="Hiitsumo bancada" src="./src/img/bancada.png" alt=""
+            style="display:none; pointer-events:none; z-index:2;">
     </div>
 
     <img class="recompensa_final" src="./src/img/camisa.png" alt="">
@@ -176,6 +179,9 @@
 
     <audio id="duranteShow" src="./src/audio/durante-show.mp3"></audio>
     <audio id="depoisShow" src="./src/audio/depois-show.mp3"></audio>
+    <audio id="perguntaShow" src="./src/audio/pergunta-show.mp3"></audio>
+    <audio id="resolucaoShow" src="./src/audio/resolucao-show.mp3"></audio>
+    <audio id="posResolucaoShow" src="./src/audio/pos-resolucao-show.mp3"></audio>
 
     <audio id="dinossauroPerto" src="./src/audio/dinossauro-perto.mp3"></audio>
     <audio id="dinossauroRugido" src="./src/audio/dinossauro-rugido.mp3"></audio>

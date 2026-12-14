@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 1, estado2: 40, estado3: 0 }; // fase 1 + estado2 0 + estado3 0 = começa no Boss 2, na 1ª fala
+const TESTE = { ativo: true, fase: 1, estado2: 1, estado3: 0 }; // fase 1 + estado2 0 + estado3 0 = começa no Boss 2, na 1ª fala
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -89,6 +89,9 @@ const duranteMago = document.getElementById("duranteMago");
 const depoisMago = document.getElementById("depoisMago");
 const duranteShow = document.getElementById("duranteShow");
 const depoisShow = document.getElementById("depoisShow");
+const perguntaShow = document.getElementById("perguntaShow");
+const resolucaoShow = document.getElementById("resolucaoShow");
+const posResolucaoShow = document.getElementById("posResolucaoShow");
 const antesEspaco = document.getElementById("antesEspaco");
 const duranteEspaco = document.getElementById("duranteEspaco");
 const resolucaoBoa = document.getElementById("resolucaoBoa");
