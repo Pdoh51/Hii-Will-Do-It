@@ -5,6 +5,25 @@
 
 function iniciarConexao2() { /* chamada após boss2 estado 223 */ }
 
+// Chamado ao clicar numa opção: soma o incremento, esconde as opções e já avança a fala.
+// (O listener global de clique ignora cliques dentro de #opcoes, então sem isso o estado
+//  mudava mas a próxima fala só aparecia depois de OUTRO clique fora do botão.)
+function opcaoConexao2(incremento) {
+    opcA.onclick = null;           // evita duplo clique / duplo avanço
+    opcB.onclick = null;
+    HiitsumoEstado3 += incremento;
+    opcoes.style.display = "none";
+    setTimeout(() => { tickConexao2(); }, 0);
+}
+
+// Garante que as opções recebam o clique (a máquina "carregar" não pode ficar por cima)
+function prepararOpcoesConexao2() {
+    carregar.style.pointerEvents = "none";
+    opcoes.style.pointerEvents   = "auto";
+    opcA.style.pointerEvents     = "auto";
+    opcB.style.pointerEvents     = "auto";
+}
+
 function tickConexao2() {
     if (HiitsumoEstado3 === 0) {
         cabecaIntro.style.display     = "none";
@@ -26,11 +45,13 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 2) {
         mensagem.style.display = "none";
-        opcoes.style.display   = "block";
+        opcoes.style.display   = "block"; prepararOpcoesConexao2();
+
         opcA.style.display = "block"; digitarOpcao('"Tô bem."',  "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Aceito."', "opcaoB");
-        opcA.onclick = () => { HiitsumoEstado3 += 1; };
-        opcB.onclick = () => { HiitsumoEstado3 += 13; };
+        
+        opcA.onclick = () => { opcaoConexao2(1); };
+        opcB.onclick = () => { opcaoConexao2(13); };
 
     } else if (HiitsumoEstado3 === 3) {
         mensagem.style.display = "flex";
@@ -52,11 +73,11 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 7) {
         mensagem.style.display = "none";
-        opcoes.style.display   = "block";
+        opcoes.style.display   = "block"; prepararOpcoesConexao2();
         opcA.style.display = "block"; digitarOpcao('"Sim."',          "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Aceito o refri."', "opcaoB");
-        opcA.onclick = () => { HiitsumoEstado3 += 4; };
-        opcB.onclick = () => { HiitsumoEstado3 += 1; };
+        opcA.onclick = () => { opcaoConexao2(4); };
+        opcB.onclick = () => { opcaoConexao2(1); };
 
     } else if (HiitsumoEstado3 === 8) {
         mensagem.style.display = "flex";
@@ -253,11 +274,11 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 49) {
         mensagem.style.display = "none";
-        opcoes.style.display   = "block";
+        opcoes.style.display   = "block"; prepararOpcoesConexao2();
         opcA.style.display = "block"; digitarOpcao('"Você está bem?"',       "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Por que ela está assim?"', "opcaoB");
-        opcA.onclick = () => { HiitsumoEstado3 += 1; };
-        opcB.onclick = () => { HiitsumoEstado3 += 8; };
+        opcA.onclick = () => { opcaoConexao2(1); };
+        opcB.onclick = () => { opcaoConexao2(8); };
 
     } else if (HiitsumoEstado3 === 50) {
         mensagem.style.display = "flex";
@@ -279,11 +300,11 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 54) {
         mensagem.style.display = "none";
-        opcoes.style.display   = "block";
+        opcoes.style.display   = "block"; prepararOpcoesConexao2();
         opcA.style.display = "block"; digitarOpcao('"Sim."', "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Não."', "opcaoB");
-        opcA.onclick = () => { HiitsumoEstado3 += 1; };
-        opcB.onclick = () => { HiitsumoEstado3 += 2; };
+        opcA.onclick = () => { opcaoConexao2(1); };
+        opcB.onclick = () => { opcaoConexao2(2); };
 
     } else if (HiitsumoEstado3 === 55) {
         mensagem.style.display = "flex";
