@@ -979,3 +979,5 @@ input[type="text"]:focus {
 .caixa-fala-jogo.visivel {
     display: block;
 }
+
+.Hiitsumo-inicial { flex-shrink: 0; }
