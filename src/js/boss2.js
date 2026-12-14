@@ -1367,7 +1367,9 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 223) {
-        trocarMusicaShow(posResolucaoShow); // PDF: MÚSICA PÓS RESOLUÇÃO
+        trocarMusicaShow(posResolucaoShow); 
+        somFundo.pause();
+        
         // monta a tela e digita — a troca de fase só acontece no próximo clique (224)
         cabeca1.style.display = "none";
         mensagem1.style.display = "none";
