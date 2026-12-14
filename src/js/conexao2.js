@@ -276,8 +276,10 @@ function tickConexao2() {
     } else if (HiitsumoEstado3 === 49) {
         mensagem.style.display = "none";
         opcoes.style.display   = "block"; prepararOpcoesConexao2();
+
         opcA.style.display = "block"; digitarOpcao('"Você está bem?"',       "opcaoA");
         opcB.style.display = "block"; digitarOpcao('"Por que ela está assim?"', "opcaoB");
+
         opcA.onclick = () => { opcaoConexao2(1); };
         opcB.onclick = () => { opcaoConexao2(8); };
 
@@ -320,6 +322,8 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 57) {
+        mensagem.style.display = "flex";
+        opcoes.style.display   = "none";
         digitarMensagemIntro("Bem, nossa situação…", "falaHiitsumoIntro", "seria");
         HiitsumoEstado3 += 1;
 
