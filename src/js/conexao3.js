@@ -83,6 +83,7 @@ function tickConexao3() {
         mensagem1.style.display = "none";
         hiitsumoInicial.style.display = "none";
         cabeca1.style.display = "none";
+        boss.src = "./src/img/Uno.png";
         bossImg.style.display = "flex";
         Hiitsumo.style.display = "none";
         digitarMensagem_Boss(`(Vocês jogam UNO. Hiitsumo joga um +2 verde!)`, "falaBoss", "Uno");
