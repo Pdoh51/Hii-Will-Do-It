@@ -757,6 +757,8 @@ function tickBoss3() {
         trocarMusicaDino(depoisDinossauro); // PDF: "É isso! É isso!" -> música resolução
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        dicasFase.style.display = "none";
+        dica1.style.display = "none";
 
         document.querySelector(".linha-senha").style.opacity = "0";
         document.querySelector(".engrenagens").style.opacity = "0";
