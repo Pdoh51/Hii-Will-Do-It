@@ -66,8 +66,10 @@ function tickConexao3() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 7) {
+        somFundo.pause();
         antesEspaco.play();
         antesEspaco.loop = true;
+        boss.src = "./src/img/Uno.png";
 
         digitarMensagemIntro("(Vocês decidem passar um pouco o tempo.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
@@ -82,7 +84,6 @@ function tickConexao3() {
         hiitsumoInicial.style.display = "none";
         cabeca1.style.display = "none";
         bossImg.style.display = "flex";
-        boss.src = "./src/img/Uno.png";
         Hiitsumo.style.display = "none";
         digitarMensagem_Boss(`(Vocês jogam UNO. Hiitsumo joga um +2 verde!)`, "falaBoss", "Uno");
         HiitsumoEstado2 = 1;
