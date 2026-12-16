@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 3, estado2: 0, estado3: 0 };
+const TESTE = { ativo: true, fase: 2, estado2: 1, estado3: 0 };
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -261,11 +261,20 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             if (faseAtual === 2) setTimeout(tickConexao2, 1000); // 1ª fala da conexão 2: "(A máquina aparece na frente de vocês dois.)"
             if (faseAtual === 3) setTimeout(tickConexao3, 1000); // 1ª fala da conexão 3: "(Em seguida, entrou na máquina do tempo e ligou.)"
         } else if (faseAtual === 2 && HiitsumoEstado2 > 0) {
-            // Boss 3 — tela de boss
+            // Boss 3 — monta igual à transição do fim da conexão 2 (estado 85)
+            introducao.style.pointerEvents = "none";
+            mensagem2.style.pointerEvents = "auto";
+            mensagem2.style.maxWidth = "600px";
             mensagem1.style.display = "flex";
             mensagem2.style.display = "none";
             cabeca1.style.display = "flex";
             bossImg.style.display = "flex";
+            bossImg.src = "./src/img/boss2.gif";
+            Hiitsumo.src = "./src/img/hiitsumo-surpresa.gif";
+            if (HiitsumoEstado2 === 1) {
+                trocarMusicaDino(antesAparicaoDinossauro); // a música que já está tocando nesse ponto do jogo
+                setTimeout(() => digitar_Mensagem(`A-a-a—a-a–aaa—... ${nomePlayer}-`, "falaHiitsumo", "surpresa"), 1000); // 1ª fala, igual ao jogo
+            }
         }
         return;
     }
