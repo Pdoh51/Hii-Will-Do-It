@@ -48,6 +48,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 8) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Hiitsumo dá play em um episódio aleatório de The Great Paradox, uma série de comédia lançada em 2082 e finalizada em 2090. Parece ter sido famosa durante seu lançamento.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -73,7 +74,8 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 14) {
         cabecaIntro.style.display = "flex";
-        digitarMensagemIntro("Gostou desse episódio?", "falaHiitsumoIntro", "normal");
+        hiitsumoInicial.style.display = "flex";
+        digitarMensagemIntro("Gostou desse episódio?", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 15) {
@@ -112,11 +114,11 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 22) {
-        digitarMensagemIntro("Era um da motosserra… e o outro que o prêmio era uma almofada…", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Era um da motosserra… e o outro que o prêmio era uma almofada…", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 23) {
-        digitarMensagemIntro("Recomenda assistir um desses dois?", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Recomenda assistir um desses dois?", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 24) {
@@ -137,6 +139,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 26) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Você balança a cabeça e volta a assistir a série com Hiitsumo.)", "falaHiitsumoIntro");
         HiitsumoEstado3 = 100;
 
@@ -167,6 +170,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 55) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Hiitsumo dá play num programa em que os participantes precisam atravessar um percurso com vários obstáculos.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -176,6 +180,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 57) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("Assistindo um pouco agora, eu acho que eu deveria ter me esforçado um pouco mais antigamente…", "falaHiitsumoIntro", "triste");
         HiitsumoEstado3 += 1;
 
@@ -255,6 +260,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 103) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro(`Estamos aqui, ${nomePlayer}, e agora vamos ter um problema…`, "falaHiitsumoIntro", "beicinho");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 104) {
