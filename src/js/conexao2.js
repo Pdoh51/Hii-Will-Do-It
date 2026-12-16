@@ -462,6 +462,8 @@ function tickConexao2() {
 
     } else if (HiitsumoEstado3 === 85) {
         // Transição para Boss 3
+        trocarMusicaDino(antesDinossauro);
+        mensagem1.style.display = "none";
         mensagem.style.display = "none";
         fundo.style.display = "none";
         introducao.style.pointerEvents = "none";
