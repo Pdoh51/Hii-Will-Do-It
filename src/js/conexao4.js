@@ -238,6 +238,7 @@ function tickConexao4() {
     } else if (HiitsumoEstado3 === 68) {
         mensagem.style.display = "flex";
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(Vocês continuam assistindo normalmente.)", "falaHiitsumoIntro");
         HiitsumoEstado3 = 100;
@@ -247,6 +248,7 @@ function tickConexao4() {
         antesEspaco.loop = false;
 
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Mas, passando a hora chegou o momento em que…)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 101) {
@@ -254,6 +256,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 102) {
         duranteEspaco.play();
+        duranteEspaco.Volume = 0.4;
         duranteEspaco.loop = true;
 
         digitarMensagemIntro("(A máquina do tempo chegou no destino estabelecido por Hiitsumo.)", "falaHiitsumoIntro");

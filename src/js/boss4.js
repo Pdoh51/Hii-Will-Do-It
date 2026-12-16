@@ -52,7 +52,6 @@ function tickBoss4() {
         mensagem2.style.display = "flex";
         opcoes1.style.display = "none";
         cabeca1.style.display = "flex";
-
         digitarMensagem_Boss(`Eu tenho bastante coisa antiga salva nesse notebook, quer ver o que?`, "falaBoss", "computador");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 9) {
@@ -103,12 +102,13 @@ function tickBoss4() {
         mensagem2.style.display = "flex";
         opcoes1.style.display = "none";
         cabeca1.style.display = "none";
+        
 
         digitarMensagem_Boss(`(Tem uma pasta com programas de variedades, especificamente programas de variedades coreanos e o programa da Graciane.)`, "falaBoss", "computador");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 16) {
         cabeca1.style.display = "flex";
-        mensagem1.style.display = "none";
+        mensagem1.style.display = "flex";
         mensagem2.style.display = "none";
         fundo.style.display = "flex";
         introducao.style.display = "flex";
@@ -117,7 +117,7 @@ function tickBoss4() {
         introducao.style.pointerEvents = "auto";
         mensagem.style.pointerEvents = "auto";
         carregar.style.display = "none";
-        digitarMensagemIntro("Ah, que saudade da época que eu assistia esses programas.", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Ah, que saudade da época que eu assistia esses programas.", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 17) {
