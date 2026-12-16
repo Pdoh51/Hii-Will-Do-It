@@ -318,7 +318,7 @@ function tickBoss3() {
         digitarMensagem_Boss(`Ora…`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 52) {
-        trocarMusicaDino(antesDinossauro); // PDF: música de faroeste começa
+        trocarMusicaDino(duranteDinossauro); // PDF: música de faroeste começa
 
         digitarMensagem_Boss(`Because this town ain't big enough for the three of us, folk.`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
