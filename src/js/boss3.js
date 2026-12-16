@@ -916,7 +916,6 @@ function tickBoss3() {
         digitarMensagem_Boss(`不要叫我恐龙先生，是 “Dinossauro nín”!`, "falaBoss", "dinossauroChines");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 165) {
-        pararMusicasDino(); // PDF: "(Acaba aqui)" — apague esta linha se a chinesa deve tocar até o 180
         digitarMensagem_Boss(`这只是形式上的问题。`, "falaBoss", "dinossauroChines");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 166) {
@@ -968,6 +967,7 @@ function tickBoss3() {
         digitar_Mensagem(`... Obrigada?`, "falaHiitsumo", "preocupada");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 177) {
+        pararMusicasDino(); 
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 
