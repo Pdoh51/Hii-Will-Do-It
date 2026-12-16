@@ -388,6 +388,7 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 69) {
+        somFundo.pause();
         trocarMusicaDino(antesAparicaoDinossauro);
         digitarMensagemIntro("(E você é bem vindo com um matagal imenso.)", "falaHiitsumoIntro", "paradaFeliz");
         HiitsumoEstado3 += 1;
