@@ -411,10 +411,20 @@ let pulandoJogo = false;
 let textoCompletoJogo = '';
 let intervaloFalaJogo = null;
 
-function mostrarFalaJogo(texto, velocidade = 35) {
+// Cabeças da caixa simples. 'normal' é o padrão; passe outro estado em mostrarFalaJogo para trocar.
+const CABECAS_FALA_JOGO = {
+    normal:         { falando: 'cabeca-falando.gif',          idle: 'cabeca.gif' },
+    feliz:          { falando: 'cabeca-feliz-falando.gif',    idle: 'cabeca-feliz.gif' },
+    beicinhoNormal: { falando: 'cabeca-beicinho1-falando.gif', idle: 'cabeca-beicinho1.gif' },
+};
+let cabecaIdleJogo = CABECAS_FALA_JOGO.normal.idle;
+
+function mostrarFalaJogo(texto, estado = 'normal', velocidade = 35) {
+    const cab = CABECAS_FALA_JOGO[estado] ?? CABECAS_FALA_JOGO.normal;
+    cabecaIdleJogo = cab.idle;
     definirControlesJogo(false);
     elCaixaFalaJogo.classList.add('visivel');
-    elCabecaFalaJogo.src = './src/img/cabeca-falando.gif';
+    elCabecaFalaJogo.src = './src/img/' + cab.falando;
     elFalaJogo.textContent = '';
     textoCompletoJogo = texto;
     digitandoJogo = true;
@@ -438,7 +448,7 @@ function pararFalaJogo() {
     if (intervaloFalaJogo) clearInterval(intervaloFalaJogo);
     intervaloFalaJogo = null;
     digitandoJogo = false;
-    elCabecaFalaJogo.src = './src/img/cabeca.gif';
+    elCabecaFalaJogo.src = './src/img/' + cabecaIdleJogo;
 }
 
 function esconderFalaJogo() {
@@ -601,10 +611,10 @@ function atualizar() {
                     estadoJogo = ESTADO.PARADO; // congela o gancho; só os botões do fim de jogo comandam daqui
                     mostrarFimDeJogo();
                 } else if (vidas == 2) {
-                    mostrarFalaJogo(`${nomePlayer}, você ainda poderia ser pior, acredite. Duas chances ainda.`);
+                    mostrarFalaJogo(`${nomePlayer}, você ainda poderia ser pior, acredite. Duas chances ainda.`, 'feliz');
                     setTimeout(() => { estadoJogo = ESTADO.PARADO; }, 300);
                 } else if (vidas == 1) {
-                    mostrarFalaJogo(`${nomePlayer}...`);
+                    mostrarFalaJogo(`${nomePlayer}...`, 'beicinhoNormal');
                     setTimeout(() => { estadoJogo = ESTADO.PARADO; }, 300);
                 }
             } else {
