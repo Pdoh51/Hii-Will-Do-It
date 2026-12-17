@@ -197,7 +197,7 @@ function tickConexao4() {
         mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
-        digitarMensagemIntro("Um pouco mais de maestria faz toda a diferença …", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Um pouco mais de maestria faz toda a diferença …", "falaHiitsumoIntro", "seria");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 60) {
@@ -232,7 +232,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 66) {
-        digitarMensagemIntro("Vamos continuar assistindo enquanto isso.", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Vamos continuar assistindo enquanto isso.", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 = 68;
 
     } else if (HiitsumoEstado3 === 68) {
@@ -257,7 +257,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 102) {
         duranteEspaco.play();
-        duranteEspaco.Volume = 0.4;
+        duranteEspaco.Volume = 0.2;
         duranteEspaco.loop = true;
 
         digitarMensagemIntro("(A máquina do tempo chegou no destino estabelecido por Hiitsumo.)", "falaHiitsumoIntro");
@@ -346,10 +346,6 @@ function tickConexao4() {
             console.warn("iniciarMinijogo() não existe ainda — adicione o jogo.js ao projeto.");
             return;
         }
-        mensagem.style.display = "none";
-        introducao.style.display = "none";
-        fundo.style.display = "none";
-        cabecaIntro.style.display = "none";
 
         const overlay = document.createElement("div");
         overlay.style.cssText = "position:fixed;inset:0;background:#000;opacity:0;transition:opacity .6s ease;z-index:9999;";
@@ -357,9 +353,21 @@ function tickConexao4() {
         requestAnimationFrame(() => { overlay.style.opacity = "1"; });
 
         setTimeout(() => {
+            // A cena antiga só some quando a tela já está toda preta
+            mensagem.style.display = "none";
+            introducao.style.display = "none";
+            fundo.style.display = "none";
+            cabecaIntro.style.display = "none";
+
             iniciarMinijogo();
-            overlay.style.opacity = "0";
-            setTimeout(() => overlay.remove(), 650);
+
+            // O preto só sai depois que as imagens do minijogo estão prontas e já foram desenhadas
+            minijogoPronto().then(() => {
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    overlay.style.opacity = "0";
+                    setTimeout(() => overlay.remove(), 650);
+                }));
+            });
         }, 650);
     } else if (HiitsumoEstado3 === 130) {
         hiitsumoInicial.style.display = "flex";
