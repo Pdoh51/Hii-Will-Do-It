@@ -382,6 +382,8 @@ function tickConexao4() {
             });
         }, 650);
     } else if (HiitsumoEstado3 === 130) {
+        pararMusicasEspaco();
+
         hiitsumoInicial.style.display = "flex";
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
@@ -657,13 +659,13 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 202) {
-        digitarMensagemIntro("Easy peasy lemon squeezy. A walk in the park.", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Easy peasy lemon squeezy. A walk in the park.", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 203) {
         pararMusicasEspaco();
 
-        digitarMensagemIntro("Eeeeeeeeeeeeeee é melhor eu parar de falar, né.", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Eeeeeeeeeeeeeee é melhor eu parar de falar, né.", "falaHiitsumoIntro", "seria");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 204) {
@@ -672,6 +674,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 205) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Você sente a máquina do tempo ficando mais pesada e começando a cair.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -685,6 +688,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 208) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("Finalmente a bonita está contribuindo com a gente…", "falaHiitsumoIntro", "normal");
         HiitsumoEstado3 += 1;
 
@@ -693,6 +697,7 @@ function tickConexao4() {
         resolucaoBoa.loop = true;
 
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Vocês fazem uma aterrissagem segura e calma.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -735,6 +740,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 218) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("Ela tá bem melhor agora? Né?", "falaHiitsumoIntro", "normal");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 219) {
@@ -814,6 +820,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 235) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Hiitsumo olhou para você com um brilho nos olhos e sorriu.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
