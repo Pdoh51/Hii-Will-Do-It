@@ -3,6 +3,8 @@
 // Listener .apertar para HiitsumoEstado2 === 0 (pre-boss) + tickBoss2 para o jogo
 // ================================================================================================================
 
+let escolhaCarreira = "";
+
 // ── Controle das músicas do show (Graciane) ────────────────────────────────
 // Faixas: perguntaShow (pergunta) · duranteShow (resultado da pergunta) · resolucaoShow · posResolucaoShow
 // Só uma toca por vez. Se a faixa pedida já está tocando, NÃO reinicia (os trechos de dica/loop podem repetir o estado).
@@ -62,8 +64,8 @@ function tickBoss2Pre() {
             digitarOpcao('"Cientista/Engenheiro."', "opcaoA");
             opcB.style.display = "block";
             digitarOpcao('"Mago."', "opcaoB");
-            opcA.onclick = () => { HiitsumoEstado3 += 1; tickBoss2Pre(); };
-            opcB.onclick = () => { HiitsumoEstado3 += 5; tickBoss2Pre(); };
+            opcA.onclick = () => { escolhaCarreira = "cientista"; HiitsumoEstado3 += 1; tickBoss2Pre(); };
+            opcB.onclick = () => { escolhaCarreira = "mago"; HiitsumoEstado3 += 5; tickBoss2Pre(); };
 
         } else if (HiitsumoEstado3 === 7) {
             mensagem.style.display = "flex";
@@ -1368,8 +1370,8 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 223) {
-        trocarMusicaShow(posResolucaoShow); 
-        
+        trocarMusicaShow(posResolucaoShow);
+
         // monta a tela e digita — a troca de fase só acontece no próximo clique (224)
         cabeca1.style.display = "none";
         mensagem1.style.display = "none";
