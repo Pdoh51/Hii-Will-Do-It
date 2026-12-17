@@ -422,6 +422,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 138) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(A máquina rangeu com todas as suas engrenagens e parafusos querendo, desejando quebrar. Quase desistindo.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -472,6 +473,7 @@ function tickConexao4() {
     } else if (HiitsumoEstado3 === 150) {
         pararMusicasEspaco(); 
 
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("E o prêmio de maior inventor desta edição vai para…", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -506,6 +508,7 @@ function tickConexao4() {
 
         mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro(`${nomePlayer}?... Acordou?`, "falaHiitsumoIntro", "normal");
         HiitsumoEstado3 += 1;
 
