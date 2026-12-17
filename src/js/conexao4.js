@@ -405,7 +405,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 134) {
-        digitarMensagemIntro("Ela deve ativar um paraquedas quando começar a cair.", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Ela deve ativar um paraquedas quando começar a cair.", "falaHiitsumoIntro", "seria");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 135) {
