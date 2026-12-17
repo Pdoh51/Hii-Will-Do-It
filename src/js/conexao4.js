@@ -269,14 +269,17 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 104) {
         cabecaIntro.style.display = "none";
-        digitarMensagemIntro("Hiitsumo dá duas batidas na parede da máquina do tempo e uma pequena janela aparece.", "falaHiitsumoIntro");
+        hiitsumoInicial.style.display = "none";
+        digitarMensagemIntro("(Hiitsumo dá duas batidas na parede da máquina do tempo e uma pequena janela aparece.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 105) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("Levei muito mais tempo pra implementar isso do que pode parecer!", "falaHiitsumoIntro", "coradaDedo");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 106) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Você se aproxima da janela e do lado de fora vê…)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 107) {
@@ -290,6 +293,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 110) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro(`A engrenagem está bem ali, ${nomePlayer}.`, "falaHiitsumoIntro", "normal");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 111) {
@@ -306,10 +310,12 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 115) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Hiitsumo mostra um enorme braço mecânico.)", "falaHiitsumoIntro", "bracoMecanico");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 116) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro(`Não precisa me elogiar, ${nomePlayer}, foi apenas muito conveniente, eu sei, eu sei.`, "falaHiitsumoIntro", "nerd");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 117) {
@@ -317,16 +323,20 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 118) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Hiitsumo olha pela janela.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 119) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("Só precisa agarrar a engrenagem e desviar dos meteoros, muito fáci-", "falaHiitsumoIntro", "normal");
 
         HiitsumoEstado3 = 999; // estado de espera: cliques não fazem nada até o timer terminar
         setTimeout(() => { HiitsumoEstado3 = 120; tickConexao4(); }, 3000);
 
     } else if (HiitsumoEstado3 === 120) {
+        cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("METEROROS??????", "falaHiitsumoIntro", "surpresaClassico");
         HiitsumoEstado3 += 1;
 
