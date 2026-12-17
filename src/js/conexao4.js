@@ -444,15 +444,15 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 142) {
-        digitarMensagemIntro("(Iniciando protocolo de emergência:)", "falaHiitsumoIntro");
+        digitarMensagemIntro("(Iniciando protocolo de emergência:)", "falaHiitsumoIntro", "normal", 40, true);
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 143) {
-        digitarMensagemIntro("(Ativando em 3… 2… A-A-A-Ativando:)", "falaHiitsumoIntro");
+        digitarMensagemIntro("(Ativando em 3… 2… A-A-A-Ativando:)", "falaHiitsumoIntro", "normal", 40, true);
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 144) {
-        digitarMensagemIntro("(Protocolo de emergência: 2. 1. Protocolo.)", "falaHiitsumoIntro");
+        digitarMensagemIntro("(Protocolo de emergência: 2. 1. Protocolo.)", "falaHiitsumoIntro", "normal", 40, true);
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 145) {
@@ -472,7 +472,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 149) {
-        digitarMensagemIntro("(Protocolo de emergência ativado com sucesso, preparando para impacto.)", "falaHiitsumoIntro");
+        digitarMensagemIntro("(Protocolo de emergência ativado com sucesso, preparando para impacto.)", "falaHiitsumoIntro", "normal", 40, true);
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 150) {

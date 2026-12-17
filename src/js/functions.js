@@ -149,7 +149,7 @@ function dispararAvancoDepoisDeDigitacao() {
     }, 0);
 }
 
-function digitarMensagemIntro(texto, elementoId, estado = "normal", velocidade = 40) {
+function digitarMensagemIntro(texto, elementoId, estado = "normal", velocidade = 40, italico = false) {
     const cfg = _INTRO_GIFS[estado] ?? _INTRO_GIFS.normal;
     const cabecaId = cfg.cabecaId ?? "cabecaIntro";
     const hiitsumoId = cfg.hiitsumoId ?? "HiitsumoIntro";
@@ -174,6 +174,7 @@ function digitarMensagemIntro(texto, elementoId, estado = "normal", velocidade =
     avancarAposTerminarDigitacao = false;
     elemento.textContent = "";
     elemento.style.display = "block";
+    elemento.style.fontStyle = italico ? "italic" : "normal"; // itálico só quando pedido (5º parâmetro)
     elemento._introInterval = null;
 
     audio.pause(); audio.currentTime = 0; audio.loop = true;
