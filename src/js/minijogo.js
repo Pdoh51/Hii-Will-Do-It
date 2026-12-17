@@ -40,6 +40,17 @@ const elFundo2 = document.getElementById('fundoJogo2');
 const elMeteoros = Array.from(document.querySelectorAll('#obstaculosJogo .meteoro'));
 const elTelaJogo = document.getElementById('telaJogo');
 
+// ── Pré-carregamento: decodifica as imagens do minijogo antes de ele aparecer (evita piscar na entrada) ──
+const imagensMinijogoProntas = Promise.race([
+    Promise.all(
+        Array.from(elTelaJogo.querySelectorAll('img')).map(img =>
+            (img.decode ? img.decode() : Promise.resolve()).catch(() => { })
+        )
+    ),
+    new Promise(resolve => setTimeout(resolve, 3000)) // segurança: nunca trava a entrada por mais de 3 s
+]);
+
+function minijogoPronto() { return imagensMinijogoProntas; }
 // ── Fundo em loop ────────────────────────────────────────────────────────────
 const VEL_FUNDO = 1.5;
 let offsetFundo = 0;
@@ -224,7 +235,7 @@ function iniciarMinijogo() {
 
 // Sai do minijogo de vez (chamado quando as vidas zeram) e deixa a tela no
 // estilo intro, pronta pra continuar a história a partir daqui.
-function encerrarMinijogo(resultado) {          
+function encerrarMinijogo(resultado) {
     setTimeout(() => {
         jogoAtivo = false;
         elTelaJogo.style.display = 'none';
@@ -238,7 +249,7 @@ function encerrarMinijogo(resultado) {
         introducao.style.pointerEvents = 'auto';
         mensagem.style.pointerEvents = 'auto';
         hiitsumoInicial.style.display = 'none';
-        Hiitsumo.style.display = '';           
+        Hiitsumo.style.display = '';
 
         faseAtual = 4;
         HiitsumoEstado2 = 0;
@@ -393,6 +404,7 @@ function checarGanchoVsMeteoros() {
 // ainda restam vidas (só a última vida usa a caixa com cabeça, mais abaixo).
 const elCaixaFalaJogo = document.getElementById('caixaFalaJogo');
 const elFalaJogo = document.getElementById('falaJogo');
+const elCabecaFalaJogo = document.getElementById('cabecaFalaJogo');
 
 let digitandoJogo = false;
 let pulandoJogo = false;
@@ -402,6 +414,7 @@ let intervaloFalaJogo = null;
 function mostrarFalaJogo(texto, velocidade = 35) {
     definirControlesJogo(false);
     elCaixaFalaJogo.classList.add('visivel');
+    elCabecaFalaJogo.src = './src/img/cabeca-falando.gif';
     elFalaJogo.textContent = '';
     textoCompletoJogo = texto;
     digitandoJogo = true;
@@ -425,6 +438,7 @@ function pararFalaJogo() {
     if (intervaloFalaJogo) clearInterval(intervaloFalaJogo);
     intervaloFalaJogo = null;
     digitandoJogo = false;
+    elCabecaFalaJogo.src = './src/img/cabeca.gif';
 }
 
 function esconderFalaJogo() {
