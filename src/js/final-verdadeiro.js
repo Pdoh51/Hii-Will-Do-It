@@ -1634,23 +1634,6 @@ function tocarEcosDespedida(indice) {
 }
 
 
-// ################################################ PARTE 3 — functions.js (dentro de _INTRO_GIFS, antes do }; final) ###############################################
-/*
-    // ---- Hiitsumo suja: expressões que ainda não têm gif próprio (usam a suja normal até você criar os gifs) ----
-    sujaEmpatica:      { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaFeliz:         { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaV:             { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaMao:           { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaBeicinho:      { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaBeicinhoNormal:{ cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaCorada:        { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaCoradaDedo:    { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaNerd:          { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-    sujaBracoEsticado: { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
-*/
-
-
-
 // ================================================================================================================
 // DIÁRIO — texto em tela grande (70% da tela) com filtro escuro + desfoque no fundo
 // ================================================================================================================
