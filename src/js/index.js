@@ -103,6 +103,8 @@ const antesDinossauro = document.getElementById("antesDinossauro");
 const duranteDinossauro = document.getElementById("duranteDinossauro");
 const depoisDinossauro = document.getElementById("depoisDinossauro");
 const depoisChinesaDinossauro = document.getElementById("depoisChinesaDinossauro");
+const maquinaBatendo = document.getElementById("maquinaBatendo");
+const alarme = document.getElementById("alarme");
 // ================================================================================================================
 // UTILITÁRIOS
 // ================================================================================================================
