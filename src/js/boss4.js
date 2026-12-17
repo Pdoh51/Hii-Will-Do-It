@@ -89,7 +89,7 @@ function tickBoss4() {
         introducao.style.pointerEvents = "auto";
         mensagem.style.pointerEvents = "auto";
         carregar.style.display = "none";
-        digitarMensagemIntro("... Que nostalgia, agora eu me lembrei.", "falaHiitsumoIntro", "empatica");
+        digitarMensagemIntro("... Que nostalgia, agora eu me lembrei.", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 14) {
