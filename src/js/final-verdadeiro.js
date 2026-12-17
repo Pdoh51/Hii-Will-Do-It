@@ -325,7 +325,7 @@ function tickFinalVerdadeiro() {
         opcA.onclick = () => { HiitsumoEstado4 = 64; tickFinalVerdadeiro(); };
         opcB.onclick = () => { HiitsumoEstado4 = 61; tickFinalVerdadeiro(); };
 
-        } else if (HiitsumoEstado4 === 61) {
+    } else if (HiitsumoEstado4 === 61) {
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(Hiitsumo balança a cabeça negativamente.)", "falaHiitsumoIntro", "sujaTriste");
@@ -469,7 +469,7 @@ function tickFinalVerdadeiro() {
         digitarMensagemIntro("(E você anda, porque em algum lugar dentro do seu peito você sabia que tinha que ir.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
-        } else if (HiitsumoEstado4 === 86) {
+    } else if (HiitsumoEstado4 === 86) {
         const maquinaLonge = document.getElementById("maquinaLonge");
         if (maquinaLonge) maquinaLonge.remove();
 
@@ -517,24 +517,18 @@ function tickFinalVerdadeiro() {
         digitarMensagemIntro("(Só lhe resta entrar na máquina e explorar.)", "falaHiitsumoIntro");
         HiitsumoEstado4 = 95; // pula a outra opção
 
-        } else if (HiitsumoEstado4 === 95) {
-        duranteFinal.loop = true;
-        duranteFinal.play();
-
-        digitarMensagemIntro("(É realmente a mesma máquina do tempo que você conhece.)", "falaHiitsumoIntro");
+    } else if (HiitsumoEstado4 === 94) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("(Você põe a mão na porta. Ela abre com o comando.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 95) {
         duranteFinal.loop = true;   // Glowing Snow
         duranteFinal.play();
 
-        // IMAGEM EM TELA CHEIA: fundo-maquina.png
-        fundoImg.src = "./src/img/fundo-maquina.png";
-        fundoImg.style.display = "flex";
-
         digitarMensagemIntro("(É realmente a mesma máquina do tempo que você conhece.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
-
     } else if (HiitsumoEstado4 === 96) {
         digitarMensagemIntro("(Você vê cinco medalhas, indo da 123º até a 127º edição, sendo a da 123º edição do primeiro lugar e todo o resto são medalhas de prata.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
@@ -557,9 +551,78 @@ function tickFinalVerdadeiro() {
         abrirDiario();
         HiitsumoEstado4 += 1;
 
-    } else if (HiitsumoEstado4 === 100) {
+        } else if (HiitsumoEstado4 === 100) {
+        // Fecha o diário e pergunta se continua lendo
         fecharDiario();
-        // continua aqui (depois do diário)
+        mensagem.style.display = "flex";
+        digitarMensagemIntro("(Continuar lendo?)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 101) {
+        mensagem.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"Sim."', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"Não."', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado4 = 102; tickFinalVerdadeiro(); };
+        opcB.onclick = () => { HiitsumoEstado4 = 106; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 102) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("(Nas últimas duas páginas estava escrito:)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 103) {
+        // 1ª página extra: 23 e 24 de Agosto de 2306
+        mensagem.style.display = "none";
+        abrirDiario(DIARIO_TEXTO_2);
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 104) {
+        // "Muda a página": 25 de Agosto e 4 de setembro de 2306
+        mudarPaginaDiario(DIARIO_TEXTO_3);
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 105) {
+        fecharDiario();
+        mensagem.style.display = "flex";
+        digitarMensagemIntro("(Parece que isso é tudo. Não há motivo para bisbilhotar mais.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 = 107; // pula a resposta da outra opção
+
+    } else if (HiitsumoEstado4 === 106) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("(Você decide manter a privacidade dela e não ler o diário.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 107) {
+        // O diário sai de cena: volta o fundo da máquina
+        fundoImg.src = "./src/img/fundo-maquina.webp";
+        fundoImg.style.display = "flex";
+
+        digitarMensagemIntro("(Você continua explorando e procurando algo útil. Até que encontra uma trava eletrônica com um painel de senha.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 108) {
+        digitarMensagemIntro("(É a trava eletrônica das engrenagens.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 109) {
+        digitarMensagemIntro("(Ao lado do painel, tem três frases:)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 110) {
+        digitarMensagemIntro("(“A minha favorita, a que mais me faz rir.”)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 111) {
+        digitarMensagemIntro("(“O meu Hobby, uma coisa que quero trabalhar com.”)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 112) {
+        digitarMensagemIntro("(“O inventor que mais admiro”)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+        // continua aqui (estado 113): aparece a caixa de texto da primeira senha
     }
 }
 
@@ -576,9 +639,44 @@ const DIARIO_TEXTO = [
     "E já que eu não consigo dormir agora, acho que vou voltar pro sensor, parece uma boa pra mim."
 ].join("\n\n");
 
+const DIARIO_TEXTO_2 = [
+    "23 de Agosto de 2306",
+    "Eu tô enjoada. Não vou pra faculdade amanhã. Tenho que falar pros meus amigos pra eles acharem outra pessoa pro grupo, só por precaução. A mãe se esqueceu de comprar os remédios pra dor de cabeça de novo, não consigo sair agora de noite. Meu peito tá doendo e minha mãe tá com raiva de mim de novo e eu não sei o que eu falei de tão errado.",
+    "Eu não quero sair de casa, não quero sair do meu quarto. Eu não quero ver aquela maldita máquina de novo.",
+    "Não é minha culpa, eu não fiz nada de errado. Mas se eu tivesse tentando mais um pouco, se eu tivesse estudado um pouco mais, se eu tivesse me dedicado mais. As coisas poderiam ter terminado diferente?",
+    "24 de Agosto de 2306",
+    "Eu pensava que não podia piorar, mas é claro que piorou. Agora até meus amigos estão com raiva de mim. Eu sabia que eles estavam tomando vantagem em cima de mim, mas eu não me importava, eu realmente gostava deles."
+].join("\n\n");
+
+const DIARIO_TEXTO_3 = [
+    "25 de Agosto de 2306",
+    "Hoje fui pra faculdade. Vou faltar amanhã. Não sei para que estou escrevendo nesse diário. Não sei o que fazer. Me esqueci de comprar o remédio pra enjôo.",
+    "4 de setembro de 2306",
+    "Eu vou consertar a máquina do tempo. Eu preciso."
+].join("\n\n");
+
+// Troca a página do diário (a caixa some, o texto é trocado e a nova página começa a ser digitada)
+function mudarPaginaDiario(texto) {
+    const caixa = document.getElementById("diarioCaixa");
+    const alvo = document.getElementById("textoDiario");
+    if (!caixa || !alvo) return;
+
+    window.diarioAguardando = true; // durante a troca, cliques não avançam a história
+    caixa.style.transition = "opacity 0.4s ease";
+    caixa.style.opacity = "0";
+
+    setTimeout(() => {
+        alvo.textContent = "";
+        caixa.scrollTop = 0;
+        caixa.style.opacity = "1";
+        window.diarioAguardando = false;
+        digitarMensagemIntro(texto, "textoDiario", "normal", 25);
+    }, 450);
+}
+
 const DIARIO_ESPERA_MS = 2000; // pausa antes da fala começar
 
-function abrirDiario() {
+function abrirDiario(textoPagina = DIARIO_TEXTO) {
     if (document.getElementById("diarioOverlay")) return;
 
     if (!document.getElementById("diarioEstilo")) {
@@ -627,7 +725,7 @@ function abrirDiario() {
 
     setTimeout(() => {
         window.diarioAguardando = false;
-        digitarMensagemIntro(DIARIO_TEXTO, "textoDiario", "normal", 25);
+        digitarMensagemIntro(textoPagina, "textoDiario", "normal", 25);
     }, DIARIO_ESPERA_MS);
 }
 

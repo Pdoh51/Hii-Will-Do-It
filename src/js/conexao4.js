@@ -149,15 +149,15 @@ function tickConexao4() {
         hiitsumoInicial.style.visibility = "visible";
         cabecaIntro.style.display = "flex";
 
-        digitarMensagemIntro("Eu precisava estudar bastante pra ajudar meu pai a construir a máquina, então eu tirei todas as minhas redes sociais para eu me focar ao máximo.", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Eu precisava estudar bastante pra ajudar meu pai a construir a máquina, então eu tirei todas as minhas redes sociais para eu me focar ao máximo.", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 51) {
-        digitarMensagemIntro("Meu pai não reclamava muito de filmes, e eu gostava. Mas eu queria algo que eu não precisasse prestar atenção também.", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Meu pai não reclamava muito de filmes, e eu gostava. Mas eu queria algo que eu não precisasse prestar atenção também.", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 52) {
-        digitarMensagemIntro("Eu percebi que ele não reclamava dos programas de TV, então eu ficava assistindo até tarde quando eu não queria estudar mesmo!", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Eu percebi que ele não reclamava dos programas de TV, então eu ficava assistindo até tarde quando eu não queria estudar mesmo!", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 53) {
@@ -252,6 +252,7 @@ function tickConexao4() {
         digitarMensagemIntro("(Mas, passando a hora chegou o momento em que…)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 101) {
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(TRUNK!)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 102) {
