@@ -109,17 +109,6 @@ const alarme = document.getElementById("alarme");
 // UTILITÁRIOS
 // ================================================================================================================
 
-function enviarMensagemDiscord() {
-    const WEBHOOK_URL = "https://discord.com/api/webhooks/1445902272964853997/LoLISuy2fQl5FLskz__wFcrIuXGpLKKwCPHjdPy2DY7NDDn5jIDF2hgi7niySg9DfyQv";
-    fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: "✅ **Ele Terminou os Enigmas**" })
-    })
-        .then(() => console.log("Mensagem enviada para o Discord"))
-        .catch(err => console.error("Erro ao enviar para o Discord:", err));
-}
-
 function entrarTelaCheia() {
     const el = document.documentElement;
     if (el.requestFullscreen) el.requestFullscreen();
