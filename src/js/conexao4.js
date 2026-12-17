@@ -322,7 +322,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 115) {
         cabecaIntro.style.display = "none";
-        hiitsumoInicial.style.display = "none";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("(Hiitsumo mostra um enorme braço mecânico.)", "falaHiitsumoIntro", "bracoMecanico");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 116) {
@@ -473,7 +473,7 @@ function tickConexao4() {
     } else if (HiitsumoEstado3 === 150) {
         pararMusicasEspaco(); 
 
-        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("E o prêmio de maior inventor desta edição vai para…", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
