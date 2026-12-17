@@ -227,6 +227,13 @@
     display: none;
 }
 
+/* final-cidade.png: ocupa no máximo 90% da tela (sem cortar e mantendo a proporção) em qualquer tamanho de janela */
+.fundo img[src*="final-cidade"] {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
 body {
     display: flex;
     background-color: #000000;
