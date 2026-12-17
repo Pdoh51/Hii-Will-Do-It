@@ -10,7 +10,7 @@
 // ── Controle das músicas do espaço ─────────────────────────────────────────
 // Faixas: antesEspaco · duranteEspaco. Só uma toca por vez.
 // Se a faixa pedida já está tocando, NÃO reinicia.
-const VOLUME_ESPACO = 0.4; // 40% do volume original
+const VOLUME_ESPACO = 0.1; // 10% do volume original
 function trocarMusicaEspaco(nova) {
     [antesEspaco, duranteEspaco].forEach(f => {
         if (f && f !== nova) { f.pause(); f.currentTime = 0; }
