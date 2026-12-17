@@ -497,9 +497,9 @@ function tickConexao4() {
         setTimeout(() => { HiitsumoEstado3 = 152; tickConexao4(); }, 1000);
 
     } else if (HiitsumoEstado3 === 152) {
-        // Silêncio por uns 3 segundos
+        // Silêncio por uns 10 segundos
         HiitsumoEstado3 = 999;
-        setTimeout(() => { HiitsumoEstado3 = 153; tickConexao4(); }, 5000);
+        setTimeout(() => { HiitsumoEstado3 = 153; tickConexao4(); }, 10000);
 
     } else if (HiitsumoEstado3 === 153) {
         // Mesmo "blang blang blang" do começo do jogo
