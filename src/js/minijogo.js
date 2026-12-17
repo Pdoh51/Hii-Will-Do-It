@@ -496,6 +496,37 @@ document.addEventListener('click', () => {
     if (cb) cb();
 });
 
+// ── Fim de jogo (vidas zeradas) ──────────────────────────────────────────────
+// Registrado UMA vez, fora do loop. Antes isso ficava dentro de atualizar() e
+// criava um novo listener a cada frame: um clique disparava centenas de vezes
+// encerrarMinijogo/tickConexao4 e a história pulava/travava.
+const elFimDeJogo = document.getElementById('fimDeJogo');
+let fimDeJogoAberto = false;
+
+function mostrarFimDeJogo() {
+    if (fimDeJogoAberto) return;
+    fimDeJogoAberto = true;
+    definirControlesJogo(false);            // sem controlar enquanto os botões estão na tela
+    elFimDeJogo.classList.add('visivel');
+}
+
+document.getElementById('btnTentarDeNovo').addEventListener('click', (e) => {
+    e.stopPropagation();                    // não deixa o listener global do index.js tratar esse clique
+    if (!fimDeJogoAberto) return;
+    fimDeJogoAberto = false;
+    elFimDeJogo.classList.remove('visivel');
+    reiniciarJogo(true);                    // tira 1 meteoro e volta direto ao jogo, sem repetir as falas
+    definirControlesJogo(true);
+});
+
+document.getElementById('btnAceitarDestino').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!fimDeJogoAberto) return;
+    fimDeJogoAberto = false;
+    elFimDeJogo.classList.remove('visivel');
+    encerrarMinijogo('derrota');            // -> conexao4 estado 130 (falas de derrota)
+});
+
 // ── Atualização por frame ─────────────────────────────────────────────────────
 function atualizar() {
     if (!jogoAtivo) return;
@@ -567,6 +598,7 @@ function atualizar() {
                 obsCapturado = null;
 
                 if (vidas <= 0) {
+                    estadoJogo = ESTADO.PARADO; // congela o gancho; só os botões do fim de jogo comandam daqui
                     mostrarFimDeJogo();
                 } else if (vidas == 2) {
                     mostrarFalaJogo(`${nomePlayer}, você ainda poderia ser pior, acredite. Duas chances ainda.`);
@@ -580,24 +612,6 @@ function atualizar() {
             }
         }
     }
-
-    const elFimDeJogo = document.getElementById('fimDeJogo');
-
-    function mostrarFimDeJogo() {
-        definirControlesJogo(false);            // sem controlar enquanto os botões estão na tela
-        elFimDeJogo.classList.add('visivel');
-    }
-
-    document.getElementById('btnTentarDeNovo').addEventListener('click', () => {
-        elFimDeJogo.classList.remove('visivel');
-        reiniciarJogo(true);                    // tira 1 meteoro e volta direto ao jogo, sem repetir as falas
-        definirControlesJogo(true);
-    });
-
-    document.getElementById('btnAceitarDestino').addEventListener('click', () => {
-        elFimDeJogo.classList.remove('visivel');
-        encerrarMinijogo('derrota');
-    });
 
     if (estadoJogo !== ESTADO.LANCANDO && estadoJogo !== ESTADO.RETRAINDO) {
         gancho.x = PERS_X + PERS_TAM;

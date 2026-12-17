@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 3, estado2: 0, estado3: 0 };
+const TESTE = { ativo: true, fase: 4, estado2: 0, estado3: 100 };
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -247,8 +247,8 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             mensagem2.style.display = "flex";
             cabeca1.style.display = "none";
             bossImg.style.display = "flex";
-        } else if ((faseAtual === 1 || faseAtual === 2 || faseAtual === 3) && HiitsumoEstado2 === 0) {
-            // Pré-boss 2 / Conexão 2 / Conexão 3 — tela de intro (fundo + introducao)
+        } else if ((faseAtual === 1 || faseAtual === 2 || faseAtual === 3 || faseAtual === 4) && HiitsumoEstado2 === 0) {
+            // Pré-boss 2 / Conexão 2 / Conexão 3 / Conexão 4 — tela de intro (fundo + introducao)
             fundo.style.display = "flex";
             introducao.style.display = "flex";
             mensagem.style.display = "flex";
@@ -260,6 +260,7 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             if (faseAtual === 1) setTimeout(tickBoss2Pre, 1000); // 1ª fala: "(Vocês estão num lugar escuro de novo.)"
             if (faseAtual === 2) setTimeout(tickConexao2, 1000); // 1ª fala da conexão 2: "(A máquina aparece na frente de vocês dois.)"
             if (faseAtual === 3) setTimeout(tickConexao3, 1000); // 1ª fala da conexão 3: "(Em seguida, entrou na máquina do tempo e ligou.)"
+            if (faseAtual === 4) setTimeout(tickConexao4, 1000); // roda o estado definido em TESTE.estado3 (ex.: 100)
         } else if (faseAtual === 2 && HiitsumoEstado2 > 0) {
             // Boss 3 — monta igual à transição do fim da conexão 2 (estado 85)
             introducao.style.pointerEvents = "none";

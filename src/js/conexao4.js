@@ -7,6 +7,21 @@
 // Os dois ramos convergem no estado 100
 // ================================================================================================================
 
+// ── Controle das músicas do espaço ─────────────────────────────────────────
+// Faixas: antesEspaco · duranteEspaco. Só uma toca por vez.
+// Se a faixa pedida já está tocando, NÃO reinicia.
+const VOLUME_ESPACO = 0.4; // 40% do volume original
+function trocarMusicaEspaco(nova) {
+    [antesEspaco, duranteEspaco].forEach(f => {
+        if (f && f !== nova) { f.pause(); f.currentTime = 0; }
+    });
+    if (!nova) return;
+    nova.loop = true;
+    nova.volume = VOLUME_ESPACO;
+    if (nova.paused) nova.play();
+}
+function pararMusicasEspaco() { trocarMusicaEspaco(null); }
+
 function tickConexao4() {
 
     // ============================================================================================================
@@ -244,8 +259,7 @@ function tickConexao4() {
         HiitsumoEstado3 = 100;
 
     } else if (HiitsumoEstado3 === 100) {
-        antesEspaco.pause();
-        antesEspaco.loop = false;
+        pararMusicasEspaco();
 
         cabecaIntro.style.display = "none";
         hiitsumoInicial.style.display = "none";
@@ -256,9 +270,7 @@ function tickConexao4() {
         digitarMensagemIntro("(TRUNK!)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 102) {
-        duranteEspaco.play();
-        duranteEspaco.Volume = 0.2;
-        duranteEspaco.loop = true;
+        trocarMusicaEspaco(duranteEspaco);
 
         digitarMensagemIntro("(A máquina do tempo chegou no destino estabelecido por Hiitsumo.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
@@ -456,8 +468,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 150) {
-        duranteEspaco.pause();   // só o texto, sem som
-        duranteEspaco.loop = false;
+        pararMusicasEspaco(); 
 
         digitarMensagemIntro("E o prêmio de maior inventor desta edição vai para…", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
@@ -650,8 +661,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 203) {
-        duranteEspaco.pause();
-        duranteEspaco.loop = false;
+        pararMusicasEspaco();
 
         digitarMensagemIntro("Eeeeeeeeeeeeeee é melhor eu parar de falar, né.", "falaHiitsumoIntro", "normal");
         HiitsumoEstado3 += 1;
