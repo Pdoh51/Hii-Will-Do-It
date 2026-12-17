@@ -89,6 +89,14 @@ function tickBoss4() {
         introducao.style.pointerEvents = "auto";
         mensagem.style.pointerEvents = "auto";
         carregar.style.display = "none";
+        cabeca.style.display = "flex";
+
+        // NOVO: cabeça ao lado da fala + Hiitsumo em cima
+        cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+
         digitarMensagemIntro("... Que nostalgia, agora eu me lembrei.", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado2 += 1;
 
@@ -103,14 +111,14 @@ function tickBoss4() {
         opcoes1.style.display = "none";
         cabeca1.style.display = "none";
         cabeca.style.display = "none";
-        
+
 
         digitarMensagem_Boss(`(Tem uma pasta com programas de variedades, especificamente programas de variedades coreanos e o programa da Graciane.)`, "falaBoss", "computador");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 16) {
         cabeca1.style.display = "flex";
         cabeca.style.display = "flex";
-        mensagem1.style.display = "flex";
+        mensagem1.style.display = "none";   // NOVO: estava "flex" (ligava a caixa da tela de boss)
         mensagem2.style.display = "none";
         fundo.style.display = "flex";
         introducao.style.display = "flex";
@@ -119,6 +127,13 @@ function tickBoss4() {
         introducao.style.pointerEvents = "auto";
         mensagem.style.pointerEvents = "auto";
         carregar.style.display = "none";
+
+        // NOVO: cabeça ao lado da fala + Hiitsumo em cima
+        cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+
         digitarMensagemIntro("Ah, que saudade da época que eu assistia esses programas.", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado2 += 1;
 
