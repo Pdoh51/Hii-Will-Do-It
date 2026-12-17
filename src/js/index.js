@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 4, estado2: 0, estado3: 100 };
+const TESTE = { ativo: true, fase: 4, estado2: 0, estado3: 120 };
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -262,7 +262,11 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
             if (faseAtual === 1) setTimeout(tickBoss2Pre, 1000); // 1ª fala: "(Vocês estão num lugar escuro de novo.)"
             if (faseAtual === 2) setTimeout(tickConexao2, 1000); // 1ª fala da conexão 2: "(A máquina aparece na frente de vocês dois.)"
             if (faseAtual === 3) setTimeout(tickConexao3, 1000); // 1ª fala da conexão 3: "(Em seguida, entrou na máquina do tempo e ligou.)"
-            if (faseAtual === 4) setTimeout(tickConexao4, 1000); // roda o estado definido em TESTE.estado3 (ex.: 100)
+            if (faseAtual === 4) {
+                // A música do espaço começa no estado 102 da conexão 4; no teste a partir de 102+ ela precisa ser ligada aqui
+                if (HiitsumoEstado3 >= 102 && HiitsumoEstado3 <= 121) trocarMusicaEspaco(duranteEspaco);
+                setTimeout(tickConexao4, 1000); // roda o estado definido em TESTE.estado3 (ex.: 120)
+            }
         } else if (faseAtual === 2 && HiitsumoEstado2 > 0) {
             // Boss 3 — monta igual à transição do fim da conexão 2 (estado 85)
             introducao.style.pointerEvents = "none";
