@@ -423,6 +423,11 @@ function tickConexao4() {
     } else if (HiitsumoEstado3 === 138) {
         cabecaIntro.style.display = "none";
         hiitsumoInicial.style.display = "none";
+
+        alarme.play();
+        alarme.loop = true;
+        alarme.volume = 0.3;
+
         digitarMensagemIntro("(A máquina rangeu com todas as suas engrenagens e parafusos querendo, desejando quebrar. Quase desistindo.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -472,6 +477,7 @@ function tickConexao4() {
 
     } else if (HiitsumoEstado3 === 150) {
         pararMusicasEspaco(); 
+        alarme.pause(); alarme.currentTime = 0;
 
         hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("E o prêmio de maior inventor desta edição vai para…", "falaHiitsumoIntro");
@@ -484,6 +490,8 @@ function tickConexao4() {
         overlay.id = "overlayImpacto";
         overlay.style.cssText = "position:fixed;inset:0;background:#000;z-index:9999;";
         document.body.appendChild(overlay);
+
+        maquinaBatendo.play();
 
         HiitsumoEstado3 = 999; // estado de espera
         setTimeout(() => { HiitsumoEstado3 = 152; tickConexao4(); }, 1000);
@@ -588,7 +596,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 168) {
-        digitarMensagemIntro("Não deveria. Mas eu tenho a impressão de que estou trazendo um monte dos meus problemas nesse recomeço.", "falaHiitsumoIntro", "costas");
+        digitarMensagemIntro("Não deveria. Mas eu tenho a impressão de que nunca vou escapar dos meus problemas.", "falaHiitsumoIntro", "costas");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 169) {
