@@ -551,7 +551,7 @@ function tickFinalVerdadeiro() {
         abrirDiario();
         HiitsumoEstado4 += 1;
 
-        } else if (HiitsumoEstado4 === 100) {
+    } else if (HiitsumoEstado4 === 100) {
         // Fecha o diário e pergunta se continua lendo
         fecharDiario();
         mensagem.style.display = "flex";
@@ -623,8 +623,1032 @@ function tickFinalVerdadeiro() {
         digitarMensagemIntro("(“O inventor que mais admiro”)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
         // continua aqui (estado 113): aparece a caixa de texto da primeira senha
+    } else if (HiitsumoEstado4 === 113) {
+        // Aparece a caixa de texto da primeira senha
+        mostrarCampoSenha(["Graciane", "graciane"], () => { HiitsumoEstado4 = 114; tickFinalVerdadeiro(); });
+        HiitsumoEstado4 = 999; // espera a senha ser digitada
+
+    } else if (HiitsumoEstado4 === 114) {
+        digitarMensagemIntro("Insira segunda senha.", "falaHiitsumoIntro");
+        mostrarCampoSenha(["Brinquedo", "Brinquedos", "brinquedo", "brinquedos"], () => { HiitsumoEstado4 = 115; tickFinalVerdadeiro(); });
+        HiitsumoEstado4 = 999;
+
+    } else if (HiitsumoEstado4 === 115) {
+        digitarMensagemIntro("Insira terceira senha.", "falaHiitsumoIntro");
+        mostrarCampoSenha(["Pai", "pai", "Papai", "papai"], () => { HiitsumoEstado4 = 116; tickFinalVerdadeiro(); });
+        HiitsumoEstado4 = 999;
+
+    } else if (HiitsumoEstado4 === 116) {
+        digitarMensagemIntro("(A engrenagem se moveu.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 117) {
+        digitarMensagemIntro("(Você vai até a porta e olha para o interior da máquina do tempo uma vez.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 118) {
+        // IMAGEM EM TELA CHEIA: panfleto.webp ("Hiitsumo Will do it")
+        fundoImg.src = "./src/img/panfleto.webp";
+        fundoImg.style.display = "flex";
+        digitarMensagemIntro("(Seus olhos grudam no panfleto colado na parede de Hiitsumo. Você sente algo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 119) {
+        digitarMensagemIntro("(Você sente algo no seu estômago e sente algo apertar seu coração)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 120) {
+        // última mensagem com o panfleto na tela; na próxima ele some
+        digitarMensagemIntro("(Você precisa ir.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 121) {
+        // O panfleto some: volta o fundo da máquina
+        fundoImg.src = "./src/img/fundo-maquina.webp";
+        digitarMensagemIntro("(Você estende as mãos e com um giro suave, a engrenagem dourada é removida da máquina do tempo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 122) {
+        document.querySelector(".engrenagens").style.opacity = "1";
+        atualizarEngrenagem();
+        digitarMensagemIntro("(Você adquire a quinta engrenagem.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 123) {
+        document.querySelector(".engrenagens").style.opacity = "0";
+        digitarMensagemIntro("(Mas não tem nada que você possa fazer com a engrenagem. Você não pode consertar a máquina do tempo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 124) {
+        digitarMensagemIntro("(Tem algo que você pode fazer nesta situação agoniante?)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 125) {
+        digitarMensagemIntro("(Tem algo que você poderia fazer por Hiitsumo?)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 126) {
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"Sim."', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"Não."', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado4 = 127; tickFinalVerdadeiro(); };
+        opcB.onclick = () => { HiitsumoEstado4 = 127; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 127) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("(Mesmo impotente, você sabe claramente que essa história, a história dessa engrenagem que pesa tanto em suas mãos. A história da máquina do tempo que ninguém pode consertar.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 128) {
+        digitarMensagemIntro("(A história toda é sobre ela.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 129) {
+        digitarMensagemIntro("(Você precisa ir.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 130) {
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"*Falar com Hiitsumo*"', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"..."', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado4 = 131; tickFinalVerdadeiro(); };
+        opcB.onclick = () => { HiitsumoEstado4 = 130; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 131) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        // Volta ao vazio: fundo preto
+        fundoImg.style.display = "none";
+        fundo.style.background = "#000";
+        digitarMensagemIntro("(Apesar de tão pequeno e impotente no grande limbo. Por um momento, você sente que fez uma grande escolha.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 132) {
+        digitarMensagemIntro("(Após passar pelo caminho, você chega ao encontro de Hiitsumo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 133) {
+        digitarMensagemIntro("(Ela está sentada no chão, abraçando a própria perna e com a cara afundada no joelho)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 134) {
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"Hiitsumo!"', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"..."', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado4 = 135; tickFinalVerdadeiro(); };
+        opcB.onclick = () => { HiitsumoEstado4 = 136; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 135) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("(Ela levanta a cabeça devagar e olha para você.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 = 138;
+
+    } else if (HiitsumoEstado4 === 136) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("(Você espera uma reação dela, mas parece que ela está tentando te ignorar.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 137) {
+        digitarMensagemIntro("(Mas, não leva muito tempo para ela levantar a cabeça e olhar para você.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 138) {
+        digitarMensagemIntro("(A expressão dela se abre em surpresa, porém, ela torna a falar em sussurros e com um semblante cansado.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 139) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro(`${nomePlayer}... onde você…`, "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 140) {
+        digitarMensagemIntro("...", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 141) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Ela se levanta e você entrega a engrenagem para ela. Ela quase cai da mão dela quando você entrega, mas ela não reage.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 142) {
+        digitarMensagemIntro("(Hiitsumo anda sem olhar para frente, encarando a engrenagem e observando o próprio reflexo na superfície polida.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 143) {
+        digitarMensagemIntro("(Ela vai até a porta da máquina do tempo e se abaixa para acoplar a engrenagem. As mãos de Hiitsumo tremem um pouco.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 144) {
+        digitarMensagemIntro("(Ela olha de volta as outras quatro engrenagens, o molde da quinta e respira fundo. As mãos dela param de tremer.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 145) {
+        // VER QUAL MUSICA DEVE TOCAR DEPOIS (aqui começa o som de um ruído)
+        digitarMensagemIntro("(Click. Hiitsumo encaixa a última engrenagem.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 146) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro(`... sabe, ${nomePlayer}... eu acho que ela tem um problema no sistema de aceleração… tem um ruído que não tinha antes…`, "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 147) {
+        digitarMensagemIntro("... não, na verdade, eu já escutei esse sim. É na bateria, ela vai desligar em um minuto…", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 148) {
+        digitarMensagemIntro("...", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 149) {
+        digitarMensagemIntro("... Ela está completa… com as 5… ", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 150) {
+        digitarMensagemIntro("Parece uma casinha.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 151) {
+        // VER QUAL MUSICA DEVE TOCAR DEPOIS (aqui o som do ruído para)
+        digitarMensagemIntro("... preciso te perguntar…", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 152) {
+        digitarMensagemIntro("... Onde você… achou aquela engrenagem?...", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 153) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Você explica tudo que aconteceu para Hiitsumo em detalhes.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 154) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("... Entendi.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 155) {
+        digitarMensagemIntro("Em algum momento, a máquina deve ter começado uma viagem sozinha, e veio pra cá e depois voltou pra minha oficina.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 156) {
+        digitarMensagemIntro("Ela ficou aqui, e em algum momento vai voltar pra minha casa…", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 157) {
+        digitarMensagemIntro("Não me lembro de alguma vez ela ter voltado sem uma engrenagem, que estranho.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 158) {
+        digitarMensagemIntro("...", "falaHiitsumoIntro", "sujaSuspiro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 159) {
+        digitarMensagemIntro("Desculpa, tô aqui falando de tudo isso enquanto você deve estar querendo só voltar pra casa.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 160) {
+        digitarMensagemIntro("Mas eu…", "falaHiitsumoIntro", "sujaTriste");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 161) {
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"Você pode falar comigo, Hiitsumo."', "opcaoA");
+        opcB.style.display = "none";
+        opcA.onclick = () => { HiitsumoEstado4 = 162; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 162) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Hiitsumo balança a cabeça como um agradecimento, mas ainda não olha pra você diretamente.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 163) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("Eu já estou a uns dias presa aqui. Fazendo várias viagens no tempo em busca dessas engrenagens.", "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 164) {
+        digitarMensagemIntro("Mas eu não senti saudade nenhuma de casa. Eu não planejava voltar pro presente.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 165) {
+        digitarMensagemIntro("Eu disse tudo aquilo sobre o meu pai e sobre poder tentar de novo e de novo até que a família estivesse reunida, mas eu tava com medo de voltar.", "falaHiitsumoIntro", "sujaTriste");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 166) {
+        digitarMensagemIntro("E eu ainda tô com medo. Eu não sei se eu poderia fazer tudo voltar a ser como era. Mesmo se eu tentasse.", "falaHiitsumoIntro", "sujaAngustiada");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 167) {
+        digitarMensagemIntro("Eu não posso voltar. Eu não quero voltar de verdade.", "falaHiitsumoIntro", "sujaTriste");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 168) {
+        digitarMensagemIntro("Eu não quero tentar de novo. Eu queria mesmo é que… se eu voltasse, tudo estivesse como eu sempre quis.", "falaHiitsumoIntro", "sujaTriste");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 169) {
+        digitarMensagemIntro("Eu queria todo aquele tratamento especial depois que eu ganhei aquela medalha de ouro. Quando eu entrei na faculdade aos 14 anos. Quando eu era o “orgulho do pai”.", "falaHiitsumoIntro", "sujaFranzida");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 170) {
+        digitarMensagemIntro("É patético.", "falaHiitsumoIntro", "sujaFranzida");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 171) {
+        digitarMensagemIntro("Eu tenho maturidade o suficiente pra saber que isso é patético, e eu também sei que não vai ser assim quando eu voltar.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 172) {
+        digitarMensagemIntro("Na verdade, não sei o que eu faria nem SE FOSSE do jeito que eu quero.", "falaHiitsumoIntro", "sujaBeicinhoNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 173) {
+        digitarMensagemIntro("Eu fiquei na expectativa que no dia que a máquina do tempo fosse consertada, eu saberia o que fazer, mas olha só pra mim, ainda sou aquela garotinha cheia de medo.", "falaHiitsumoIntro", "sujaTriste");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 174) {
+        digitarMensagemIntro(`... Eu preciso voltar, ${nomePlayer}, e você também, ${nomePlayer}.`, "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 175) {
+        digitarMensagemIntro("Não sei como… mas precisamos…", "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 176) {
+        digitarMensagemIntro("Você sabe alguma coisa de elétrica ou de mecatrônica? Você não quer ver onde estão os principais problemas da máquina?…", "falaHiitsumoIntro", "sujaBeicinhoNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 177) {
+        digitarMensagemIntro("É, eu acho que não.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 178) {
+        digitarMensagemIntro("Achei que você iria querer pelo menos olhar e tentar resolver, sabe, vai que você tem um dom escondido.", "falaHiitsumoIntro", "sujaRindo");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 179) {
+        digitarMensagemIntro("... Eu sinto que não tô deixando você falar, né?", "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 180) {
+        digitarMensagemIntro("Quando você chegou com a engrenagem parecia que tinha algo pra me falar. Mas eu te cortei antes disso, ou não dei a abertura pra você falar.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 181) {
+        digitarMensagemIntro("O que era?", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 182) {
+        // (a música para aqui) VER QUAL MUSICA DEVE TOCAR DEPOIS
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"Hiitsumo will do it! Eu confio!"', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"Não era nada demais."', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado4 = 186; tickFinalVerdadeiro(); };
+        opcB.onclick = () => { HiitsumoEstado4 = 183; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 183) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("... Tá legal então.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 184) {
+        digitarMensagemIntro("Acho que está nas minhas mãos agora…", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 185) {
+        digitarMensagemIntro("Pra falar a verdade, eu tenho uma ideia de como levar a gente de volta. Mas vou precisar que você confie em mim.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 = 192;
+
+    } else if (HiitsumoEstado4 === 186) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("pfft.... hahahahaha!", "falaHiitsumoIntro", "sujaRindo");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 187) {
+        digitarMensagemIntro("É daquele panfleto? Nunca pensei que alguém ia falar isso pra tentar me motivar.", "falaHiitsumoIntro", "sujaRindo");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 188) {
+        digitarMensagemIntro("Posso considerar que você é um dos meus clientes? Se esse for o caso, não posso te decepcionar.", "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 189) {
+        digitarMensagemIntro("Eu, a maior inventora, engenheira e cientista do século XXIV! I, HIITSUMO, WILL DO IT!", "falaHiitsumoIntro", "sujaV");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 190) {
+        digitarMensagemIntro("Gostou? HAHAHAHA meu Deus, que brega!", "falaHiitsumoIntro", "sujaRindo");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 191) {
+        digitarMensagemIntro("Vamos lá!", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 192) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Mais uma vez, você vê aquele sorriso raro de Hiitsumo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 193) {
+        digitarMensagemIntro("(Ela sabe que você confia nela, falando muito ou pouco, ela sabe disso. E você se pergunta o porque isso parecia importar tanto pra ela.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 194) {
+        digitarMensagemIntro("(Ela pega a caixa de ferramentas e faz ajustes na fiação da máquina, trabalhando com mais afinco do que antes. Como quem já sabe exatamente a solução de um problema e só precisa executá-la.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 195) {
+        digitarMensagemIntro("(Ela instala um pequeno painel do lado de fora da máquina.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 196) {
+        digitarMensagemIntro("(E logo depois ela volta pro painel. Você acompanha ela.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 197) {
+        digitarMensagemIntro("(Ela reajusta as configurações e programa as próximas viagens no tempo. Mas não inicia a viagem ainda.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 198) {
+        digitarMensagemIntro("(Hiitsumo olha para você.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 199) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("Eu gostaria que você clicasse no “começar” quando for a hora.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 200) {
+        digitarMensagemIntro("... É um pouco estranho, eu sinto que já te conheço há muito tempo. Bem, pelo menos, você é a pessoa que eu mais conversei nesses últimos… meses?", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 201) {
+        digitarMensagemIntro("Eu também extravasei tudo que eu tava pensando quando você apareceu. Tipo, eu já tava falando sozinha, então foi ótimo!", "falaHiitsumoIntro", "sujaMao");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 202) {
+        digitarMensagemIntro("Pensando bem… eu tenho que pedir desculpa pra algumas pessoas que eu… evitei ao máximo a um tempo atrás, e que eu fui bem rude com elas…", "falaHiitsumoIntro", "sujaBeicinho");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 203) {
+        digitarMensagemIntro("Você não chegou a ver tudo de mim, ainda tem bastante coisa que eu poderia te contar… na verdade, tem coisa que eu PREFIRO que você não saiba!", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 204) {
+        digitarMensagemIntro("E tem bastante coisa que eu ainda não sei de você…", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 205) {
+        digitarMensagemIntro("Bem, se você fosse uma pessoa ruim, acho que isso já teria transparecido, então pode se considerar Hiitsumo aprovado!", "falaHiitsumoIntro", "sujaV");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 206) {
+        digitarMensagemIntro(`Sem piadas agora, eu quero te agradecer, ${nomePlayer}. É um pouco difícil de explicar em detalhes, mas…`, "falaHiitsumoIntro", "sujaCorada");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 207) {
+        digitarMensagemIntro("Se você não estivesse aqui, eu acho que não ia tentar de novo tão cedo.", "falaHiitsumoIntro", "sujaCorada");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 208) {
+        digitarMensagemIntro(`Obrigada, ${nomePlayer}`, "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 209) {
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"Não foi nada."', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"*Abraçar Hiitsumo.*"', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado4 = 214; tickFinalVerdadeiro(); };
+        opcB.onclick = () => { HiitsumoEstado4 = 210; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 210) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Hiitsumo te abraça de volta mais forte ainda.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 211) {
+        digitarMensagemIntro("(Você sente ela relaxar um pouco.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 212) {
+        digitarMensagemIntro("(Quando vocês se afastam, ela apenas sussura.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 213) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("Obrigada mesmo…", "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 214) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("Bem… agora sobre nossa situação:", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 215) {
+        digitarMensagemIntro("Eu não posso controlar o tempo. É verdade, essa máquina é muito limitada.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 216) {
+        digitarMensagemIntro("Por isso, ao invés de nós trabalharmos nela até que ela possa ir pra qualquer lugar...", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 217) {
+        digitarMensagemIntro("Nós vamos fazer ELA trabalhar até que nós possamos ir pra qualquer lugar.", "falaHiitsumoIntro", "sujaNerd");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 218) {
+        digitarMensagemIntro(`Faça as honras, ${nomePlayer}!`, "falaHiitsumoIntro", "sujaBracoEsticado");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 219) {
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"*Apertar o botão.*"', "opcaoA");
+        opcB.style.display = "none";
+        opcA.onclick = () => { HiitsumoEstado4 = 220; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 220) {
+        // COMEÇA MÚSICA RESOLUÇÃO (doopes - some day, that place in time) - VER QUAL MUSICA DEVE TOCAR DEPOIS
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(O ruído de ativação da máquina toca mais uma vez.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 221) {
+        digitarMensagemIntro("(Dessa vez, a luz azul do monitor brilha sobre você como um holofote. Você não se sente tão pequeno, pelo contrário.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 222) {
+        digitarMensagemIntro("(Era exatamente ali que você precisava estar.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 223) {
+        digitarMensagemIntro("(Hiitsumo toca no seu ombro e puxa você para a porta.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 224) {
+        digitarMensagemIntro("(Tem pequenas luzes azuis no céu, aparecendo e desaparecendo. Elas estão onde você não pode chegar.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 225) {
+        digitarMensagemIntro("(Então, elas vieram até você. Hiitsumo fez elas virem.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 226) {
+        digitarMensagemIntro("(Máquinas do tempo. São incontáveis máquinas do tempo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 227) {
+        digitarMensagemIntro("(Elas estão por todos os lados, preenchendo o grande limbo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 228) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro(`${nomePlayer}, você entende o que está acontecendo?`, "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 229) {
+        mensagem.style.display = "none";
+        cabecaIntro.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"Sim"', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"Não"', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado4 = 237; tickFinalVerdadeiro(); };
+        opcB.onclick = () => { HiitsumoEstado4 = 230; tickFinalVerdadeiro(); };
+
+    } else if (HiitsumoEstado4 === 230) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("Esse limbo é a estrada para as viagens no tempo, a máquina sempre precisa passar por aqui quando quer pular de um tempo e um lugar para um outro. Ele é o atalho para qualquer lugar do nosso universo.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 231) {
+        digitarMensagemIntro("Eu consigo trazer a máquina pra cá, mas eu não consigo achar o caminho de volta, e nem ir pra onde eu quero.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 232) {
+        digitarMensagemIntro("Então, eu programei uma viagem pra agora, e quando a máquina perceber que está aqui, automaticamente programa uma viagem pro segundo anterior.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 233) {
+        digitarMensagemIntro("É a mesma máquina viajando pro mesmo lugar e pro mesmo horário… eu não sei porque isso funciona aqui, todos os meus testes até então tinham provado que a máquina não criava cópias.", "falaHiitsumoIntro", "sujaNormal");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 234) {
+        digitarMensagemIntro("Mas quando você me contou sobre a outra máquina do tempo que estava aqui… eu pensei nessa possibilidade.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 235) {
+        digitarMensagemIntro("Uma máquina do tempo não vai necessariamente achar o caminho para um tempo e um lugar específico, mas alguma dessas PRECISA encontrar o caminho certo.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 236) {
+        digitarMensagemIntro("Estamos rolando dados até alcançarmos o resultado que queremos!", "falaHiitsumoIntro", "sujaBracoEsticado");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 237) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("Todas elas vão achar um caminho diferente e depois disso, vão começar uma viagem pra fora desse limbo. O painel que eu instalei fala o ano que elas estão indo.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 238) {
+        digitarMensagemIntro(`Vamos achar o seu ano, ${nomePlayer}.`, "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 239) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        // IMAGEM EM TELA CHEIA: hiitsumo-costas.webp (ela de costas)
+        fundo.style.display = "flex";
+        fundoImg.src = "./src/img/hiitsumo-costas.webp";
+        fundoImg.style.display = "flex";
+        digitarMensagemIntro("(Hiitsumo avança na sua frente, correndo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 240) {
+        digitarMensagemIntro("(Nada disso parece real.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 241) {
+        digitarMensagemIntro("(Seu corpo se move sozinho, seguindo Hiitsumo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 242) {
+        digitarMensagemIntro("(Você olha para os números nos paineis ao seu redor.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 243) {
+        digitarMensagemIntro("(2034. 1258. -0019. 2508. 0245. 2340. 3672. 0921. -1534.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 244) {
+        digitarMensagemIntro("(Mas você não poderia estar procurando menos por seu caminho de volta pra casa.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 245) {
+        digitarMensagemIntro("(As possibilidades que haviam ao seu redor que haviam se tornado possíveis pela grande invenção de Hiitsumo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 246) {
+        digitarMensagemIntro("(Sua cabeça entrou em um espiral de pensamentos.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 247) {
+        digitarMensagemIntro("(E ela interrompe todos eles com a própria voz.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 248) {
+        // a imagem dela de costas continua na tela: só aparece a caixa de texto (sem o sprite)
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro(`É bem bonito, não é, ${nomePlayer}?`, "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 249) {
+        digitarMensagemIntro("Eu só tenho isso pra dizer, você parecia muito quieto então queria falar algo pra quebrar o gelo.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 250) {
+        digitarMensagemIntro(`Você pode se expressar mais, ${nomePlayer}. É bom ouvir o que você está pensando.`, "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 251) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        // IMAGEM EM TELA CHEIA: duas-maquinas.webp
+        fundoImg.src = "./src/img/duas-maquinas.webp";
+        fundoImg.style.display = "flex";
+        digitarMensagemIntro("(Hiitsumo desacelera a corrida até que vocês ficam a frente de duas máquinas do tempo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 252) {
+        digitarMensagemIntro("(Uma de 2309. Uma de 2026.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 253) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        // A imagem desaparece: volta o fundo preto
+        fundoImg.style.display = "none";
+        fundo.style.background = "#000";
+        digitarMensagemIntro(`Que conveniente, ${nomePlayer}. Você trouxe sorte pra gente.`, "falaHiitsumoIntro", "sujaRindo");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 254) {
+        digitarMensagemIntro("Tem algo que eu quero te entregar. Toma.", "falaHiitsumoIntro", "sujaFeliz");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 255) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Hiitsumo te entrega um pedaço de sucata)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 256) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro("É um fragmento bem pequeno da máquina do tempo. Eu tenho um também", "falaHiitsumoIntro", "sujaCoradaDedo");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 257) {
+        digitarMensagemIntro("Se caso algo aconteça, eu posso te encontrar, em teoria.", "falaHiitsumoIntro", "sujaMao");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 258) {
+        digitarMensagemIntro("Guarda isso bem, viu?", "falaHiitsumoIntro", "sujaV");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 259) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Só resta você voltar para casa.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 260) {
+        digitarMensagemIntro("(Hiitsumo toca na porta da máquina de 2026 e te guia até ela.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 261) {
+        digitarMensagemIntro("(Você anda lentamente até ela e para na porta, um pouco desnorteado.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 262) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro(`Se cuida, ${nomePlayer}...`, "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 263) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(Hiitsumo te abraça. Sua respiração para por um momento.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 264) {
+        digitarMensagemIntro("(Os braços dela apertam ao redor de você. Próximos o suficiente para que você pudesse sentir os batimentos cardíacos dela.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 265) {
+        digitarMensagemIntro("(Mas você não pode, talvez porque os seus próprios estivessem tão altos.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 266) {
+        digitarMensagemIntro("(Quando ela te solta, ela olha para você e diz.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 267) {
+        hiitsumoInicial.style.display = "flex";
+        hiitsumoInicial.style.opacity = "1";
+        hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
+        digitarMensagemIntro(`${nomePlayer}... é… também…`, "falaHiitsumoIntro", "sujaEmpatica");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 268) {
+        digitarMensagemIntro(`Obrigada, ${nomePlayer}! Obrigada por estar aqui hoje.`, "falaHiitsumoIntro", "sujaChorando");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 269) {
+        digitarMensagemIntro("Eu nunca vou me esquecer.", "falaHiitsumoIntro", "sujaChorando");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 270) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
+        digitarMensagemIntro("(E depois de Hiitsumo acenar para você com um sorriso no rosto…)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 271) {
+        // A tela fica preta
+        fundoImg.style.display = "none";
+        fundo.style.background = "#000";
+        digitarMensagemIntro("(A porta da máquina do tempo fecha.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 272) {
+        digitarMensagemIntro("(Suas pernas perdem a força e você cambaleia até se sentar no fundo da máquina.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 273) {
+        digitarMensagemIntro("(Você ainda consegue escutar a voz dela, ecoando no fundo da sua mente.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 274) {
+        digitarMensagemIntro("(Não. Ela está ecoando em todos os cantos da sua mente.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 275) {
+        // Ecos na cabeça do jogador: cada um acaba e o outro já começa sozinho (sem clique)
+        // Ao fim, o estado vai para 276, onde a última fala só passa depois do clique
+        tocarEcosDespedida(0);
+        HiitsumoEstado4 = 999;
+
+    } else if (HiitsumoEstado4 === 276) {
+        digitarMensagemIntro("Eu nunca vou me esquecer.", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 277) {
+        // (a música começa a sumir aqui) VER QUAL MUSICA DEVE TOCAR DEPOIS
+        digitarMensagemIntro("(E é mais uma. A última viagem no tempo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 278) {
+        // Tela fica preta por 5 segundos
+        const preto = document.createElement("div");
+        preto.id = "overlayEpilogo";
+        preto.style.cssText = "position:fixed;inset:0;background:#000;z-index:9999;";
+        document.body.appendChild(preto);
+
+        HiitsumoEstado4 = 999; // estado de espera
+        setTimeout(() => { HiitsumoEstado4 = 279; tickFinalVerdadeiro(); }, 5000);
+
+    } else if (HiitsumoEstado4 === 279) {
+        const preto = document.getElementById("overlayEpilogo");
+        if (preto) preto.remove();
+
+        digitarMensagemIntro("(Você está de volta no seu bairro.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 280) {
+        digitarMensagemIntro("(Não é tão tarde. O sol ainda está se pondo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 281) {
+        digitarMensagemIntro("(Você conhece essas ruas como a palma da mão. E você faz o caminho de volta pra casa você sempre faz.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 282) {
+        digitarMensagemIntro("(Aquele bar na esquina está tocando as músicas de sempre, que você memorizou e enjoou. Tem algumas crianças brincando na rua, o que você já não via a tempo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 283) {
+        digitarMensagemIntro("(Você consegue sentir algo no seu peito.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 284) {
+        digitarMensagemIntro("(Você chega no seu quarto e se senta na ponta da cama. Você estava aí a algumas horas atrás)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 285) {
+        digitarMensagemIntro("(Tem mensagens no seu celular, do seu trabalho, respondendo sobre quando você vai poder tirar a folga nessa semana. E um da faculdade, um aviso para que você não esqueça de entregar um trabalho.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 286) {
+        digitarMensagemIntro("(Você não conseguia falar nada. E não tinha ninguém pra quebrar o gelo dessa vez.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 287) {
+        digitarMensagemIntro("(Você ficou parado ali. O céu estava lindo, uma cor laranja tomava conta dele. Você ficou parado.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+        // continua aqui (estado 288): silêncio de 3 segundos, tela preta e "Click. Click. Click." (música do passarinho de metal)
     }
 }
+
+
+// ################################################ PARTE 2 — FUNÇÕES NOVAS (colar no fim do final-verdadeiro.js) ###############################################
+
+// ================================================================================================================
+// SENHAS DA TRAVA — campo de texto próprio (usa a classe "linha-nome", que o listener geral de cliques ignora)
+// ================================================================================================================
+
+function removerCampoSenha() {
+    const antigo = document.getElementById("linhaSenhaFinal");
+    if (antigo) antigo.remove();
+}
+
+function mostrarCampoSenha(respostasValidas, aoAcertar) {
+    removerCampoSenha();
+
+    const linha = document.createElement("div");
+    linha.id = "linhaSenhaFinal";
+    linha.className = "linha-nome";
+
+    const campo = document.createElement("div");
+    campo.className = "campo-digitacao";
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = "senhaFinal";
+    input.placeholder = "Digite a senha";
+    input.autocomplete = "off";
+    campo.appendChild(input);
+
+    const botaoOk = document.createElement("button");
+    botaoOk.type = "button";
+    botaoOk.className = "confirmar";
+    botaoOk.textContent = "Confirmar";
+
+    linha.appendChild(campo);
+    linha.appendChild(botaoOk);
+    document.querySelector(".apertar").appendChild(linha);
+    input.focus();
+
+    const enviar = () => {
+        const digitado = input.value.trim();
+        if (digitado === "") return;
+
+        somBotao.currentTime = 0;
+        somBotao.play().catch(() => { }); // BEEP: trocar pelo som certo
+
+        if (respostasValidas.includes(digitado)) {
+            removerCampoSenha();
+            aoAcertar();
+        } else {
+            input.value = "";
+            digitarMensagemIntro("Senha incorreta. Tente novamente.", "falaHiitsumoIntro");
+            input.focus();
+        }
+    };
+
+    botaoOk.onclick = enviar;
+    input.onkeydown = (e) => { if (e.key === "Enter") enviar(); };
+}
+
+// ================================================================================================================
+// ECOS DA DESPEDIDA — frases na cabeça do jogador, uma depois da outra sem precisar de clique
+// ================================================================================================================
+
+function listaEcosDespedida() {
+    const fraseCarreira = (escolhaCarreira === "mago")
+        ? "Podemos dar uma volta no passado e ingressar numa escola de magia, que tal?"
+        : "Podemos ir pro futuro depois que consertamos a máquina, e aí você pode aprender de tudo";
+
+    return [
+        "AAAHH! Isso é ruim! Ruim!",
+        `É um prazer te conhecer, ${nomePlayer}`,
+        fraseCarreira,
+        "Nós?! Participando do seu programa? Uma edição comigo?!",
+        "Podemos voltar para cá logo depois que consertarmos a máquina, o que acha?",
+        "Vai para nossa lista de objetivos",
+        "Quer um pouco de refri?",
+        `Obrigada pela preocupação, ${nomePlayer}. Estou bem.`,
+        "Texas. Estamos no meio do Texas.",
+        "Eu nunca, nunca vou entender como alguém pode abandonar outra pessoa assim!",
+        `${nomePlayer}, vamos pra próxima, ok?`,
+        "Ela tá bem melhor agora? Né?",
+        "Eu queria criar… confeccionar! Essa é a palavra certa! Eu queria confeccionar brinquedos",
+        "É o que eu acho, pelo menos…",
+        "Vamos para a última.",
+        "Não. Não adianta mais. Eu tô cansada. Eu não quero mais consertar nada.",
+        "Eu só perdi meu tempo… e tudo vai acabar assim…",
+        `Obrigada, ${nomePlayer}! Obrigada por estar aqui hoje.`
+    ];
+}
+
+function tocarEcosDespedida(indice) {
+    const ecos = listaEcosDespedida();
+
+    if (indice >= ecos.length) {
+        // Terminou: a última fala ("Eu nunca vou me esquecer.") só passa depois do clique do jogador
+        HiitsumoEstado4 = 276;
+        return;
+    }
+
+    digitarMensagemIntro(ecos[indice], "falaHiitsumoIntro");
+
+    // Quando termina de digitar (ou o jogador clica para completar), espera um instante e vai para o próximo
+    const espera = setInterval(() => {
+        if (!digitando) {
+            clearInterval(espera);
+            setTimeout(() => tocarEcosDespedida(indice + 1), 900);
+        }
+    }, 50);
+}
+
+
+// ################################################ PARTE 3 — functions.js (dentro de _INTRO_GIFS, antes do }; final) ###############################################
+/*
+    // ---- Hiitsumo suja: expressões que ainda não têm gif próprio (usam a suja normal até você criar os gifs) ----
+    sujaEmpatica:      { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaFeliz:         { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaV:             { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaMao:           { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaBeicinho:      { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaBeicinhoNormal:{ cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaCorada:        { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaCoradaDedo:    { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaNerd:          { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+    sujaBracoEsticado: { cabFalando: "cabeca-suja-falando.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-falando.gif", hIdle: "hiitsumo-suja.gif", salvarAudio: false },
+*/
+
 
 
 // ================================================================================================================
