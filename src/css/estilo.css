@@ -386,6 +386,23 @@ body {
     box-sizing: border-box;
 }
 
+/* Modo senha (final verdadeiro): caixa de fala e campo de senha com a mesma largura e 10px de distância entre eles */
+.apertar.modo-senha {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 400px;
+    max-width: 90vw;
+}
+
+.apertar.modo-senha .caixa-dialogo,
+.apertar.modo-senha .linha-nome {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
 /* Label */
 label {
     color: white;
