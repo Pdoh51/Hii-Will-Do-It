@@ -667,8 +667,8 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 118) {
-        // IMAGEM EM TELA CHEIA: panfleto.webp ("Hiitsumo Will do it")
-        fundoImg.src = "./src/img/panfleto.webp";
+        // IMAGEM EM TELA CHEIA: panfleto.png ("Hiitsumo Will do it")
+        fundoImg.src = "./src/img/panfleto.png";
         fundoImg.style.display = "flex";
         digitarMensagemIntro("(Seus olhos grudam no panfleto colado na parede de Hiitsumo. Você sente algo.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
