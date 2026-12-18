@@ -124,17 +124,13 @@ function entradaPosSave01() {
 window.addEventListener("load", () => {
     if (!SAVE_ATIVO) return;
 
-    carregarEstadoSite();
+    const temSave = carregarEstadoSite();
 
-    const tela = document.getElementById("iniciar");
-    const fundo = document.getElementById("fundo");
-    const caixaDialogo = document.getElementById("caixa-dialogo");
-    const introducao = document.getElementById("introducao");
+    // Sem save: não mexe na tela, deixa o fluxo normal do index.js rodar
+    if (!temSave) return;
 
-    // ✅ sempre começa igual
+    // Com save: a tela inicial continua igual, e o botão iniciar é quem
+    // revela o #introducao quando for começar a fala
     tela.style.display = "flex";
     fundo.style.display = "flex";
-
-    caixaDialogo.style.display = "none";
-    introducao.style.display = "none";
 });
