@@ -109,6 +109,8 @@ const alarme = document.getElementById("alarme");
 // UTILITÁRIOS
 // ================================================================================================================
 
+somFundo.volume = 0.2;
+
 function entrarTelaCheia() {
     const el = document.documentElement;
     if (el.requestFullscreen) el.requestFullscreen();
