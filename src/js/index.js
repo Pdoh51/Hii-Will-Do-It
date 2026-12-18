@@ -105,6 +105,8 @@ const depoisDinossauro = document.getElementById("depoisDinossauro");
 const depoisChinesaDinossauro = document.getElementById("depoisChinesaDinossauro");
 const maquinaBatendo = document.getElementById("maquinaBatendo");
 const alarme = document.getElementById("alarme");
+const depoisFinal = document.getElementById("depoisFinal");
+const click = document.getElementById("click");
 // ================================================================================================================
 // UTILITÁRIOS
 // ================================================================================================================
