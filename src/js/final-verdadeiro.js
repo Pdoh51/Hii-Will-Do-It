@@ -1191,6 +1191,8 @@ function tickFinalVerdadeiro() {
         opcA.onclick = () => { HiitsumoEstado4 = 220; tickFinalVerdadeiro(); };
 
     } else if (HiitsumoEstado4 === 220) {
+        depoisFinal.loop = true;   // doopes - some day, that place in time
+        depoisFinal.play();
         // COMEÇA MÚSICA RESOLUÇÃO (doopes - some day, that place in time) - VER QUAL MUSICA DEVE TOCAR DEPOIS
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
@@ -1297,7 +1299,7 @@ function tickFinalVerdadeiro() {
         cabecaIntro.style.display = "none";
         // IMAGEM EM TELA CHEIA: hiitsumo-costas.webp (ela de costas)
         fundo.style.display = "flex";
-        fundoImg.src = "./src/img/hiitsumo-costas.webp";
+        fundoImg.src = "./src/img/hiitsumo-costas.png";
         fundoImg.style.display = "flex";
         digitarMensagemIntro("(Hiitsumo avança na sua frente, correndo.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
@@ -1491,7 +1493,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 277) {
-        // (a música começa a sumir aqui) VER QUAL MUSICA DEVE TOCAR DEPOIS
+        sumirMusica(depoisFinal, 4000);
         digitarMensagemIntro("(E é mais uma. A última viagem no tempo.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
@@ -1543,7 +1545,122 @@ function tickFinalVerdadeiro() {
     } else if (HiitsumoEstado4 === 287) {
         digitarMensagemIntro("(Você ficou parado ali. O céu estava lindo, uma cor laranja tomava conta dele. Você ficou parado.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
-        // continua aqui (estado 288): silêncio de 3 segundos, tela preta e "Click. Click. Click." (música do passarinho de metal)
+
+    } else if (HiitsumoEstado4 === 288) {
+        // Silêncio de 3 segundos com a tela preta (só o fundo preto, sem a caixa de fala)
+        mensagem.style.display = "none";
+        HiitsumoEstado4 = 999; // estado de espera
+        setTimeout(() => { HiitsumoEstado4 = 289; tickFinalVerdadeiro(); }, 3000);
+
+    } else if (HiitsumoEstado4 === 289) {
+        // "Click. Click. Click." — um som de click (clickLuz) para cada "Click" escrito, um depois do outro, sem clique.
+        // Ao fim, começa a música final e a próxima fala só passa depois do clique do jogador.
+        mensagem.style.display = "flex";
+        cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
+        HiitsumoEstado4 = 999; // estado de espera
+        tocarClicksEpilogo(0);
+
+    } else if (HiitsumoEstado4 === 290) {
+        digitarMensagemIntro("(Alguma coisa entrou pela sua janela, e parou em cima da sua mesa.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 291) {
+        digitarMensagemIntro("(Era um passarinho de metal. Ele era bem pequeno, mas carregava uma embalagem nas suas garrinhas.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 292) {
+        digitarMensagemIntro("(Ele se movia de um lado pro outro, e pulava e voava.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 293) {
+        digitarMensagemIntro("(Era muito parecido com ela, de alguma forma.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 294) {
+        digitarMensagemIntro("(Tinha um bilhete.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 295) {
+        digitarMensagemIntro("(O passarinho entrega ele na sua mão e deixa a embalagem em cima da mesa.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 296) {
+        digitarMensagemIntro("(Você segura o bilhete e o lê.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 297) {
+        // BILHETE — caixa grande (mesmo modelo do diário), fundo escurecido e desfocado
+        mensagem.style.display = "none";
+        abrirDiario(textoBilheteHiitsumo());
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 298) {
+        // Fecha o bilhete e a música PARA
+        fecharDiario();
+        const musicaFinal = document.getElementById("musicaFinal");
+        if (musicaFinal) { musicaFinal.pause(); musicaFinal.currentTime = 0; }
+
+        mensagem.style.display = "flex";
+        digitarMensagemIntro("(Você quer escrever para Hiitsumo?)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 299) {
+        digitarMensagemIntro("(O passarinho será perdido.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 300) {
+        mensagem.style.display = "none";
+        document.getElementById("opcoes").style.display = "block";
+        opcA.style.display = "block"; digitarOpcao('"Sim."', "opcaoA");
+        opcB.style.display = "block"; digitarOpcao('"Não."', "opcaoB");
+        opcA.onclick = () => { HiitsumoEstado4 = 305; tickFinalVerdadeiro(); };
+        opcB.onclick = () => { HiitsumoEstado4 = 301; tickFinalVerdadeiro(); };
+
+    // ---------------------------------------------- Se "Não."
+    } else if (HiitsumoEstado4 === 301) {
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        digitarMensagemIntro("(Hiitsumo entenderia.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 302) {
+        digitarMensagemIntro("(Ele voa em círculos pelo seu quarto. Planando levemente e graciosamente.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 303) {
+        digitarMensagemIntro("(Hiitsumo estava certa, as invenções dela realmente são incríveis.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 304) {
+        digitarMensagemIntro("(Você nunca se esqueceria disso.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 = 309; // converge
+
+    // ---------------------------------------------- Se "Sim."
+    } else if (HiitsumoEstado4 === 305) {
+        // O jogador escreve a carta (o texto fica guardado em cartaJogador)
+        mensagem.style.display = "flex";
+        document.getElementById("opcoes").style.display = "none";
+        HiitsumoEstado4 = 999; // espera a carta ser enviada
+        mostrarCampoCarta((texto) => { cartaJogador = texto; HiitsumoEstado4 = 306; tickFinalVerdadeiro(); });
+
+    } else if (HiitsumoEstado4 === 306) {
+        digitarMensagemIntro("(Você entrega a carta para o passarinho.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 307) {
+        digitarMensagemIntro("(Ele sai voando pela sua janela com a carta. Mesmo sem ter certeza, você tem esperança de que essa carta vai chegar em Hiitsumo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+
+    } else if (HiitsumoEstado4 === 308) {
+        digitarMensagemIntro("(Até lá, você não se esqueceria desse dia.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1; // converge
+
+    // ---------------------------------------------- Convergem
+    } else if (HiitsumoEstado4 === 309) {
+        digitarMensagemIntro("(Você nunca se esqueceria de Hiitsumo.)", "falaHiitsumoIntro");
+        HiitsumoEstado4 += 1;
+        // FIM (estado 310): sobem os créditos e uma imagem que combine, música "I heard this in my dream"
     }
 }
 
@@ -1771,4 +1888,111 @@ function fecharDiario() {
     window.diarioAguardando = false;
     overlay.classList.remove("visivel");
     setTimeout(() => overlay.remove(), 1000);
+}
+
+// Faz a música ir baixando o volume até sumir (e pausa). Ao terminar, o volume original é restaurado para poder tocar de novo.
+function sumirMusica(audio, duracaoMs = 5000) {
+    if (!audio || audio.paused) return;
+    const volInicial = audio.volume;
+    const passoMs = 100;
+    const reducao = volInicial / (duracaoMs / passoMs);
+    const fade = setInterval(() => {
+        if (audio.volume > reducao) {
+            audio.volume = Math.max(0, audio.volume - reducao);
+        } else {
+            clearInterval(fade);
+            audio.pause();
+            audio.currentTime = 0;
+            audio.volume = volInicial;
+        }
+    }, passoMs);
+}
+
+
+// ================================================================================================================
+// EPÍLOGO — clicks, música final, bilhete e carta para a Hiitsumo
+// ================================================================================================================
+
+let cartaJogador = ""; // o que o jogador escreveu para a Hiitsumo (fica guardado aqui)
+
+// "Click. Click. Click." — 3 falas seguidas, cada uma com um som de click (clickLuz). Depois começa a música final.
+function tocarClicksEpilogo(indice) {
+    if (indice >= 3) {
+        const musicaFinal = document.getElementById("musicaFinal"); // final.mp3
+        if (musicaFinal) { musicaFinal.loop = true; musicaFinal.currentTime = 0; musicaFinal.play().catch(() => { }); }
+        HiitsumoEstado4 = 290; // a próxima fala só passa depois do clique do jogador
+        return;
+    }
+
+    clickLuz.currentTime = 0;
+    clickLuz.play().catch(() => { });
+    digitarMensagemIntro("(Click.)", "falaHiitsumoIntro");
+
+    // Quando termina de digitar (ou o jogador clica para completar), espera um instante e vai para o próximo
+    const espera = setInterval(() => {
+        if (!digitando) {
+            clearInterval(espera);
+            setTimeout(() => tocarClicksEpilogo(indice + 1), 900);
+        }
+    }, 50);
+}
+
+// Texto do bilhete da Hiitsumo (mostrado na caixa grande, igual ao diário)
+function textoBilheteHiitsumo() {
+    return [
+        `${nomePlayer}, não sei quantas vezes escrevi isso, e não sei se isso vai chegar a você. Eu espero que sim.`,
+        "Eu criei aquele passarinho, não sabia se você ia gostar, mas foi a ideia que eu tive haha. Eu deixei um presente, estava guardado na máquina e não servia mais pra mim, então espero que você faça bom uso!!!",
+        "Eu passei muito tempo encarando a máquina que iria me levar de volta. Depois de escrever isso, eu enviei essa mensagem com o pássaro e entrei na máquina sem olhar para trás. Não sei o que vai ser de mim, mas eu sei que fiz a escolha certa.",
+        "Ah, o pássaro pode (ou não) viajar no tempo, fiz uma gambiarra muito grande com o mesmo sistema da máquina, então talvez ele funcione? Se ele chegou até você, é porque ele seguiu o pedaço de sucata que eu te dei. Se você achar que ele funciona, escreve pra mim de volta, por favor! :D",
+        `Em qualquer lugar que você estiver, ${nomePlayer}, eu espero que você esteja bem.`,
+        "Da sua favorita inventora, engenheira e cientista Hiitsumo. Com amor."
+    ].join("\n\n");
+}
+
+// Campo para o jogador escrever a carta (caixa de texto maior + botão Enviar), no mesmo modelo do campo de senha
+function removerCampoCarta() {
+    const antigo = document.getElementById("linhaCartaFinal");
+    if (antigo) antigo.remove();
+    const apertar = document.querySelector(".apertar");
+    if (apertar) apertar.classList.remove("modo-senha");
+}
+
+function mostrarCampoCarta(aoEnviar) {
+    removerCampoCarta();
+
+    const linha = document.createElement("div");
+    linha.id = "linhaCartaFinal";
+    linha.className = "linha-nome"; // o listener geral de cliques ignora esta classe
+    linha.style.display = "flex";
+    linha.style.flexDirection = "column";
+    linha.style.alignItems = "stretch";
+    linha.style.gap = "8px";
+
+    const area = document.createElement("textarea");
+    area.id = "cartaFinal";
+    area.placeholder = "Escreva sua carta para a Hiitsumo...";
+    area.maxLength = 600;
+    area.rows = 6;
+    area.style.cssText = "width:100%;box-sizing:border-box;padding:13px;border:none;outline:none;resize:none;background:transparent;color:white;font-family:inherit;font-size:18px;line-height:1.4;";
+
+    const botaoEnviar = document.createElement("button");
+    botaoEnviar.type = "button";
+    botaoEnviar.className = "confirmar";
+    botaoEnviar.textContent = "Enviar";
+    botaoEnviar.style.alignSelf = "flex-end";
+
+    linha.appendChild(area);
+    linha.appendChild(botaoEnviar);
+
+    const apertar = document.querySelector(".apertar");
+    apertar.appendChild(linha);
+    apertar.classList.add("modo-senha"); // caixa de fala e campo com a mesma largura e 10px de espaço
+    area.focus();
+
+    botaoEnviar.onclick = () => {
+        const texto = area.value.trim();
+        if (texto === "") return;
+        removerCampoCarta();
+        aoEnviar(texto);
+    };
 }
