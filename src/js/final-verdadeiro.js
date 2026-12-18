@@ -616,7 +616,7 @@ function tickFinalVerdadeiro() {
 
     } else if (HiitsumoEstado4 === 107) {
         // O diário sai de cena: volta o fundo da máquina
-        fundoImg.src = "./src/img/fundo-maquina.webp";
+        fundoImg.src = "./src/img/fundo-maquina.png";
         fundoImg.style.display = "flex";
 
         digitarMensagemIntro("(Você continua explorando e procurando algo útil. Até que encontra uma trava eletrônica com um painel de senha.)", "falaHiitsumoIntro");
