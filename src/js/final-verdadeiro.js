@@ -290,6 +290,8 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 52) {
+        hiitsumoInicial.style.display = "flex";
+        cabecaIntro.style.display = "flex";
         digitarMensagemIntro("Eu só perdi meu tempo… e tudo vai acabar assim…", "falaHiitsumoIntro", "sujaChorando");
         HiitsumoEstado4 += 1;
 
