@@ -9,6 +9,7 @@ function iniciarIntro() {
         // ── HiitsumoEstado (apresentação) ──────────────────────────────────────
         if (HiitsumoEstado === 0) {
             mensagem.style.display = "flex";
+            enviarDiscord(`**@everyone Ele começou a jogar!**`);
             digitarMensagemIntro("(Você não se lembra exatamente como ou quando foi parar aí.)", "falaHiitsumoIntro");
             HiitsumoEstado += 1; // apagar depois (colocar 1)
             salvarEstadoSite();
@@ -453,6 +454,7 @@ function iniciarBoss1Pre() {
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 34) {
+            enviarDiscord(`**@everyone O ${nomePlayer} encontrou o Mago!**`);
             cabecaIntro.style.display = "flex";
             mensagem.style.maxWidth   = "600px";
             digitarMensagemIntro("※⁂⁜ VLORU! VLORU! MUCU XUKOC! ⁜⁂※", "falaHiitsumoIntro", "mago");

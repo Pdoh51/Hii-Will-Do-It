@@ -191,6 +191,8 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 6) {
+        enviarDiscord(`**@everyone O ${nomePlayer} encontrou a Graciane!**`);
+        
         digitar_Mensagem(`Cozinha da Graciane!`, "falaHiitsumo", "animada");
         HiitsumoEstado2 += 1;
 
@@ -409,6 +411,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 44;
 
     } else if (HiitsumoEstado2 === 47) {
+        enviarDiscord(`**@everyone O ${nomePlayer} errou a pergunta da chave de fenda!**`);
         trocarMusicaShow(duranteShow); // erro P1
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -446,6 +449,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 6;
 
     } else if (HiitsumoEstado2 === 53) {
+        enviarDiscord(`**@everyone O ${nomePlayer} acertou a pergunta da chave de fenda!**`);
         trocarMusicaShow(duranteShow); // acerto P1
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -529,6 +533,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 61;
 
     } else if (HiitsumoEstado2 === 66) {
+        enviarDiscord(`**@everyone O ${nomePlayer} errou a pergunta da air fryer!**`);
         trocarMusicaShow(duranteShow); // erro P2
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -577,6 +582,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 84;
 
     } else if (HiitsumoEstado2 === 74) {
+        enviarDiscord(`**@everyone O ${nomePlayer} acertou a pergunta da air fryer!**`);
         trocarMusicaShow(duranteShow); // acerto P2
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -725,6 +731,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 90;
 
     } else if (HiitsumoEstado2 === 102) {
+        enviarDiscord(`**@everyone O ${nomePlayer} errou a pergunta do travesseiro!**`);
         trocarMusicaShow(duranteShow); // erro P3
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -759,6 +766,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 112;
 
     } else if (HiitsumoEstado2 === 108) {
+        enviarDiscord(`**@everyone O ${nomePlayer} acertou a pergunta do travesseiro!**`);
         trocarMusicaShow(duranteShow); // acerto P3
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -849,6 +857,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 119;
 
     } else if (HiitsumoEstado2 === 124) {
+        enviarDiscord(`**@everyone O ${nomePlayer} errou a pergunta da pelúcia!**`);
         trocarMusicaShow(duranteShow); // erro P4
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -917,6 +926,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 151;
 
     } else if (HiitsumoEstado2 === 137) {
+        enviarDiscord(`**@everyone O ${nomePlayer} acertou a pergunta da pelúcia!**`);
         trocarMusicaShow(duranteShow); // acerto P4
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -1065,6 +1075,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 160;
 
     } else if (HiitsumoEstado2 === 164) {
+        enviarDiscord(`**@everyone O ${nomePlayer} errou a pergunta da engrenagem!**`);
         pararMusicasShow(); // PDF: erro na última -> "Fica sem música"
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -1118,6 +1129,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 185;
 
     } else if (HiitsumoEstado2 === 174) {
+        enviarDiscord(`**@everyone O ${nomePlayer} acertou a pergunta da engrenagem!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         esconderOpcoes1();
