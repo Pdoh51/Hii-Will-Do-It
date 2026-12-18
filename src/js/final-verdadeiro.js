@@ -226,19 +226,19 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 37) {
-        digitarMensagemIntro("Ou é só mais um teste? Deve ter alguma coisa, algum detalhezinho de nada que eu tô perdendo, por que você sempre deixa esses detalhes pra eu ajeitar, não é…?", "falaHiitsumoIntro", "sujaAngustiada");
+        digitarMensagemIntro("Ou é só mais um teste? Deve ter alguma coisa, algum detalhezinho de nada que eu tô perdendo, a solução sempre tá nos pequenos detalhes…?", "falaHiitsumoIntro", "sujaAngustiada");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 38) {
-        digitarMensagemIntro("Porque o meu pai sempre gostou de deixar alguns enigmas espalhados, uma peça, um cálculo errado, alguma coisa pra que eu percebesse, pra que eu fosse desafiada e pudesse crescer.", "falaHiitsumoIntro", "sujaFranzida");
+        digitarMensagemIntro("Eu só preciso de um estímulo, de alguma coisa para pensar. É isso, sim, é isso. Meu pai sempre dizia isso.", "falaHiitsumoIntro", "sujaFranzida");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 39) {
-        digitarMensagemIntro(`Era bem legal, eu gostava de um desafio, de um enigma. Você também gosta deles, ${nomePlayer}?`, "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro(`Eu posso consertar qualquer coisa, você não acha, ${nomePlayer}?... Ou dessa vez…`, "falaHiitsumoIntro", "sujaAngustiada");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 40) {
-        digitarMensagemIntro("Não. Não adianta mais. Eu tô cansada. Eu não quero mais consertar nada. Eu já passei do meu limite, já chega.", "falaHiitsumoIntro", "sujaAngustiada");
+        digitarMensagemIntro("Não. Eu não posso. Não adianta mais. Eu tô cansada. Eu não quero mais consertar nada. Eu já passei do meu limite, já chega.", "falaHiitsumoIntro", "sujaAngustiada");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 41) {
@@ -254,11 +254,11 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 44) {
-        digitarMensagemIntro("Foi por isso que ele deixou eu e a minha mãe de uma vez! Porque ele também sabia que ela nunca ia funcionar!", "falaHiitsumoIntro", "sujaRindo");
+        digitarMensagemIntro("O meu pai! Ele sabia que nem eu podia consertar ela! Foi por isso que ele deixou eu e a minha mãe de uma vez!", "falaHiitsumoIntro", "sujaRindo");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 45) {
-        digitarMensagemIntro("E ele sabia que eu não podia consertar ela, ele sabia que eu não era o gênio que ele precisava", "falaHiitsumoIntro", "sujaRindo");
+        digitarMensagemIntro("O casamento é terrível e a filha uma inútil! Quem não cairia fora dessa?!", "falaHiitsumoIntro", "sujaRindo");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 46) {
