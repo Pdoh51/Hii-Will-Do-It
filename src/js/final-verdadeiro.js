@@ -490,7 +490,7 @@ function tickFinalVerdadeiro() {
 
         // IMAGEM EM TELA CHEIA (fundo): fundo-maquina.webp
         fundo.style.display = "flex";
-        fundoImg.src = "./src/img/maquina-do-tempo-copia.png";
+        fundoImg.src = "./src/img/maquina-do-tempo-copia.gif";
         fundoImg.style.display = "flex";
 
         digitarMensagemIntro("(É uma máquina do tempo idêntica a de Hiitsumo.)", "falaHiitsumoIntro");
