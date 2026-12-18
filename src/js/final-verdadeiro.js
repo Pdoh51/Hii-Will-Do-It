@@ -488,7 +488,7 @@ function tickFinalVerdadeiro() {
 
         // IMAGEM EM TELA CHEIA (fundo): fundo-maquina.webp
         fundo.style.display = "flex";
-        fundoImg.src = "./src/img/fundo-maquina.png";
+        fundoImg.src = "./src/img/maquina-do-tempo-copia.png";
         fundoImg.style.display = "flex";
 
         digitarMensagemIntro("(É uma máquina do tempo idêntica a de Hiitsumo.)", "falaHiitsumoIntro");
@@ -539,6 +539,10 @@ function tickFinalVerdadeiro() {
     } else if (HiitsumoEstado4 === 95) {
         duranteFinal.loop = true;   // Glowing Snow
         duranteFinal.play();
+
+        fundo.style.display = "flex";
+        fundoImg.src = "./src/img/fundo-maquina.png";
+        fundoImg.style.display = "flex";
 
         digitarMensagemIntro("(É realmente a mesma máquina do tempo que você conhece.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
@@ -977,6 +981,9 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 181) {
+        duranteFinal.loop = false;   // Glowing Snow
+        duranteFinal.pause();
+
         digitarMensagemIntro("O que era?", "falaHiitsumoIntro", "sujaNormal");
         HiitsumoEstado4 += 1;
 
