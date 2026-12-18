@@ -217,3 +217,50 @@ function mostrarIndicadorSalvando() {
     clearTimeout(salvandoTimeout);   // se salvar de novo, reinicia os 6 segundos
     salvandoTimeout = setTimeout(() => el.classList.remove("visivel"), SALVANDO_DURACAO);
 }
+
+function retomarBoss1() {
+    // ── limpa o que sobrou da intro e do castelo ──
+    tela.style.display = "none";
+    carregar.style.display = "none";
+    titulo.style.display = "none";
+    fundo.style.display = "none";
+    hiitsumoInicial.style.display = "none";
+    cabecaIntro.style.display = "none";
+    mensagem.style.display = "none";
+    opcoes.style.display = "none";
+    opcoes1.style.display = "none";
+    introducao.style.display = "none";
+    introducao.style.pointerEvents = "none";
+    mensagem2.style.pointerEvents = "auto";
+    emConexao1 = false;
+
+    // ── cena do boss (o que os estados 1 a 36 deixam montado) ──
+    magia.style.display = "flex";                                   // barreira, estado 3
+    document.querySelector(".linha-senha").style.opacity = "0";     // só aparecem no estado 42
+    document.querySelector(".engrenagens").style.opacity = "0";
+    dicasFase.style.display = "none";
+    [dica1, dica2, dica3, dica4, dica5].forEach(d => d.style.display = "none");
+
+    mensagem1.style.display = "flex";          // balão da Hiitsumo
+    mensagem1.style.maxWidth = "326px";
+    mensagem2.style.display = "none";          // balão do mago
+    mensagem2.style.maxWidth = "580px";
+    cabeca1.style.display = HiitsumoEstado2 >= 39 ? "flex" : "none";   // cabeça do mago
+
+    // ── músicas ──
+    somFundo.pause();
+    hiitsumoMusica.pause();
+    antesMago.pause();
+    if (HiitsumoEstado2 < 71) {                // o estado 71 troca sozinho para a depoisMago
+        duranteMago.loop = true;
+        duranteMago.volume = 0.05;
+        duranteMago.play();
+    }
+
+    // ── roda o estado salvo (sem repetir o aviso no Discord) ──
+    window.retomadoDoSave = true;
+    setTimeout(() => {
+        tickBoss1();
+        window.retomadoDoSave = false;
+    }, 600);
+}

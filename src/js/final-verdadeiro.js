@@ -1194,6 +1194,7 @@ function tickFinalVerdadeiro() {
         depoisFinal.loop = true;   // doopes - some day, that place in time
         depoisFinal.play();
         depoisFinal.volume = 0.1;
+        somFundo.pause();
         // COMEÇA MÚSICA RESOLUÇÃO (doopes - some day, that place in time) - VER QUAL MUSICA DEVE TOCAR DEPOIS
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
