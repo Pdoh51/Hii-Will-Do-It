@@ -644,6 +644,7 @@ function tickFinalVerdadeiro() {
     
     } else if (HiitsumoEstado4 === 113) {
         // Aparece a caixa de texto da primeira senha
+        digitarMensagemIntro("Insira a primeira senha.", "falaHiitsumoIntro");
         mostrarCampoSenha(["Graciane", "graciane"], () => { HiitsumoEstado4 = 114; tickFinalVerdadeiro(); });
         HiitsumoEstado4 = 999; // espera a senha ser digitada
 
@@ -1555,6 +1556,8 @@ function tickFinalVerdadeiro() {
 function removerCampoSenha() {
     const antigo = document.getElementById("linhaSenhaFinal");
     if (antigo) antigo.remove();
+    const apertar = document.querySelector(".apertar");
+    if (apertar) apertar.classList.remove("modo-senha"); // volta ao tamanho normal da caixa de fala
 }
 
 function mostrarCampoSenha(respostasValidas, aoAcertar) {
@@ -1581,7 +1584,9 @@ function mostrarCampoSenha(respostasValidas, aoAcertar) {
 
     linha.appendChild(campo);
     linha.appendChild(botaoOk);
-    document.querySelector(".apertar").appendChild(linha);
+    const apertar = document.querySelector(".apertar");
+    apertar.appendChild(linha);
+    apertar.classList.add("modo-senha"); // caixa de fala e campo de senha com a mesma largura e 10px de espaço
     input.focus();
 
     const enviar = () => {
