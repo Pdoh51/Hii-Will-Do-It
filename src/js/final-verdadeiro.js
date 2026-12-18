@@ -226,7 +226,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 37) {
-        digitarMensagemIntro("Ou é só mais um teste? Deve ter alguma coisa, algum detalhezinho de nada que eu tô perdendo, a solução sempre tá nos pequenos detalhes…?", "falaHiitsumoIntro", "sujaAngustiada");
+        digitarMensagemIntro("Ou é só mais um teste? Deve ter alguma coisa, algum detalhezinho de nada que eu tô perdendo, a solução sempre tá nos pequenos detalhes…", "falaHiitsumoIntro", "sujaAngustiada");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 38) {
@@ -264,7 +264,7 @@ function tickFinalVerdadeiro() {
     } else if (HiitsumoEstado4 === 46) {
         cabecaIntro.style.display = "none";
         hiitsumoInicial.style.display = "none";
-        digitarMensagemIntro("(Hiitsumo dá um chute na máquina. E outro. E continuou chutando a máquina até que Hiitsumo caiu no chão.)", "falaHiitsumoIntro", "sujaRaiva");
+        digitarMensagemIntro("(Hiitsumo dá um chute na máquina. E outro. E continuou chutando a máquina até cair no chão.)", "falaHiitsumoIntro", "sujaRaiva");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 47) {
@@ -297,16 +297,15 @@ function tickFinalVerdadeiro() {
 
     } else if (HiitsumoEstado4 === 53) {
         hiitsumoInicial.style.display = "none";
-        cabeca1Intro.style.display = "none";
+        cabecaIntro.style.display = "none";
         digitarMensagemIntro("... (Hiitsumo se levanta e limpa as lágrimas)", "falaHiitsumoIntro", "sujaChorando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 54) {
         hiitsumoInicial.style.display = "flex";
-        cabeca1Intro.style.display = "flex";
+        cabecaIntro.style.display = "flex";
         digitarMensagemIntro(`Me deixa aqui, ${nomePlayer}, vá descansar e eu… dou conta das coisas…`, "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
-
     } else if (HiitsumoEstado4 === 55) {
         digitarMensagemIntro("Só… me deixa aqui, por favor…", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;

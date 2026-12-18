@@ -125,7 +125,7 @@ const _INTRO_GIFS = {
     sujaFranzida: { cabFalando: "cabeca-suja-franzida-falando.gif", cabIdle: "cabeca-suja-franzida.gif", hFalando: "hiitsumo-suja-franzida-falando.gif", hIdle: "hiitsumo-suja-franzida.gif", salvarAudio: false },
     sujaChorando: { cabFalando: "cabeca-suja-chorando-falando.gif", cabIdle: "cabeca-suja-chorando.gif", hFalando: "hiitsumo-suja-chorando-falando.gif", hIdle: "hiitsumo-suja-chorando.gif", salvarAudio: false },
     sujaTriste: { cabFalando: "cabeca-suja-triste-falando.gif", cabIdle: "cabeca-suja-triste.gif", hFalando: "hiitsumo-suja-triste-falando.gif", hIdle: "hiitsumo-suja-triste.gif", salvarAudio: false },
-    sujaRindo: { cabFalando: "cabeca-suja-rindo.gif", cabIdle: "cabeca-suja.gif", hFalando: "hiitsumo-suja-rindo.gif", hIdle: "hiitsumo-suja-rindo.gif", salvarAudio: false },
+    sujaRindo: { cabFalando: "cabeca-suja-rindo.gif", cabIdle: "cabeca-suja-rindo.gif", hFalando: "hiitsumo-suja-rindo.gif", hIdle: "hiitsumo-suja-rindo.gif", salvarAudio: false },
     sujaEmpatica: { cabFalando: "cabeca-suja-empatica-falando.gif", cabIdle: "cabeca-suja-empatica.gif", hFalando: "hiitsumo-suja-empatica-falando.gif", hIdle: "hiitsumo-suja-empatica.gif", salvarAudio: false },
     sujaFeliz: { cabFalando: "cabeca-suja-feliz-falando.gif", cabIdle: "cabeca-suja-feliz.gif", hFalando: "hiitsumo-suja-feliz-falando.gif", hIdle: "hiitsumo-suja-feliz.gif", salvarAudio: false },
     sujaV: { cabFalando: "cabeca-suja-v-falando.gif", cabIdle: "cabeca-suja-v.gif", hFalando: "hiitsumo-suja-v-falando.gif", hIdle: "hiitsumo-suja-v.gif", salvarAudio: false },
