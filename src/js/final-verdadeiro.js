@@ -684,7 +684,8 @@ function tickFinalVerdadeiro() {
 
     } else if (HiitsumoEstado4 === 121) {
         // O panfleto some: volta o fundo da máquina
-        fundoImg.src = "none";
+        fundoImg.style.display = "none";
+        fundo.style.background = "#000";
         digitarMensagemIntro("(Você estende as mãos e com um giro suave, a engrenagem dourada é removida da máquina do tempo.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
