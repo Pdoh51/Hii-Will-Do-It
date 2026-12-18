@@ -7,8 +7,9 @@ function iniciarConexao1() { /* chamada após boss1 estado 91 */ }
 
 function tickConexao1() {
     if (HiitsumoEstado3 === 1) {
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(E nesse instante…)", "falaHiitsumoIntro");
-        HiitsumoEstado3 += 1; // apagar depois (colocar 1)
+        HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 2) {
         carregar.style.display = "flex";
@@ -31,6 +32,7 @@ function tickConexao1() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 5) {
+        hiitsumoInicial.style.display = "flex";
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
         cabecaIntro.style.display = "flex";
