@@ -1920,7 +1920,7 @@ let cartaJogador = ""; // o que o jogador escreveu para a Hiitsumo (fica guardad
 function tocarClicksEpilogo(indice) {
     if (indice >= 3) {
         const musicaFinal = document.getElementById("musicaFinal"); // final.mp3
-        if (musicaFinal) { musicaFinal.loop = true; musicaFinal.currentTime = 0; musicaFinal.play().catch(() => { }); }
+        if (musicaFinal) { musicaFinal.loop = true; musicaFinal.currentTime = 0; musicaFinal.volume = 0.5; musicaFinal.play().catch(() => { }); }
         HiitsumoEstado4 = 290; // a próxima fala só passa depois do clique do jogador
         return;
     }
