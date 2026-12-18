@@ -41,7 +41,7 @@ function iniciarIntro() {
         } else if (HiitsumoEstado === 7) {
             somFundo.pause();
             hiitsumoMusica.loop = true;
-            hiitsumoMusica.volume = 0.05;
+            hiitsumoMusica.volume = 0.15;
             hiitsumoMusica.play();
             hiitsumoInicial.style.display = "block";
             cabecaIntro.style.display     = "block";
