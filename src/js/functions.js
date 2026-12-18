@@ -111,7 +111,7 @@ const _INTRO_GIFS = {
     empatica: { cabFalando: "cabeca-empatica-falando.gif", cabIdle: "cabeca-empatica.gif", hFalando: "hiitsumo-empatica-falando.gif", hIdle: "hiitsumo-empatica.gif", salvarAudio: false },
     seria: { cabFalando: "cabeca-falando.gif", cabIdle: "cabeca.gif", hFalando: "hiitsumo-frente-seria-falando.gif", hIdle: "hiitsumo-frente-seria.gif", salvarAudio: true },
     introShow: { cabFalando: "cabeca-show-falando.gif", cabIdle: "cabeca-show.gif", hFalando: "hiitsumo-surpresa.gif", hIdle: "hiitsumo-surpresa.gif", salvarAudio: false },
-    bracoEsticado: { cabFalando: "cabeca-braco-esticado-falando.gif", cabIdle: "cabeca-braco-esticado.gif", hFalando: "hiitsumo-frente-seria-falando.gif", hIdle: "hiitsumo-frente-seria.gif", salvarAudio: false },
+    bracoEsticado: { cabFalando: "cabeca-braco-esticado-falando.gif", cabIdle: "cabeca-braco-esticado.gif", hFalando: "hiitsumo-braco-esticado-falando.gif", hIdle: "hiitsumo-braco-esticado.gif", salvarAudio: false },
     surpresaClassico: { cabFalando: "cabeca-surpresa-classico-falando.gif", cabIdle: "cabeca-surpresa-classico.gif", hFalando: "hiitsumo-surpresa-classico-falando.gif", hIdle: "hiitsumo-surpresa-classico.gif", salvarAudio: true },
     bracoMecanico: { cabFalando: "", cabIdle: "", hFalando: "braco-mecanico.png", hIdle: "braco-mecanico.png", salvarAudio: false },
     angustiada: { cabFalando: "cabeca-angustiada-falando.gif", cabIdle: "cabeca-angustiada.gif", hFalando: "hiitsumo-angustiada-falando.gif", hIdle: "hiitsumo-angustiada.gif", salvarAudio: false },

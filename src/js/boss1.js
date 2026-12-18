@@ -4,9 +4,9 @@
 
 function tickBoss1() {
     if (HiitsumoEstado2 === 1) {
-        cabeca1.style.display   = "none";
+        cabeca1.style.display = "none";
         mensagem2.style.maxWidth = "550px";
-        mensagem2.style.display = "flex"; 
+        mensagem2.style.display = "flex";
         digitarMensagem_Boss("(Em um instante, a peça que estava em sua mão começa a levitar e ela voa até a direção do mago.)", "falaBoss", "mago");
         HiitsumoEstado2 += 1; // apagar depois (colocar 1)
 
@@ -19,8 +19,8 @@ function tickBoss1() {
     } else if (HiitsumoEstado2 === 3) {
         mensagem2.style.display = "flex";
         mensagem1.style.display = "none";
-        magia.style.display     = "flex";
-        cabeca1.style.display   = "none";
+        magia.style.display = "flex";
+        cabeca1.style.display = "none";
         mensagem2.style.maxWidth = "450px";
         digitar_Mensagem(`(Um círculo amarelo surge ao redor de vocês dois e forma uma barreira mágica)`, "falaBoss", "surpresaParada");
         HiitsumoEstado2 += 1;
@@ -36,7 +36,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 6) {
-        cabeca1.style.display   = "flex";
+        cabeca1.style.display = "flex";
         mensagem2.style.display = "flex";
         mensagem1.style.display = "none";
         digitarMensagem_Boss(`※⁂⁜ Vloru… y wigjuhbcu… ⁜⁂※`, "falaBoss", "mago");
@@ -172,7 +172,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 31) {
-        cabeca1.style.display   = "flex";
+        cabeca1.style.display = "flex";
         mensagem2.style.display = "none";
         mensagem1.style.display = "flex";
         mensagem1.style.maxWidth = "326px";
@@ -181,7 +181,7 @@ function tickBoss1() {
 
     } else if (HiitsumoEstado2 === 32) {
         mensagem1.style.display = "none";
-        opcoes1.style.display   = "flex";
+        opcoes1.style.display = "flex";
         opcA1.style.display = "block";
         digitarOpcao('"Usar a máquina do tempo."', "opcaoA1");
         opcB1.style.display = "block";
@@ -190,7 +190,7 @@ function tickBoss1() {
         opcB1.onclick = () => { avancarOpcao(HiitsumoEstado2 + 4); };
 
     } else if (HiitsumoEstado2 === 33) {
-        opcoes1.style.display   = "none";
+        opcoes1.style.display = "none";
         mensagem2.style.display = "none";
         mensagem1.style.display = "flex";
         mensagem1.style.maxWidth = "326px";
@@ -207,7 +207,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 2;
 
     } else if (HiitsumoEstado2 === 36) {
-        opcoes1.style.display   = "none";
+        opcoes1.style.display = "none";
         mensagem2.style.display = "none";
         mensagem1.style.display = "flex";
         digitar_Mensagem(`É uma boa ideia…`, "falaHiitsumo");
@@ -225,7 +225,7 @@ function tickBoss1() {
     } else if (HiitsumoEstado2 === 39) {
         mensagem2.style.display = "flex";
         mensagem1.style.display = "none";
-        cabeca1.style.display   = "flex";
+        cabeca1.style.display = "flex";
         mensagem2.style.maxWidth = "580px";
         digitarMensagem_Boss(`Eu escutei o plano todo de vocês, ※⁂⁜Jymnym!⁜⁂※ E eu desafio vocês a tentarem!`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
@@ -242,8 +242,8 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 42) {
-        document.querySelector(".linha-senha").style.opacity  = "1";
-        document.querySelector(".engrenagens").style.opacity  = "1";
+        document.querySelector(".linha-senha").style.opacity = "1";
+        document.querySelector(".engrenagens").style.opacity = "1";
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
         HiitsumoEstado2 += 1;
@@ -273,7 +273,7 @@ function tickBoss1() {
     } else if (HiitsumoEstado2 === 48) {
         mensagem1.style.display = "none";
         dicasFase.style.display = "flex";
-        dica1.style.display     = "flex";
+        dica1.style.display = "flex";
         digitarMensagem_Boss("Dica 1: Recitar o feitiço na língua do mago. Pegar é a prioridade.", "dica-1", "mago");
         HiitsumoEstado2 += 1;
 
@@ -292,7 +292,7 @@ function tickBoss1() {
 
     } else if (HiitsumoEstado2 === 52) {
         mensagem1.style.display = "none";
-        dica2.style.display     = "flex";
+        dica2.style.display = "flex";
         digitarMensagem_Boss("Dica 2: Vloru = Bruxa. Vlori = ?", "dica-2", "mago");
         HiitsumoEstado2 += 1;
 
@@ -319,7 +319,7 @@ function tickBoss1() {
 
     } else if (HiitsumoEstado2 === 58) {
         mensagem1.style.display = "none";
-        dica3.style.display     = "flex";
+        dica3.style.display = "flex";
         digitarMensagem_Boss(`Dica 3: "Jymny, wufuxu, Chnylymmuhny, liovul y jlhxyl" Foram coisas que o mago disse.`, "dica-3", "mago");
         HiitsumoEstado2 += 1;
 
@@ -334,7 +334,7 @@ function tickBoss1() {
 
     } else if (HiitsumoEstado2 === 61) {
         mensagem1.style.display = "none";
-        dica4.style.display     = "flex";
+        dica4.style.display = "flex";
         digitarMensagem_Boss("Dica 4: Existe um padrão para as letras do alfabeto. Tente entendê-lo.", "dica-4", "mago");
         HiitsumoEstado2 += 1;
 
@@ -349,7 +349,7 @@ function tickBoss1() {
 
     } else if (HiitsumoEstado2 === 64) {
         mensagem1.style.display = "none";
-        dica5.style.display     = "flex";
+        dica5.style.display = "flex";
         digitarMensagem_Boss("Dica 5: Use o mesmo padrão que o mago utilizou quando ele prendeu vocês.", "dica-5", "mago");
         HiitsumoEstado2 += 1;
 
@@ -369,11 +369,13 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 68) {
+        enviarDiscord(`**@everyone O ${nomePlayer} errou a resposta do Mago! Hahahahaha**`);
+
         document.querySelector(".linha-senha").style.opacity = "0";
         document.querySelector(".engrenagens").style.opacity = "0";
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
-        cabeca1.style.display   = "flex";
+        cabeca1.style.display = "flex";
         digitarMensagem_Boss(`Muahahahahahahahaha! Nunca conseguirão!`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
 
@@ -395,8 +397,9 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 71) {
+        enviarDiscord(`**@everyone O ${nomePlayer} acertou as palavras do Mago!**`);
         duranteMago.pause();
-        depoisMago.loop   = true;
+        depoisMago.loop = true;
         depoisMago.volume = 0.05;
         depoisMago.play();
         digitar_Mensagem(`${nomePlayer}! Você é um gênio!`, "falaHiitsumo", "animada");
@@ -411,7 +414,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 74) {
-        cabeca1.style.display   = "flex";
+        cabeca1.style.display = "flex";
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         digitarMensagem_Boss(`Você decidiu se revelar agora, bruxa.`, "falaBoss", "mago");
@@ -443,7 +446,7 @@ function tickBoss1() {
         document.querySelector(".engrenagens").style.opacity = "1";
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
-        cabeca1.style.display   = "none";
+        cabeca1.style.display = "none";
         mensagem2.style.maxWidth = "500px";
         digitarMensagem_Boss(`(A engrenagem começa a vibrar e ela some num instante! Sendo teleportada para sua mão.)`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
@@ -468,7 +471,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 84) {
-        cabeca1.style.display   = "none";
+        cabeca1.style.display = "none";
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         digitarMensagem_Boss(`(Hiitsumo coloca as mãos no bolso, procurando algo.)`, "falaBoss", "mago");
@@ -485,7 +488,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 87) {
-        cabeca1.style.display   = "none";
+        cabeca1.style.display = "none";
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         mensagem2.style.maxWidth = "550px";
@@ -513,13 +516,13 @@ function tickBoss1() {
         depoisMago.pause();
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
-        mensagem.style.display  = "flex";
-        fundo.style.display     = "flex";
-        introducao.style.display      = "flex";
-        fundo.style.pointerEvents     = "none";
+        mensagem.style.display = "flex";
+        fundo.style.display = "flex";
+        introducao.style.display = "flex";
+        fundo.style.pointerEvents = "none";
         introducao.style.pointerEvents = "auto";
-        mensagem.style.pointerEvents  = "auto";
-        carregar.style.display        = "none";
+        mensagem.style.pointerEvents = "auto";
+        carregar.style.display = "none";
         digitarMensagemIntro("(Você pisca.)", "falaHiitsumoIntro");
         HiitsumoEstado3 = 1;
         emConexao1 = true;

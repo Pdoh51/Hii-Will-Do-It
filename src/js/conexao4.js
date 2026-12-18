@@ -680,7 +680,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 204) {
-        digitarMensagemIntro(`Bom trabalho, essa é a quarta, quase lá, ${nomePlayer}.`, "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro(`Bom trabalho, essa é a quarta, quase lá, ${nomePlayer}.`, "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 205) {
@@ -700,7 +700,7 @@ function tickConexao4() {
     } else if (HiitsumoEstado3 === 208) {
         cabecaIntro.style.display = "flex";
         hiitsumoInicial.style.display = "flex";
-        digitarMensagemIntro("Finalmente a bonita está contribuindo com a gente…", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Finalmente a bonita está contribuindo com a gente…", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 209) {
@@ -752,10 +752,10 @@ function tickConexao4() {
     } else if (HiitsumoEstado3 === 218) {
         cabecaIntro.style.display = "flex";
         hiitsumoInicial.style.display = "flex";
-        digitarMensagemIntro("Ela tá bem melhor agora? Né?", "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro("Ela tá bem melhor agora? Né?", "falaHiitsumoIntro", "feliz");
         HiitsumoEstado3 += 1;
     } else if (HiitsumoEstado3 === 219) {
-        digitarMensagemIntro(`... sabe, ${nomePlayer}, essa é minha maior invenção até agora. Meu pai dizia que isso seria a maior invenção da humanidade.`, "falaHiitsumoIntro", "normal");
+        digitarMensagemIntro(`... sabe, ${nomePlayer}, essa é minha maior invenção até agora. Meu pai dizia que isso seria a maior invenção da humanidade.`, "falaHiitsumoIntro", "seria");
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 220) {

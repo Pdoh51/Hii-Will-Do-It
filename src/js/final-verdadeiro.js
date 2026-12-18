@@ -106,7 +106,7 @@ function tickFinalVerdadeiro() {
         if (corte) corte.remove();
 
         mensagem.style.display = "flex";
-        cabecaIntro.style.display = "flex";
+        cabecaIntro.style.display = "none";
         digitarMensagemIntro(`${nomePlayer}! ${nomePlayer}! Meu Deus, você tá bem?!`, "falaHiitsumoIntro", "sujaNormal");
         HiitsumoEstado4 += 1;
 
@@ -114,6 +114,7 @@ function tickFinalVerdadeiro() {
         hiitsumoInicial.style.display = "flex";
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
+        cabecaIntro.style.display = "flex";
 
         digitarMensagemIntro(`${nomePlayer}...`, "falaHiitsumoIntro", "sujaChoque");
         HiitsumoEstado4 += 1;
@@ -132,6 +133,7 @@ function tickFinalVerdadeiro() {
 
     } else if (HiitsumoEstado4 === 18) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Hiitsumo te dá a mão e ajuda a levantar.)", "falaHiitsumoIntro", "sujaBracosSoltos");
         HiitsumoEstado4 += 1;
 
@@ -163,12 +165,14 @@ function tickFinalVerdadeiro() {
         aparicaoFinal.loop = true;
         aparicaoFinal.play();
 
+        hiitsumoInicial.style.display = "flex";
         cabecaIntro.style.display = "flex";
         digitarMensagemIntro("...", "falaHiitsumoIntro", "sujaBracosSoltos");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 26) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Ela volta para o painel de controle da máquina e toca em todos os botões que pode.)", "falaHiitsumoIntro", "sujaBracosSoltos");
         HiitsumoEstado4 += 1;
 
@@ -213,6 +217,7 @@ function tickFinalVerdadeiro() {
 
     } else if (HiitsumoEstado4 === 35) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("Que tal funcionar agora, bonitona?", "falaHiitsumoIntro", "sujaRaiva");
         HiitsumoEstado4 += 1;
 
@@ -258,11 +263,13 @@ function tickFinalVerdadeiro() {
 
     } else if (HiitsumoEstado4 === 46) {
         cabecaIntro.style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Hiitsumo dá um chute na máquina. E outro. E continuou chutando a máquina até que Hiitsumo caiu no chão.)", "falaHiitsumoIntro", "sujaRaiva");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 47) {
         cabecaIntro.style.display = "flex";
+        hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("Ele sabia que ninguém podia consertar ela.", "falaHiitsumoIntro", "sujaChorando");
         HiitsumoEstado4 += 1;
 
@@ -328,6 +335,7 @@ function tickFinalVerdadeiro() {
     } else if (HiitsumoEstado4 === 61) {
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
+        hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(Hiitsumo balança a cabeça negativamente.)", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
