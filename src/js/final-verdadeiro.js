@@ -20,6 +20,7 @@ function tickFinalVerdadeiro() {
         fundo.style.pointerEvents = "none";
         introducao.style.pointerEvents = "auto";
         mensagem.style.pointerEvents = "auto";
+        mensagem.style.maxWidth = "600px";
 
         hiitsumoInicial.style.display = "none";
         cabecaIntro.style.display = "none";
@@ -1604,6 +1605,7 @@ function tickFinalVerdadeiro() {
         if (musicaFinal) { musicaFinal.pause(); musicaFinal.currentTime = 0; }
 
         mensagem.style.display = "flex";
+        mensagem.style.maxWidth = "600px";
         digitarMensagemIntro("(Você quer escrever para Hiitsumo?)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
@@ -1627,6 +1629,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 302) {
+        mensagem.style.maxWidth = "430px";
         digitarMensagemIntro("(Ele voa em círculos pelo seu quarto. Planando levemente e graciosamente.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
@@ -1644,7 +1647,12 @@ function tickFinalVerdadeiro() {
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         HiitsumoEstado4 = 999; // espera a carta ser enviada
-        mostrarCampoCarta((texto) => { cartaJogador = texto; HiitsumoEstado4 = 306; tickFinalVerdadeiro(); });
+        mostrarCampoCarta((texto) => {
+            cartaJogador = texto;                              // fica guardada aqui
+            enviarCartaDiscord(texto);                         // e vai para o Discord (em partes, se for longa)
+            HiitsumoEstado4 = 306;
+            tickFinalVerdadeiro();
+        });
 
     } else if (HiitsumoEstado4 === 306) {
         digitarMensagemIntro("(Você entrega a carta para o passarinho.)", "falaHiitsumoIntro");
@@ -1662,7 +1670,11 @@ function tickFinalVerdadeiro() {
     } else if (HiitsumoEstado4 === 309) {
         digitarMensagemIntro("(Você nunca se esqueceria de Hiitsumo.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
-        // FIM (estado 310): sobem os créditos e uma imagem que combine, música "I heard this in my dream"
+
+    } else if (HiitsumoEstado4 === 310) {
+        // VÍDEO FINAL: some tudo, para todas as músicas e toca final-verdadeiro.mp4 até o fim (fica no último frame)
+        HiitsumoEstado4 = 999; // nada mais avança a história a partir daqui
+        iniciarVideoFinal();
     }
 }
 
@@ -1917,6 +1929,50 @@ function sumirMusica(audio, duracaoMs = 5000) {
 
 let cartaJogador = ""; // o que o jogador escreveu para a Hiitsumo (fica guardado aqui)
 
+// Limite de caracteres da carta
+const CARTA_LIMITE = 10000;
+
+// O Discord aceita até 2000 caracteres por mensagem, então cartas longas são divididas em várias mensagens.
+const DISCORD_TAMANHO_PARTE = 1680; // texto da carta em cada mensagem (sobra folga para o título)
+
+// Divide a carta em partes (já com as linhas "citadas" no Discord), e coloca o título em cada parte.
+// O "@" ganha um caractere invisível depois dele para que o jogador não consiga marcar @everyone / @here / pessoas.
+function mensagensCartaDiscord(texto) {
+    const seguro = (t) => String(t).replace(/@/g, "@\u200b");
+    const tamLinha = DISCORD_TAMANHO_PARTE - 2; // 2 = "> "
+
+    // 1) cada linha escrita vira uma linha citada (linhas gigantes são cortadas em pedaços)
+    const linhas = [];
+    seguro(texto).split("\n").forEach((l) => {
+        if (l.length === 0) { linhas.push(">"); return; } // linha em branco continua dentro da citação
+        const letras = Array.from(l); // evita cortar emojis ao meio
+        for (let i = 0; i < letras.length; i += tamLinha) {
+            linhas.push("> " + letras.slice(i, i + tamLinha).join(""));
+        }
+    });
+
+    // 2) junta as linhas em partes de até DISCORD_TAMANHO_PARTE caracteres
+    const partes = [];
+    let atual = "";
+    linhas.forEach((l) => {
+        if (atual && atual.length + 1 + l.length > DISCORD_TAMANHO_PARTE) { partes.push(atual); atual = l; }
+        else atual = atual ? atual + "\n" + l : l;
+    });
+    if (atual) partes.push(atual);
+
+    // 3) título de cada parte
+    const nome = seguro(nomePlayer).slice(0, 40);
+    return partes.map((parte, i) => {
+        const contagem = partes.length > 1 ? ` (${i + 1}/${partes.length})` : "";
+        return `✉️ **${nome}** escreveu uma carta para a Hiitsumo${contagem}:\n${parte}`;
+    });
+}
+
+// Envia cada parte com 800 ms de intervalo, para chegarem na ordem certa e sem estourar o limite do Discord
+function enviarCartaDiscord(texto) {
+    mensagensCartaDiscord(texto).forEach((msg, i) => setTimeout(() => enviarDiscord(msg), i * 800));
+}
+
 // "Click. Click. Click." — 3 falas seguidas, cada uma com um som de click (clickLuz). Depois começa a música final.
 function tocarClicksEpilogo(indice) {
     if (indice >= 3) {
@@ -1970,12 +2026,25 @@ function mostrarCampoCarta(aoEnviar) {
     linha.style.alignItems = "stretch";
     linha.style.gap = "8px";
 
+    // Barra lateral (rolagem) no estilo do jogo, para quando a carta passar do tamanho do quadro
+    if (!document.getElementById("cartaEstilo")) {
+        const estilo = document.createElement("style");
+        estilo.id = "cartaEstilo";
+        estilo.textContent = `
+            #cartaFinal { scrollbar-width: thin; scrollbar-color: #c9780e rgba(0, 0, 0, 0.4); }
+            #cartaFinal::-webkit-scrollbar { width: 10px; }
+            #cartaFinal::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.4); }
+            #cartaFinal::-webkit-scrollbar-thumb { background: #c9780e; border-radius: 6px; }
+        `;
+        document.head.appendChild(estilo);
+    }
+
     const area = document.createElement("textarea");
     area.id = "cartaFinal";
     area.placeholder = "Escreva sua carta para a Hiitsumo...";
-    area.maxLength = 600;
+    area.maxLength = CARTA_LIMITE; // 10000 caracteres
     area.rows = 6;
-    area.style.cssText = "width:100%;box-sizing:border-box;padding:13px;border:none;outline:none;resize:none;background:transparent;color:white;font-family:inherit;font-size:18px;line-height:1.4;";
+    area.style.cssText = "width:100%;box-sizing:border-box;padding:13px;border:none;outline:none;resize:none;overflow-y:auto;background:transparent;color:white;font-family:inherit;font-size:18px;line-height:1.4;";
 
     const botaoEnviar = document.createElement("button");
     botaoEnviar.type = "button";
@@ -1997,4 +2066,77 @@ function mostrarCampoCarta(aoEnviar) {
         removerCampoCarta();
         aoEnviar(texto);
     };
+}
+
+
+// ================================================================================================================
+// VÍDEO FINAL — final-verdadeiro.mp4 (sem controles, sem pausar, 90% da tela, trava no último frame)
+// ================================================================================================================
+
+const VIDEO_FINAL_SRC = "./src/video/final-verdadeiro.mp4"; // caminho do vídeo
+
+function iniciarVideoFinal() {
+    // 1) Some com todas as mensagens e telas do jogo
+    if (intervaloDigitacaoAtual) { clearInterval(intervaloDigitacaoAtual); intervaloDigitacaoAtual = null; }
+    pulando = false;
+    digitando = false;
+    fecharDiario();
+    removerCampoSenha();
+    removerCampoCarta();
+    [mensagem, introducao, fundo, hiitsumoInicial, cabecaIntro, opcoes, mensagem1, mensagem2].forEach((el) => {
+        if (el) el.style.display = "none";
+    });
+
+    // 2) Para todas as músicas e sons
+    document.querySelectorAll("audio").forEach((audio) => {
+        audio.pause();
+        audio.currentTime = 0;
+    });
+
+    // 3) Tela preta por cima de tudo, com o vídeo ocupando 90% da tela (sem cortar, mantendo a proporção)
+    const tela = document.createElement("div");
+    tela.id = "telaVideoFinal";
+    tela.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;cursor:none;";
+    tela.addEventListener("click", (e) => e.stopPropagation());       // nenhum clique chega ao jogo
+    tela.addEventListener("contextmenu", (e) => e.preventDefault());  // sem menu do botão direito
+
+    const video = document.createElement("video");
+    video.id = "videoFinal";
+    video.src = VIDEO_FINAL_SRC;
+    video.controls = false;          // sem barra de controles
+    video.loop = false;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.disablePictureInPicture = true;
+    video.disableRemotePlayback = true;
+    video.style.cssText = "width:90%;height:90%;object-fit:contain;pointer-events:none;outline:none;";
+
+    // Não dá para pausar: se algo pausar o vídeo antes do fim (tecla de mídia, por exemplo), ele volta a tocar
+    video.addEventListener("pause", () => {
+        const terminou = video.ended || (video.duration && video.currentTime >= video.duration - 0.05);
+        if (!terminou) video.play().catch(() => { });
+    });
+
+    // No fim do vídeo ele fica parado no último frame e o progresso é apagado (limparTodosSaves vem do save.js).
+    // O aviso "veioDoSave" também sai, para a próxima partida começar do zero.
+    const apagarProgresso = () => {
+        limparTodosSaves();
+        localStorage.removeItem("veioDoSave");
+    };
+    video.addEventListener("ended", apagarProgresso);
+
+    // Se o arquivo não carregar, o progresso também é apagado para o jogador não ficar preso
+    video.addEventListener("error", () => {
+        console.error("[Final] não foi possível carregar o vídeo:", VIDEO_FINAL_SRC);
+        apagarProgresso();
+    });
+
+    tela.appendChild(video);
+    document.body.appendChild(tela);
+
+    // 4) Começa na hora (o clique do jogador libera o som). Se o navegador bloquear o som, toca mudo.
+    video.play().catch(() => {
+        video.muted = true;
+        video.play().catch(() => { });
+    });
 }
