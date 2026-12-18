@@ -1,6 +1,6 @@
 // Persistência de progresso
-const SAVE_ATIVO = false;                 // ativa/desativa completamente as funções de save
-const CLEAR_SAVES_ON_LOAD = false;       // reapaga todos os saves quando a página é carregada
+const SAVE_ATIVO = true;                 // ativa/desativa completamente as funções de save
+const CLEAR_SAVES_ON_LOAD = true;       // reapaga todos os saves quando a página é carregada
 
 /**
  * remove todas as chaves que começam com "save_" no armazenamento local.
@@ -134,3 +134,33 @@ window.addEventListener("load", () => {
     tela.style.display = "flex";
     fundo.style.display = "flex";
 });
+
+function retomarCastelo() {
+    // cena do castelo, igual ao que o setTimeout do estado 32 e o Estado1 === 1 montam
+    carregar.style.display = "none";
+    titulo.style.display = "none";
+    fundo.style.display = "flex";
+    fundoImg.style.display = "flex";
+    introducao.style.display = "flex";
+
+    hiitsumoInicial.classList.remove("desaparecer");
+    hiitsumoInicial.style.display = "flex";
+    hiitsumoInicial.style.opacity = "1";
+    hiitsumoInicial.style.visibility = "visible";
+
+    mensagem.style.display = "flex";
+    mensagem.style.maxWidth = "500px";
+    cabecaIntro.style.display = "none";
+
+    somFundo.pause();
+    hiitsumoMusica.pause();
+    antesMago.loop = true;
+    antesMago.volume = 0.05;
+    antesMago.play();
+
+    jogoIniciado = true;
+    iniciarBoss1Pre();   // instala o onclick da cadeia do HiitsumoEstado1
+
+    // executa o estado salvo sozinho, pra não ficar uma caixa vazia na tela
+    setTimeout(() => document.querySelector(".apertar").click(), 600);
+}

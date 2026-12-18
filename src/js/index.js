@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 5, estado2: 0, estado3: 0, estado4: 199 };
+const TESTE = { ativo: false, fase: 5, estado2: 0, estado3: 0, estado4: 199 };
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -203,6 +203,14 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
 
     cabecaIntro.style.display = "none";
     mensagem.style.display = "none";
+
+    const retomando = SAVE_ATIVO
+        && carregarEstadoSite() && faseAtual === 0 && HiitsumoEstado1 > 0 && HiitsumoEstado2 === 0;
+
+    if (retomando) {
+        retomarCastelo();
+        return;   // pula o blang, o somFundo e o "AAAHH!" do começo
+    }
 
     setTimeout(() => { blang.play(); }, 2000);
     setTimeout(() => { somFundo.loop = true; somFundo.play(); }, 2500);
