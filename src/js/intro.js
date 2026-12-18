@@ -454,6 +454,7 @@ function iniciarBoss1Pre() {
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 34) {
+            salvarEstadoSite();
             enviarDiscord(`**@everyone O ${nomePlayer} encontrou o Mago!**`);
             cabecaIntro.style.display = "flex";
             mensagem.style.maxWidth   = "600px";
