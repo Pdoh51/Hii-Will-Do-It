@@ -223,12 +223,10 @@
     z-index: 3;
 }
 
+/* Imagens de fundo (final-cidade, fundo-maquina, diario, panfleto etc.): ocupam no máximo 90% da tela,
+   sem cortar e mantendo a proporção, em qualquer tamanho de janela. O JS liga/desliga o display. */
 .fundo img {
     display: none;
-}
-
-/* final-cidade.png: ocupa no máximo 90% da tela (sem cortar e mantendo a proporção) em qualquer tamanho de janela */
-.fundo img[src*="final-cidade"] {
     width: 90%;
     height: 90%;
     object-fit: contain;
