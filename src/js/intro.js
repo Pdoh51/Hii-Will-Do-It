@@ -279,7 +279,7 @@ function iniciarBoss1Pre() {
             antesMago.loop   = true;
             antesMago.volume = 0.05;
             antesMago.play();
-            fundoImg.style.display            = "flex";
+            fundoImg.style.display            = "none";
             hiitsumoInicial.style.display     = "flex";
             hiitsumoInicial.style.opacity     = "1";
             hiitsumoInicial.style.visibility  = "visible";
