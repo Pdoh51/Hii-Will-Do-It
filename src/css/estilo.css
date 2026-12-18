@@ -1005,3 +1005,10 @@ input[type="text"]:focus {
 .caixa-fala-jogo.visivel {
     display: block;
 }
+
+.hiitsumo-wrapper .bancada {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+}

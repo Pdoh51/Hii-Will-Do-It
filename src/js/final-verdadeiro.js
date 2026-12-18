@@ -1088,7 +1088,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 200) {
-        digitarMensagemIntro("... É um pouco estranho, eu sinto que já te conheço há muito tempo. Bem, pelo menos, você é a pessoa que eu mais conversei nesses últimos… meses?", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("... É um pouco estranho, eu sinto que já te conheço há muito tempo. Bem, pelo menos, você é a pessoa que eu mais conversei nesses últimos… meses?", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 201) {
@@ -1100,7 +1100,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 203) {
-        digitarMensagemIntro("Você não chegou a ver tudo de mim, ainda tem bastante coisa que eu poderia te contar… na verdade, tem coisa que eu PREFIRO que você não saiba!", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Você não chegou a ver tudo de mim, ainda tem bastante coisa que eu poderia te contar… na verdade, tem coisa que eu PREFIRO que você não saiba!", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 204) {
@@ -1171,7 +1171,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 216) {
-        digitarMensagemIntro("Por isso, ao invés de nós trabalharmos nela até que ela possa ir pra qualquer lugar...", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Por isso, ao invés de nós trabalharmos nela até que ela possa ir pra qualquer lugar...", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 217) {
@@ -1259,15 +1259,15 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 231) {
-        digitarMensagemIntro("Eu consigo trazer a máquina pra cá, mas eu não consigo achar o caminho de volta, e nem ir pra onde eu quero.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Eu consigo trazer a máquina pra cá, mas eu não consigo achar o caminho de volta, e nem ir pra onde eu quero.", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 232) {
-        digitarMensagemIntro("Então, eu programei uma viagem pra agora, e quando a máquina perceber que está aqui, automaticamente programa uma viagem pro segundo anterior.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Então, eu programei uma viagem pra agora, e quando a máquina perceber que está aqui, automaticamente programa uma viagem pro segundo anterior.", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 233) {
-        digitarMensagemIntro("É a mesma máquina viajando pro mesmo lugar e pro mesmo horário… eu não sei porque isso funciona aqui, todos os meus testes até então tinham provado que a máquina não criava cópias.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("É a mesma máquina viajando pro mesmo lugar e pro mesmo horário… eu não sei porque isso funciona aqui, todos os meus testes até então tinham provado que a máquina não criava cópias.", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 234) {

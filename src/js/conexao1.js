@@ -7,6 +7,9 @@ function iniciarConexao1() { /* chamada após boss1 estado 91 */ }
 
 function tickConexao1() {
     if (HiitsumoEstado3 === 1) {
+        somFundo.play();
+        somFundo.loop = true;
+        somFundo.volume = 0.05;
         hiitsumoInicial.style.display = "none";
         digitarMensagemIntro("(E nesse instante…)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;

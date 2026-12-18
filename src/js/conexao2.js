@@ -18,9 +18,6 @@ function trocarMusicaDino(nova) {
 }
 function pararMusicasDino() { trocarMusicaDino(null); }
 
-// Chamado ao clicar numa opção: soma o incremento, esconde as opções e já avança a fala.
-// (O listener global de clique ignora cliques dentro de #opcoes, então sem isso o estado
-//  mudava mas a próxima fala só aparecia depois de OUTRO clique fora do botão.)
 function opcaoConexao2(incremento) {
     opcA.onclick = null;           // evita duplo clique / duplo avanço
     opcB.onclick = null;
@@ -29,7 +26,6 @@ function opcaoConexao2(incremento) {
     setTimeout(() => { tickConexao2(); }, 0);
 }
 
-// Garante que as opções recebam o clique (a máquina "carregar" não pode ficar por cima)
 function prepararOpcoesConexao2() {
     carregar.style.pointerEvents = "none";
     opcoes.style.pointerEvents = "auto";

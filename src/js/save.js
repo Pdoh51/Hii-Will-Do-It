@@ -1,10 +1,8 @@
-// Persistência de progresso
-const SAVE_ATIVO = true;                 // ativa/desativa completamente as funções de save
-const CLEAR_SAVES_ON_LOAD = true;       // reapaga todos os saves quando a página é carregada
+const SAVE_ATIVO = false;                 // ativa/desativa completamente as funções de save
+const CLEAR_SAVES_ON_LOAD = false;       // reapaga todos os saves quando a página é carregada
 
 /**
  * remove todas as chaves que começam com "save_" no armazenamento local.
- * útil para testes com usuário zerado; só funciona se CLEAR_SAVES_ON_LOAD estiver true.
  */
 function limparTodosSaves() {
     for (let i = localStorage.length - 1; i >= 0; i--) {
@@ -22,7 +20,6 @@ if (SAVE_ATIVO && CLEAR_SAVES_ON_LOAD) {
 
 /**
  * salva somente o estado inicial na primeira vez que é chamado.
- * não sobrescreve caso já exista um save para esse usuário.
  */
 function salvarInicio() {
     if (!SAVE_ATIVO) return;
@@ -68,7 +65,6 @@ function salvarEstadoSite() {
 
 /**
  * carrega o save existente, se houver.
- * primeiro tenta buscar por nomePlayer; caso não haja nome, carrega o primeiro save encontrado.
  */
 function carregarEstadoSite() {
     if (!SAVE_ATIVO) return false;
@@ -136,38 +132,8 @@ window.addEventListener("load", () => {
     fundo.style.display = "flex";
 });
 
-function retomarCastelo() {
-    // cena do castelo, igual ao que o setTimeout do estado 32 e o Estado1 === 1 montam
-    carregar.style.display = "none";
-    titulo.style.display = "none";
-    fundo.style.display = "flex";
-    fundoImg.style.display = "flex";
-    introducao.style.display = "flex";
-
-    hiitsumoInicial.classList.remove("desaparecer");
-    hiitsumoInicial.style.display = "flex";
-    hiitsumoInicial.style.opacity = "1";
-    hiitsumoInicial.style.visibility = "visible";
-
-    mensagem.style.display = "flex";
-    mensagem.style.maxWidth = "500px";
-    cabecaIntro.style.display = "none";
-
-    somFundo.pause();
-    hiitsumoMusica.pause();
-    antesMago.loop = true;
-    antesMago.volume = 0.05;
-    antesMago.play();
-
-    jogoIniciado = true;
-    iniciarBoss1Pre();   // instala o onclick da cadeia do HiitsumoEstado1
-
-    // executa o estado salvo sozinho, pra não ficar uma caixa vazia na tela
-    setTimeout(() => document.querySelector(".apertar").click(), 600);
-}
-
 // ── Indicador visual de salvamento ─────────────────────────────────────────
-const SALVANDO_DURACAO = 4000;   // quanto tempo fica na tela (ms)
+const SALVANDO_DURACAO = 4000; 
 let salvandoTimeout = null;
 
 function mostrarIndicadorSalvando() {
@@ -218,6 +184,38 @@ function mostrarIndicadorSalvando() {
     salvandoTimeout = setTimeout(() => el.classList.remove("visivel"), SALVANDO_DURACAO);
 }
 
+
+
+function retomarCastelo() {
+    // cena do castelo, igual ao que o setTimeout do estado 32 e o Estado1 === 1 montam
+    carregar.style.display = "none";
+    titulo.style.display = "none";
+    fundo.style.display = "flex";
+    fundoImg.style.display = "flex";
+    introducao.style.display = "flex";
+
+    hiitsumoInicial.classList.remove("desaparecer");
+    hiitsumoInicial.style.display = "flex";
+    hiitsumoInicial.style.opacity = "1";
+    hiitsumoInicial.style.visibility = "visible";
+
+    mensagem.style.display = "flex";
+    mensagem.style.maxWidth = "500px";
+    cabecaIntro.style.display = "none";
+
+    somFundo.pause();
+    hiitsumoMusica.pause();
+    antesMago.loop = true;
+    antesMago.volume = 0.05;
+    antesMago.play();
+
+    jogoIniciado = true;
+    iniciarBoss1Pre();   // instala o onclick da cadeia do HiitsumoEstado1
+
+    // executa o estado salvo sozinho, pra não ficar uma caixa vazia na tela
+    setTimeout(() => document.querySelector(".apertar").click(), 600);
+}
+
 function retomarBoss1() {
     // ── limpa o que sobrou da intro e do castelo ──
     tela.style.display = "none";
@@ -261,6 +259,68 @@ function retomarBoss1() {
     window.retomadoDoSave = true;
     setTimeout(() => {
         tickBoss1();
+        window.retomadoDoSave = false;
+    }, 600);
+}
+
+function retomarBoss2() {
+    // ── limpa o que sobrou da intro, do castelo e do pré-boss 2 ──
+    tela.style.display = "none";
+    carregar.style.display = "none";
+    titulo.style.display = "none";
+    fundo.style.display = "none";
+    hiitsumoInicial.style.display = "none";
+    cabecaIntro.style.display = "none";
+    mensagem.style.display = "none";
+    opcoes.style.display = "none";
+    esconderOpcoes1();
+    introducao.style.display = "none";
+    introducao.style.pointerEvents = "none";   // igual à transição do estado 21 do pré-boss
+    mensagem2.style.pointerEvents = "auto";
+    emConexao1 = false;
+    magia.style.display = "none";
+
+    // ── cena do show (o que os estados 1 a 5 deixam montado) ──
+    document.querySelector(".linha-senha").style.opacity = "0";
+    document.querySelector(".engrenagens").style.opacity = "0";
+    dicasFase.style.display = "none";
+    [dica1, dica2, dica3, dica4, dica5].forEach(d => d.style.display = "none");
+
+    // engrenagens já conquistadas (boss 1) ficam verdes; a do boss 2 é acesa pelo próprio estado 209
+    for (let i = 0; i < indiceEngrenagem; i++) {
+        const eng = document.getElementById(`engrenagem${i}`);
+        if (eng) {
+            eng.src = "./src/img/engrenagem-verde.png";
+            eng.classList.add("verde");
+        }
+    }
+
+    bossImg.style.display = "flex";            // a geladeira aparece no estado 4
+    bossImg.src = "./src/img/boss1-nada.png";  // as falas da Graciane trocam a imagem sozinhas
+    mensagem1.style.display = "flex";          // balão da Hiitsumo (estado 6 é fala dela)
+    mensagem2.style.display = "none";          // balão da Graciane
+    mensagem2.style.maxWidth = "470px";        // definido no estado 1
+    cabeca1.style.display = HiitsumoEstado2 > 6 ? "flex" : "none";   // cabeça da Graciane aparece a partir do 7
+
+    // sprite da Hiitsumo conforme o ponto do show (bancada é ligada pelo próprio tickBoss2)
+    if (HiitsumoEstado2 <= 6) Hiitsumo.src = "./src/img/hiitsumo-surpresa.gif";
+    else if (HiitsumoEstado2 < 94) Hiitsumo.src = "./src/img/hiitsumo.gif";
+    else Hiitsumo.src = "./src/img/hiitsumo-frente-feliz.gif";
+
+    // ── músicas ──
+    somFundo.pause();
+    hiitsumoMusica.pause();
+    antesMago.pause();
+    duranteMago.pause();
+    depoisMago.pause();
+    // as faixas dos estados 6, 58, 84, 112, 151 e 176 são ligadas pelo próprio tickBoss2;
+    // no 209 o show já está na música de resolução
+    if (HiitsumoEstado2 >= 209) trocarMusicaShow(resolucaoShow);
+
+    // ── roda o estado salvo (sem repetir o aviso no Discord) ──
+    window.retomadoDoSave = true;
+    setTimeout(() => {
+        tickBoss2();
         window.retomadoDoSave = false;
     }, 600);
 }

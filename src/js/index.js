@@ -214,6 +214,10 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
         retomarCastelo();
         return;
     }
+    if (salvo && faseAtual === 1 && HiitsumoEstado2 > 0) {
+        retomarBoss2();
+        return;
+    }
 
     setTimeout(() => { blang.play(); }, 2000);
     setTimeout(() => { somFundo.loop = true; somFundo.play(); }, 2500);
