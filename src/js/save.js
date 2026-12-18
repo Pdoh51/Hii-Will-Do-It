@@ -324,3 +324,66 @@ function retomarBoss2() {
         window.retomadoDoSave = false;
     }, 600);
 }
+
+function retomarConexao2() {
+    // ── limpa o que sobrou da intro, do castelo e dos bosses ──
+    tela.style.display = "none";
+    titulo.style.display = "none";
+    carregar.style.display = "none";           // a máquina some no estado 39
+    magia.style.display = "none";
+    opcoes.style.display = "none";
+    esconderOpcoes1();
+    mensagem1.style.display = "none";
+    mensagem2.style.display = "none";
+    cabeca1.style.display = "none";
+    cabecaIntro.style.display = "none";
+    emConexao1 = false;
+    document.querySelector(".linha-senha").style.opacity = "0";
+    document.querySelector(".engrenagens").style.opacity = "0";
+    dicasFase.style.display = "none";
+    [dica1, dica2, dica3, dica4, dica5].forEach(d => d.style.display = "none");
+
+    // engrenagens já conquistadas (boss 1 e boss 2) ficam verdes
+    for (let i = 0; i < indiceEngrenagem; i++) {
+        const eng = document.getElementById(`engrenagem${i}`);
+        if (eng) {
+            eng.src = "./src/img/engrenagem-verde.png";
+            eng.classList.add("verde");
+        }
+    }
+
+    // ── cena da conexão 2 (igual ao que o estado 223 do boss 2 monta) ──
+    fundo.style.display = "flex";
+    fundoImg.style.display = "none";
+    introducao.style.display = "flex";
+    mensagem.style.display = "flex";
+    mensagem.style.maxWidth = "500px";
+    mensagem.classList.remove("tremer");       // o tremor só existe entre os estados 31 e 40
+    carregar.classList.remove("tremer");
+    fundo.style.pointerEvents = "none";
+    introducao.style.pointerEvents = "auto";
+    mensagem.style.pointerEvents = "auto";
+
+    // Hiitsumo: escondida do 37 ao 46 (entra na máquina e depois volta), visível a partir do 47
+    hiitsumoInicial.classList.remove("desaparecer");
+    hiitsumoInicial.style.opacity = "1";
+    hiitsumoInicial.style.visibility = "visible";
+    hiitsumoInicial.style.display = HiitsumoEstado3 >= 47 ? "flex" : "none";
+
+    // O estado 40 faz somMaquina.pause(), mas essa variável só é criada no estado 31.
+    // Sem isso, retomar pelo save dá "somMaquina is null" e trava.
+    somMaquina = document.getElementById("somMaquina");
+
+    // ── músicas ──
+    somFundo.pause();
+    hiitsumoMusica.pause();
+    antesMago.pause();
+    duranteMago.pause();
+    depoisMago.pause();
+    if (typeof pararMusicasShow === "function") pararMusicasShow();   // a música do show para no estado 31
+    if (HiitsumoEstado3 >= 69) trocarMusicaDino(antesAparicaoDinossauro); // o estado 69 liga a música da aparição
+
+    // ── roda o estado salvo ──
+    jogoIniciado = true;
+    setTimeout(() => tickConexao2(), 600);
+}

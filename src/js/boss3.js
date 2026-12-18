@@ -4,6 +4,8 @@
 
 function tickBoss3() {
     if (HiitsumoEstado2 === 1) {
+        salvarEstadoSite();
+        enviarDiscord(`**@everyone O ${nomePlayer} começou a conversar com o dinossauro!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 

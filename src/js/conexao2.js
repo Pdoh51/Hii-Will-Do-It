@@ -63,6 +63,7 @@ function tickConexao2() {
         opcB.onclick = () => { opcaoConexao2(13); };
 
     } else if (HiitsumoEstado3 === 3) {
+        enviarDiscord(`**@everyone O ${nomePlayer} não quis tomar o refri!**`);
         mensagem.style.display = "flex";
         opcoes.style.display = "none";
         digitarMensagemIntro("Em algum momento você vai ter que tomar pelo menos um copo. Não consigo tomar tudo sozinha.", "falaHiitsumoIntro");
@@ -123,6 +124,7 @@ function tickConexao2() {
         HiitsumoEstado3 += 8;
 
     } else if (HiitsumoEstado3 === 15) {
+        enviarDiscord(`**@everyone O ${nomePlayer} aceitou tomar o refri!**`);
         mensagem.style.display = "flex";
         opcoes.style.display = "none";
         digitarMensagemIntro("Que ótimo, deixa eu colocar num copo pra você.", "falaHiitsumoIntro", "refri");
@@ -243,6 +245,7 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 40) {
+        salvarEstadoSite();
         mensagem.classList.remove("tremer");
         carregar.classList.remove("tremer");
         somMaquina.pause(); somMaquina.currentTime = 0; somMaquina.loop = false;

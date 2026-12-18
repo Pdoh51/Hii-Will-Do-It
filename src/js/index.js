@@ -218,6 +218,10 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
         retomarBoss2();
         return;
     }
+    if (salvo && faseAtual === 2 && HiitsumoEstado2 === 0 && HiitsumoEstado3 > 0) {
+        retomarConexao2();
+        return;
+    }
 
     setTimeout(() => { blang.play(); }, 2000);
     setTimeout(() => { somFundo.loop = true; somFundo.play(); }, 2500);
