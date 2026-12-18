@@ -63,6 +63,7 @@ function salvarEstadoSite() {
         indiceEngrenagem
     };
     localStorage.setItem(chave, JSON.stringify(estado));
+    mostrarIndicadorSalvando();
 }
 
 /**
@@ -163,4 +164,56 @@ function retomarCastelo() {
 
     // executa o estado salvo sozinho, pra não ficar uma caixa vazia na tela
     setTimeout(() => document.querySelector(".apertar").click(), 600);
+}
+
+// ── Indicador visual de salvamento ─────────────────────────────────────────
+const SALVANDO_DURACAO = 4000;   // quanto tempo fica na tela (ms)
+let salvandoTimeout = null;
+
+function mostrarIndicadorSalvando() {
+    let el = document.getElementById("indicadorSalvando");
+
+    if (!el) {
+        const estilo = document.createElement("style");
+        estilo.textContent = `
+            #indicadorSalvando {
+                position: fixed;
+                right: 16px;
+                bottom: 16px;
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 16px;
+                background: #000000;
+                color: #fff;
+                border: 4px solid #c9780e;
+                font-family: "Pixelify Sans", sans-serif;
+                font-size: 20px;
+                pointer-events: none;      /* não atrapalha cliques do jogo */
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+            #indicadorSalvando.visivel { opacity: 1; }
+            #indicadorSalvando img {
+                height: 32px;
+                width: auto;
+                animation: girarSalvando 2s linear infinite;
+            }
+            @keyframes girarSalvando {
+                from { transform: rotate(0deg); }
+                to   { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(estilo);
+
+        el = document.createElement("div");
+        el.id = "indicadorSalvando";
+        el.innerHTML = `<span>Salvando...</span><img src="./src/img/engrenagem.png" alt="">`;
+        document.body.appendChild(el);
+    }
+
+    el.classList.add("visivel");
+    clearTimeout(salvandoTimeout);   // se salvar de novo, reinicia os 6 segundos
+    salvandoTimeout = setTimeout(() => el.classList.remove("visivel"), SALVANDO_DURACAO);
 }
