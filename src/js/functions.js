@@ -136,6 +136,7 @@ const _INTRO_GIFS = {
     sujaCoradaDedo: { cabFalando: "cabeca-suja-corada-dedo-falando.gif", cabIdle: "cabeca-suja-corada-dedo.gif", hFalando: "hiitsumo-suja-corada-dedo-falando.gif", hIdle: "hiitsumo-suja-corada-dedo.gif", salvarAudio: false },
     sujaBracoEsticado: { cabFalando: "cabeca-suja-braco-esticado-falando.gif", cabIdle: "cabeca-suja-braco-esticado.gif", hFalando: "hiitsumo-suja-braco-esticado-falando.gif", hIdle: "hiitsumo-suja-braco-esticado.gif", salvarAudio: false },
     sujaNerd: { cabFalando: "cabeca-suja-nerd-falando.gif", cabIdle: "cabeca-suja-nerd.gif", hFalando: "hiitsumo-suja-nerd-falando.gif", hIdle: "hiitsumo-suja-nerd.gif", salvarAudio: false },
+    sujaPensando: { cabFalando: "cabeca-suja-pensando-falando.gif", cabIdle: "cabeca-suja-pensando.gif", hFalando: "hiitsumo-suja-pensando-falando.gif", hIdle: "hiitsumo-suja-pensando.gif", salvarAudio: false },
 };
 
 function dispararAvancoDepoisDeDigitacao() {
