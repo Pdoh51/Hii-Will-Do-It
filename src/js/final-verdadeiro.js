@@ -295,11 +295,13 @@ function tickFinalVerdadeiro() {
 
     } else if (HiitsumoEstado4 === 53) {
         hiitsumoInicial.style.display = "none";
+        cabeca1Intro.style.display = "none";
         digitarMensagemIntro("... (Hiitsumo se levanta e limpa as lágrimas)", "falaHiitsumoIntro", "sujaChorando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 54) {
         hiitsumoInicial.style.display = "flex";
+        cabeca1Intro.style.display = "flex";
         digitarMensagemIntro(`Me deixa aqui, ${nomePlayer}, vá descansar e eu… dou conta das coisas…`, "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
