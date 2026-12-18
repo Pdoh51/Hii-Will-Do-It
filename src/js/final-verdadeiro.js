@@ -641,7 +641,7 @@ function tickFinalVerdadeiro() {
     } else if (HiitsumoEstado4 === 112) {
         digitarMensagemIntro("(“O inventor que mais admiro”)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
-        // continua aqui (estado 113): aparece a caixa de texto da primeira senha
+    
     } else if (HiitsumoEstado4 === 113) {
         // Aparece a caixa de texto da primeira senha
         mostrarCampoSenha(["Graciane", "graciane"], () => { HiitsumoEstado4 = 114; tickFinalVerdadeiro(); });
@@ -1563,6 +1563,7 @@ function mostrarCampoSenha(respostasValidas, aoAcertar) {
     const linha = document.createElement("div");
     linha.id = "linhaSenhaFinal";
     linha.className = "linha-nome";
+    linha.style.display = "flex"; // a classe "linha-nome" vem com display:none no CSS; sem isso o campo fica invisível
 
     const campo = document.createElement("div");
     campo.className = "campo-digitacao";
