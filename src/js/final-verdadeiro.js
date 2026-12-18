@@ -456,6 +456,8 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 81) {
+        hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
         digitarMensagemIntro("(Mas ainda não era hora de falar com Hiitsumo.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
