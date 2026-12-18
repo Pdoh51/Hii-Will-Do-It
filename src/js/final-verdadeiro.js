@@ -791,11 +791,11 @@ function tickFinalVerdadeiro() {
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
         cabecaIntro.style.display = "flex";
-        digitarMensagemIntro(`${nomePlayer}... onde você…`, "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro(`${nomePlayer}... onde você…`, "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 140) {
-        digitarMensagemIntro("...", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("...", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 141) {
@@ -826,32 +826,32 @@ function tickFinalVerdadeiro() {
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
         cabecaIntro.style.display = "flex";
-        digitarMensagemIntro(`... sabe, ${nomePlayer}... eu acho que ela tem um problema no sistema de aceleração… tem um ruído que não tinha antes…`, "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro(`... sabe, ${nomePlayer}... eu acho que ela tem um problema no sistema de aceleração… tem um ruído que não tinha antes…`, "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 147) {
-        digitarMensagemIntro("... não, na verdade, eu já escutei esse sim. É na bateria, ela vai desligar em um minuto…", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("... não, na verdade, eu já escutei esse sim. É na bateria, ela vai desligar em um minuto…", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 148) {
-        digitarMensagemIntro("...", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("...", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 149) {
-        digitarMensagemIntro("... Ela está completa… com as 5… ", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("... Ela está completa… com as 5… ", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 150) {
-        digitarMensagemIntro("Parece uma casinha.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Parece uma casinha.", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 151) {
         // VER QUAL MUSICA DEVE TOCAR DEPOIS (aqui o som do ruído para)
-        digitarMensagemIntro("... preciso te perguntar…", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("... preciso te perguntar…", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 152) {
-        digitarMensagemIntro("... Onde você… achou aquela engrenagem?...", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("... Onde você… achou aquela engrenagem?...", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 153) {
@@ -865,19 +865,19 @@ function tickFinalVerdadeiro() {
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
         cabecaIntro.style.display = "flex";
-        digitarMensagemIntro("... Entendi.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("... Entendi.", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 155) {
-        digitarMensagemIntro("Em algum momento, a máquina deve ter começado uma viagem sozinha, e veio pra cá e depois voltou pra minha oficina.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Em algum momento, a máquina deve ter começado uma viagem sozinha, e veio pra cá e depois voltou pra minha oficina.", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 156) {
-        digitarMensagemIntro("Ela ficou aqui, e em algum momento vai voltar pra minha casa…", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Ela ficou aqui, e em algum momento vai voltar pra minha casa…", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 157) {
-        digitarMensagemIntro("Não me lembro de alguma vez ela ter voltado sem uma engrenagem, que estranho.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Não me lembro de alguma vez ela ter voltado sem uma engrenagem, que estranho.", "falaHiitsumoIntro", "sujaPensando");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 158) {
@@ -917,7 +917,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 164) {
-        digitarMensagemIntro("Mas eu não senti saudade nenhuma de casa. Eu não planejava voltar pro presente.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Mas eu não senti saudade nenhuma de casa. Eu não planejava voltar pro presente.", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 165) {
@@ -945,7 +945,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 171) {
-        digitarMensagemIntro("Eu tenho maturidade o suficiente pra saber que isso é patético, e eu também sei que não vai ser assim quando eu voltar.", "falaHiitsumoIntro", "sujaNormal");
+        digitarMensagemIntro("Eu tenho maturidade o suficiente pra saber que isso é patético, e eu também sei que não vai ser assim quando eu voltar.", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 172) {
