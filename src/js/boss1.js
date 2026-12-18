@@ -214,6 +214,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 37) {
+        salvarEstadoSite();
         digitar_Mensagem(`Os objetos daqui devem ter magia neles, quem sabe se conjurarmos o feitiço certo ele funcionará?`, "falaHiitsumo", "feliz");
         HiitsumoEstado2 += 1;
 
@@ -397,6 +398,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 71) {
+        salvarEstadoSite();
         enviarDiscord(`**@everyone O ${nomePlayer} acertou as palavras do Mago!**`);
         duranteMago.pause();
         depoisMago.loop = true;
