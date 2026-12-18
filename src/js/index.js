@@ -1,4 +1,4 @@
-const TESTE = { ativo: true, fase: 4, estado2: 0, estado3: 200 };
+const TESTE = { ativo: true, fase: 5, estado2: 0, estado3: 0, estado4: 14 };
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
@@ -215,6 +215,7 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
         faseAtual = TESTE.fase;
         HiitsumoEstado2 = TESTE.estado2;
         HiitsumoEstado3 = TESTE.estado3 ?? 0;
+        HiitsumoEstado4 = TESTE.estado4 ?? 0;
         if (!nomePlayer) nomePlayer = "Teste"; // as falas usam ${nomePlayer}
 
         // Monta a tela de acordo com a fase de teste
@@ -258,6 +259,19 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
                 if (HiitsumoEstado3 >= 102 && HiitsumoEstado3 <= 121) trocarMusicaEspaco(duranteEspaco);
                 setTimeout(tickConexao4, 1000); // roda o estado definido em TESTE.estado3 (ex.: 120)
             }
+        } else if (faseAtual === 5) { // Final verdadeiro
+            // Mesma tela do estado 1 (caixa no meio) com o fundo preto da cena do vazio
+            fundo.style.display = "flex";
+            fundoImg.style.display = "none";
+            fundo.style.background = "#000";
+            introducao.style.display = "flex";
+            mensagem.style.display = "flex";
+            fundo.style.pointerEvents = "none";
+            introducao.style.pointerEvents = "auto";
+            mensagem.style.pointerEvents = "auto";
+            mensagem1.style.display = "none";
+            mensagem2.style.display = "none";
+            setTimeout(tickFinalVerdadeiro, 1000); // roda o estado definido em TESTE.estado4 (ex.: 14)
         } else if (faseAtual === 2 && HiitsumoEstado2 > 0) {
             // Boss 3 — monta igual à transição do fim da conexão 2 (estado 85)
             introducao.style.pointerEvents = "none";
@@ -279,6 +293,7 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
 
     iniciarIntro();
 });
+
 
 // ================================================================================================================
 // CONFIRMAR NOME
