@@ -25,7 +25,6 @@ function tickBoss2Pre() {
     if (HiitsumoEstado2 !== 0) return;
     if (HiitsumoEstado2 === 0) {
         if (HiitsumoEstado3 === 0) {
-            somFundo.pause();
             cabecaIntro.style.display = "none";
             hiitsumoInicial.style.display = "none";
             digitarMensagemIntro("(Vocês estão num lugar escuro de novo.)", "falaHiitsumoIntro", "paradaFeliz");
@@ -68,6 +67,7 @@ function tickBoss2Pre() {
             opcB.onclick = () => { escolhaCarreira = "mago"; HiitsumoEstado3 += 5; tickBoss2Pre(); };
 
         } else if (HiitsumoEstado3 === 7) {
+            enviarDiscord(`**@everyone O ${nomePlayer} escolheu ser ${escolhaCarreira}!**`);
             mensagem.style.display = "flex";
             cabecaIntro.style.display = "flex";
             document.getElementById("opcoes").style.display = "none";
@@ -88,6 +88,7 @@ function tickBoss2Pre() {
             HiitsumoEstado3 += 4;
 
         } else if (HiitsumoEstado3 === 11) {
+            enviarDiscord(`**@everyone O ${nomePlayer} escolheu ser ${escolhaCarreira}!**`);
             mensagem.style.display = "flex";
             cabecaIntro.style.display = "flex";
             document.getElementById("opcoes").style.display = "none";
@@ -120,6 +121,7 @@ function tickBoss2Pre() {
             HiitsumoEstado3 += 1;
 
         } else if (HiitsumoEstado3 === 17) {
+            somFundo.pause();
             mensagem.style.maxWidth = "550px";
             cabecaIntro.style.display = "none";
             digitarMensagem_Boss("Mas a conversa de vocês está tão interessante, tenho certeza de que o público está adorando!", "falaHiitsumoIntro", "introShow");
@@ -192,6 +194,9 @@ function tickBoss2() {
 
     } else if (HiitsumoEstado2 === 6) {
         enviarDiscord(`**@everyone O ${nomePlayer} encontrou a Graciane!**`);
+        salvarEstadoSite();
+
+        trocarMusicaShow(duranteShow);
         
         digitar_Mensagem(`Cozinha da Graciane!`, "falaHiitsumo", "animada");
         HiitsumoEstado2 += 1;
@@ -225,6 +230,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 12) {
+        mensagem2.style.maxWidth = "600px";
         digitarMensagem_Boss(`Chá gelado, água com gás, sucos e refrigerantes, também sua graxa para meus companheiros robôs. Tudo gelado em pouco tempo e com gelo extra na minha porta.`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -385,6 +391,7 @@ function tickBoss2() {
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
         opcoes1.style.display = "flex";
+        opcoes1.style.marginTop = "6px";
         opcA1.style.display = "block"; digitarOpcao('"2017."', "opcaoA1");
         opcB1.style.display = "block"; digitarOpcao('"2020."', "opcaoB1");
         opcC1.style.display = "block"; digitarOpcao('"2026."', "opcaoC1");
@@ -484,6 +491,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 58) {
+        salvarEstadoSite();
         trocarMusicaShow(perguntaShow); // pergunta da air fryer
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -499,6 +507,7 @@ function tickBoss2() {
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
         opcoes1.style.display = "flex";
+        opcoes1.style.marginTop = "6px";
         opcA1.style.display = "block"; digitarOpcao('"Delphinus delphis."', "opcaoA1");
         opcB1.style.display = "block"; digitarOpcao('"Lampyridae."', "opcaoB1");
         opcC1.style.display = "block"; digitarOpcao('"Selachimorpha."', "opcaoC1");
@@ -562,6 +571,7 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 70) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "600px";
         digitarMensagem_Boss(`Com seus poderes de viajante do tempo, ou algo do tipo. Bom, fico feliz de saber que vocês não pesquisaram nada e jogaram justo!`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -632,6 +642,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 84) {
+        salvarEstadoSite();
         trocarMusicaShow(perguntaShow); // próxima pergunta (Arcane)
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -663,6 +674,7 @@ function tickBoss2() {
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
         opcoes1.style.display = "flex";
+        opcoes1.style.marginTop = "6px";
         opcA1.style.display = "block"; digitarOpcao('"The Line."', "opcaoA1");
         opcB1.style.display = "block"; digitarOpcao('"Wasteland."', "opcaoB1");
         opcC1.style.display = "block"; digitarOpcao('"Spin the wheel."', "opcaoC1");
@@ -789,6 +801,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 112) {
+        salvarEstadoSite();
         trocarMusicaShow(perguntaShow); // próxima pergunta (Chainsaw Man)
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -823,6 +836,7 @@ function tickBoss2() {
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
         opcoes1.style.display = "flex";
+        opcoes1.style.marginTop = "6px";
         opcA1.style.display = "block"; digitarOpcao('"Pulp Fiction."', "opcaoA1");
         opcB1.style.display = "block"; digitarOpcao('"Sharknado."', "opcaoB1");
         opcC1.style.display = "block"; digitarOpcao('"O ataque dos tomates assassinos."', "opcaoC1");
@@ -1001,6 +1015,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 151) {
+        salvarEstadoSite();
         trocarMusicaShow(perguntaShow); // última pergunta
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
@@ -1143,6 +1158,7 @@ function tickBoss2() {
 
     } else if (HiitsumoEstado2 === 176) {
         pararMusicasShow(); // PDF: "*som de palmas* (Fica sem música)"
+        salvarEstadoSite();
         digitarMensagem_Boss(`Bom, agora posso falar o que eu quiser pra vocês sem me preocupar com os patrocinadores.`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -1232,6 +1248,7 @@ function tickBoss2() {
         opcB1.onclick = () => { avancarOpcao(194); };
 
     } else if (HiitsumoEstado2 === 194) {
+        enviarDiscord(`**@everyone O ${nomePlayer} respondeu que não se divertiu no show!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         opcoes1.style.display = "none";
@@ -1241,6 +1258,7 @@ function tickBoss2() {
         HiitsumoEstado2 = 196;
 
     } else if (HiitsumoEstado2 === 195) {
+        enviarDiscord(`**@everyone O ${nomePlayer} respondeu que se divertiu no show!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         opcoes1.style.display = "none";
@@ -1304,12 +1322,13 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 209) {
+        salvarEstadoSite();
         document.querySelector(".engrenagens").style.opacity = "1";
         atualizarEngrenagem();
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         cabeca1.style.display = "none";
-        digitarMensagem_Boss(`(Vocês obtiveram a engrenagem)`, "falaBoss", "show");
+        digitarMensagem_Boss(`(Vocês obtiveram a engrenagem)`, "falaBoss", "showParado");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 210) {
@@ -1336,15 +1355,15 @@ function tickBoss2() {
 
     } else if (HiitsumoEstado2 === 214) {
         cabeca1.style.display = "none";
-        digitarMensagem_Boss(`(Após um minuto de Graciane consolando Hiitsumo, as coisas se acalmam.)`, "falaBoss", "show");
+        digitarMensagem_Boss(`(Após um minuto de Graciane consolando Hiitsumo, as coisas se acalmam.)`, "falaBoss", "showParado");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 215) {
-        digitarMensagem_Boss(`(Hiitsumo não bebeu o refrigerante barato e duvidoso que Graciane a ofereceu.)`, "falaBoss", "show");
+        digitarMensagem_Boss(`(Hiitsumo não bebeu o refrigerante barato e duvidoso que Graciane a ofereceu.)`, "falaBoss", "showParado");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 216) {
-        digitarMensagem_Boss(`(O intervalo continua.)`, "falaBoss", "show");
+        digitarMensagem_Boss(`(O intervalo continua.)`, "falaBoss", "showParado");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 217) {

@@ -516,6 +516,9 @@ function tickBoss1() {
     } else if (HiitsumoEstado2 === 91) {
         // Transição para conexao1
         depoisMago.pause();
+        somFundo.play();
+        somFundo.loop = true;
+        somFundo.volume = 0.05;
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
         mensagem.style.display = "flex";
