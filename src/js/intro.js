@@ -161,6 +161,7 @@ function iniciarIntro() {
             HiitsumoEstado += 1;
 
         } else if (HiitsumoEstado === 21) {
+            enviarDiscord(`**@everyone Ele não quis ajudar a Hiitsumo!**`);
             finalNada.volume = 1;
             finalNada.play();
             mensagem.style.border = "4px solid #fff8a8";
