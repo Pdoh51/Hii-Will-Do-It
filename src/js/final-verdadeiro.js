@@ -1354,8 +1354,8 @@ function tickFinalVerdadeiro() {
     } else if (HiitsumoEstado4 === 251) {
         hiitsumoInicial.style.display = "none";
         cabecaIntro.style.display = "none";
-        // IMAGEM EM TELA CHEIA: duas-maquinas.webp
-        fundoImg.src = "./src/img/duas-maquinas.webp";
+        
+        fundoImg.src = "./src/img/2-maquinas-tempo.gif";
         fundoImg.style.display = "flex";
         digitarMensagemIntro("(Hiitsumo desacelera a corrida até que vocês ficam a frente de duas máquinas do tempo.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
