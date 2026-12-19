@@ -63,7 +63,7 @@ function iniciarIntro() {
             document.getElementById("falaHiitsumoIntro").style.display = "block";
             mensagem.style.display        = "flex";
             cabecaIntro.style.display     = "block";
-            mensagem.style.maxWidth       = "400px";
+            mensagem.style.maxWidth       = "410px";
             const agora = new Date();
             const hora  = agora.getHours();
             digitarMensagemIntro(`Bom, esse deve ser o seu quarto, mas estamos na hora que existe entre às ${hora} e ${hora + 1}.`, "falaHiitsumoIntro", "nerd");
@@ -90,7 +90,7 @@ function iniciarIntro() {
             document.getElementById("falaHiitsumoIntro").style.display = "block";
             mensagem.style.display        = "flex";
             cabecaIntro.style.display     = "block";
-            mensagem.style.maxWidth       = "400px";
+            mensagem.style.maxWidth       = "470px";
             digitarMensagemIntro(`HA! Eu finalmente posso falar que sim!`, "falaHiitsumoIntro", "feliz");
             HiitsumoEstado += 1;
 
@@ -104,7 +104,7 @@ function iniciarIntro() {
             mensagem.style.display        = "flex";
             cabecaIntro.style.display     = "block";
             mensagem.style.maxWidth       = "750px";
-            digitarMensagemIntro(`Pra resumir o que está acontecendo: eutenhoumamáquinadotempoquenãofuncionamuitobemequando eutenteiusarelaváriaspeçascaíramemépocaselugares diferentesentãoeuestoutentandoresgatarelaspra consertaramáquinaevoltarpraminhacasasóqueeladeve tertepuxadoproraiodedistorçãotemporalporacidenteentendeu?`, "falaHiitsumoIntro", "intro");
+            digitarMensagemIntro(`Pra resumir o que está acontecendo: eutenhoumamáquinadotempoquenãofuncionamuitobeme quandoeutenteiusarelaváriaspeçascaíramemépocase lugaresdiferentesentãoeuestoutentandoresgatarelas praconsertaramáquinaevoltarpraminhacasasóqueeladeve tertepuxadoproraiodedistorçãotemporalporacidenteentendeu?`, "falaHiitsumoIntro", "intro");
             HiitsumoEstado += 1;
 
         } else if (HiitsumoEstado === 15) {
@@ -150,13 +150,14 @@ function iniciarIntro() {
             hiitsumoMusica.pause();
             opcoes.style.display      = "none";
             mensagem.style.display    = "flex";
-            mensagem.style.maxWidth   = "500px";
+            mensagem.style.maxWidth   = "480px";
             digitarMensagemIntro(`(Ela acena pra você e volta aos reparos da máquina, você fica entediado, mas antes que pudesse perceber, o vazio foi borrando e…)`, "falaHiitsumoIntro", "parada");
             setTimeout(() => { desaparecerHiitsumo(); }, 5500);
             HiitsumoEstado += 1;
 
         } else if (HiitsumoEstado === 20) {
             hiitsumoInicial.style.display = "none";
+            mensagem.style.maxWidth   = "375px";
             digitarMensagemIntro(`(Você está de pé no seu quarto, como se nada tivesse acontecido)`, "falaHiitsumoIntro");
             HiitsumoEstado += 1;
 
@@ -182,13 +183,14 @@ function iniciarIntro() {
             document.getElementById("falaHiitsumoIntro").style.display = "block";
             mensagem.style.display    = "flex";
             cabecaIntro.style.display = "block";
-            mensagem.style.maxWidth   = "400px";
+            mensagem.style.maxWidth   = "450px";
             digitarMensagemIntro(`Sério?! Você faria isso?! Pois então vamos! São cinco peças que eu perdi e com sua ajuda não deve demorar muito!`, "falaHiitsumoIntro", "animada");
             HiitsumoEstado += 1;
 
         } else if (HiitsumoEstado === 24) {
             cabecaIntro.style.display = "none";
             carregar.style.display    = "flex";
+            mensagem.style.maxWidth   = "450px";
             aparecerMaquina();
             digitarMensagemIntro(`(Ela vai com passos rápidos até a máquina do tempo e você vai atrás dela.)`, "falaHiitsumoIntro", "paradaFeliz");
             HiitsumoEstado += 1;
@@ -200,7 +202,7 @@ function iniciarIntro() {
 
         } else if (HiitsumoEstado === 26) {
             cabecaIntro.style.display = "block";
-            mensagem.style.maxWidth   = "400px";
+            mensagem.style.maxWidth   = "450px";
             digitarMensagemIntro(`Ei, eu quero te agradecer pela sua gentileza, qual o seu nome?`, "falaHiitsumoIntro", "feliz");
             HiitsumoEstado += 1;
 
@@ -258,6 +260,7 @@ function iniciarIntro() {
                 mensagem.style.display        = "flex";
                 hiitsumoInicial.style.display = "none";
                 cabecaIntro.style.display     = "none";
+                mensagem.style.maxWidth   = "350px";
                 digitarMensagemIntro("(Os ruídos da máquina do tempo somem após um instante)", "falaHiitsumoIntro");
                 HiitsumoEstado1 = 1;
                 iniciarBoss1Pre(); // ativa o onclick do HiitsumoEstado1
@@ -281,9 +284,8 @@ function iniciarBoss1Pre() {
             antesMago.volume = 0.05;
             antesMago.play();
             fundoImg.style.display            = "none";
-            hiitsumoInicial.style.display     = "flex";
-            hiitsumoInicial.style.opacity     = "1";
-            hiitsumoInicial.style.visibility  = "visible";
+            mensagem.style.maxWidth = "375px";
+            hiitsumoInicial.style.display     = "none";
             digitarMensagemIntro("(Hiitsumo está bem a sua frente, olhando de um lado pro outro.)", "falaHiitsumoIntro", "paradaFeliz");
             HiitsumoEstado1 += 1; // apagar depois (colocar 1)
 
@@ -294,10 +296,12 @@ function iniciarBoss1Pre() {
 
         } else if (HiitsumoEstado1 === 3) {
             digitarMensagemIntro("(De um dos lados, você vê uma prateleira exibindo vassouras muito bem ornamentadas.)", "falaHiitsumoIntro", "paradaFeliz");
+            mensagem.style.maxWidth = "350px";
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 4) {
             digitarMensagemIntro("(O chão é empoeirado, apesar da quantidade ridícula de vassouras.)", "falaHiitsumoIntro", "paradaFeliz");
+            mensagem.style.maxWidth = "400px";
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 5) {
@@ -316,6 +320,7 @@ function iniciarBoss1Pre() {
             opcoes.style.display          = "none";
             mensagem.style.display        = "flex";
             cabecaIntro.style.display     = "flex";
+            hiitsumoInicial.style.display = "flex";
             digitarMensagemIntro("No meu bolso.", "falaHiitsumoIntro", "feliz");
             HiitsumoEstado1 += 1;
 
@@ -326,6 +331,7 @@ function iniciarBoss1Pre() {
 
         } else if (HiitsumoEstado1 === 9) {
             digitarMensagemIntro("Por questões de conveniência, eu implementei uma versão miniatura da máquina para carregar ela por aí.", "falaHiitsumoIntro", "nerd");
+            mensagem.style.maxWidth = "500px";
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 10) {
@@ -336,23 +342,28 @@ function iniciarBoss1Pre() {
         } else if (HiitsumoEstado1 === 11) {
             cabecaIntro.style.display = "none";
             digitarMensagemIntro("(Hiitsumo olha ao redor outra vez e lhe diz...)", "falaHiitsumoIntro", "paradaFeliz");
+            mensagem.style.maxWidth = "350px";
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 12) {
             cabecaIntro.style.display = "flex";
+            mensagem.style.maxWidth = "450px";
             digitarMensagemIntro("Bem, já sei onde nós estamos, melhor acharmos a peça logo…", "falaHiitsumoIntro", "beicinho");
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 13) {
             digitarMensagemIntro("Bom, ela não deve estar muito longe.", "falaHiitsumoIntro", "feliz");
+            mensagem.style.maxWidth = "500px";
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 14) {
+            mensagem.style.maxWidth = "375px";
             digitarMensagemIntro("E pra esclarecer, estamos na era medieval se você não percebeu.", "falaHiitsumoIntro", "feliz");
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 15) {
             cabecaIntro.style.display = "none";
+            mensagem.style.maxWidth = "350px";
             digitarMensagemIntro("(Vocês andam ao redor da sala, vasculhando as prateleiras em busca de qualquer pista.)", "falaHiitsumoIntro", "paradaFeliz");
             HiitsumoEstado1 += 1;
 
@@ -367,10 +378,12 @@ function iniciarBoss1Pre() {
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 18) {
+            mensagem.style.maxWidth = "300px";
             digitarMensagemIntro("(Ela é um tanto reluzente e o ambiente ao redor parece apontar para ela.)", "falaHiitsumoIntro", "paradaFeliz");
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 19) {
+            mensagem.style.maxWidth = "450px";
             digitarMensagemIntro("(E tem um chapéu de bruxo muito legal)", "falaHiitsumoIntro", "paradaFeliz");
             HiitsumoEstado1 += 1;
 
@@ -401,6 +414,8 @@ function iniciarBoss1Pre() {
 
         } else if (HiitsumoEstado1 === 24) {
             cabecaIntro.style.display = "none";
+            mensagem.style.maxWidth = "375px";
+            hiitsumoInicial.style.display = "none";
             digitarMensagemIntro("(Hiitsumo pega a engrenagem e a entrega nas suas mãos.)", "falaHiitsumoIntro", "paradaFeliz");
             HiitsumoEstado1 += 1;
 
@@ -408,11 +423,13 @@ function iniciarBoss1Pre() {
             opcoes.style.display          = "none";
             mensagem.style.display        = "flex";
             cabecaIntro.style.display     = "none";
-            digitarMensagemIntro("(A engrenagem é um pouco mais leve do que você imaginava.)", "falaHiitsumoIntro", "paradaFeliz");
+            mensagem.style.maxWidth = "375px";
+            digitarMensagemIntro("(A engrenagem é um pouco mais leve do que você imaginava.)", "falaHiitsumoIntro", "paradaFeliz")
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 26) {
             cabecaIntro.style.display = "flex";
+            hiitsumoInicial.style.display = "flex";
             digitarMensagemIntro("Foi bem mais rápido do que eu esperava! Ótimo!", "falaHiitsumoIntro", "mao");
             HiitsumoEstado1 += 1;
 
@@ -422,6 +439,7 @@ function iniciarBoss1Pre() {
 
         } else if (HiitsumoEstado1 === 28) {
             cabecaIntro.style.display = "none";
+            mensagem.style.maxWidth = "450px";
             digitarMensagemIntro("(Hiitsumo parece um pouco inquieta)", "falaHiitsumoIntro", "parada");
             HiitsumoEstado1 += 1;
 
@@ -441,10 +459,12 @@ function iniciarBoss1Pre() {
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 31) {
+            mensagem.style.maxWidth = "500px";
             digitarMensagemIntro("Os caras da era medieval conseguem ser muito chatos, sabe?", "falaHiitsumoIntro", "beicinho");
             HiitsumoEstado1 += 1;
 
         } else if (HiitsumoEstado1 === 32) {
+            mensagem.style.maxWidth = "550px";
             digitarMensagemIntro("Na última vez que eu estive aqui, meio que…", "falaHiitsumoIntro", "intro");
             HiitsumoEstado1 += 1;
 
