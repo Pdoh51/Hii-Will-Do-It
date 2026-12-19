@@ -11,6 +11,7 @@ function tickConexao1() {
         somFundo.loop = true;
         somFundo.volume = 0.05;
         hiitsumoInicial.style.display = "none";
+        cabecaIntro.style.display = "none";
         digitarMensagemIntro("(E nesse instante…)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
