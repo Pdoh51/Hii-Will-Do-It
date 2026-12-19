@@ -84,6 +84,7 @@ function tickConexao3() {
         mensagem1.style.display = "none";
         hiitsumoInicial.style.display = "none";
         cabeca1.style.display = "none";
+        resetarBoss();
         boss.src = "./src/img/Uno.png";
         bossImg.style.display = "flex";
         Hiitsumo.style.display = "none";

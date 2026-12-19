@@ -4,6 +4,7 @@
 
 function tickBoss4() {
     if (HiitsumoEstado2 === 1) {
+        resetarBoss();
         boss.src = "./src/img/Uno.png";
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";

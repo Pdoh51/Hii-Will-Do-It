@@ -431,3 +431,8 @@ function aparecerMaquina() {
     void aparecerMaquina.offsetWidth;
     aparecerMaquina.classList.add("aparecer-maquina");
 }
+
+function resetarBoss() {
+    const b = document.getElementById("boss");
+    b.classList.remove("boss-derrotado"); // tira a animação de derrota do boss anterior
+}

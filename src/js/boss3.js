@@ -795,10 +795,10 @@ function tickBoss3() {
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 136) {
         cabeca1.style.display = "none";
-        digitarMensagem_Boss(`(Vocês rapidamente seguem, procurando a engrenagem no meio da enorme floresta.)`, "falaBoss", "dinossauro");
+        digitarMensagem_Boss(`(Vocês rapidamente seguem, procurando a engrenagem no meio da enorme floresta.)`, "falaBoss", "dinossauroParado");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 137) {
-        digitarMensagem_Boss(`(Hiitsumo, no entanto, não contém sua curiosidade e pergunta para o mais recente aliado de vocês.)`, "falaBoss", "dinossauro");
+        digitarMensagem_Boss(`(Hiitsumo, no entanto, não contém sua curiosidade e pergunta para o mais recente aliado de vocês.)`, "falaBoss", "dinossauroParado");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 138) {
         mensagem1.style.display = "flex";

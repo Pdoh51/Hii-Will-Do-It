@@ -1,4 +1,4 @@
-const SAVE_ATIVO = true;                 // ativa/desativa completamente as funções de save
+const SAVE_ATIVO = false;                 // ativa/desativa completamente as funções de save
 const CLEAR_SAVES_ON_LOAD = false;       // reapaga todos os saves quando a página é carregada
 
 /**

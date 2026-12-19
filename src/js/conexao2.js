@@ -42,6 +42,7 @@ function tickConexao2() {
         hiitsumoInicial.style.display = "flex";
         hiitsumoInicial.style.opacity = "0";
         hiitsumoInicial.style.visibility = "hidden";
+        mensagem.style.maxWidth = "500px";
         digitarMensagemIntro("(A máquina aparece na frente de vocês dois.)", "falaHiitsumoIntro", "paradaFeliz");
         HiitsumoEstado3 += 1;
 
@@ -66,6 +67,7 @@ function tickConexao2() {
         enviarDiscord(`**@everyone O ${nomePlayer} não quis tomar o refri!**`);
         mensagem.style.display = "flex";
         opcoes.style.display = "none";
+        mensagem.style.maxWidth = "500px";
         digitarMensagemIntro("Em algum momento você vai ter que tomar pelo menos um copo. Não consigo tomar tudo sozinha.", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 
@@ -160,6 +162,7 @@ function tickConexao2() {
         mensagem.style.display = "flex";
         opcoes.style.display = "none";
         cabecaIntro.style.display = "none";
+        mensagem.style.maxWidth = "500px";
         digitarMensagemIntro("(Hiitsumo encaixa as engrenagens de volta no lugar, tanto a primeira quanto a segunda.)", "falaHiitsumoIntro", "paradaFeliz");
         HiitsumoEstado3 += 1;
 
@@ -236,6 +239,7 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 38) {
+        mensagem.style.maxWidth = "500px";
         digitarMensagemIntro("(E no exato instante em que você pisa dentro dela…)", "falaHiitsumoIntro", "surpresaParada");
         HiitsumoEstado3 += 1;
 
@@ -345,6 +349,7 @@ function tickConexao2() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 59) {
+        mensagem.style.maxWidth = "600px";
         digitarMensagemIntro(`Nós deveríamos poder viajar no tempo de forma bem suave, vendo exatamente o que está acontecendo e sem dar aqueles "apagões" em que você fecha o olho e quando acorda está em outro lugar.`, "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 

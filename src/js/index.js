@@ -1,4 +1,4 @@
-const TESTE = { ativo: false, fase: 1, estado2: 220, estado3: 0, estado4: 0 };
+const TESTE = { ativo: true, fase: 3, estado2: 0, estado3: 0, estado4: 0 };
 
 // ================================================================================================================
 // VARIÁVEIS GLOBAIS
