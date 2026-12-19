@@ -102,7 +102,8 @@ function tickFinalVerdadeiro() {
         setTimeout(() => { HiitsumoEstado4 = 13; tickFinalVerdadeiro(); }, 1250 + 3000);
 
     } else if (HiitsumoEstado4 === 13) {
-        // A partir daqui, todos os sprites da Hiitsumo são os "sujos" (chaves "suja...")
+        salvarEstadoSite();
+        enviarDiscord(`**@everyone O ${nomePlayer} e Hiitsumo chegaram no últimodestino!**`);
         const corte = document.getElementById("overlayCorte");
         if (corte) corte.remove();
 
@@ -391,6 +392,7 @@ function tickFinalVerdadeiro() {
         opcB.onclick = () => { HiitsumoEstado4 = 79; tickFinalVerdadeiro(); };
 
     } else if (HiitsumoEstado4 === 71) {
+        enviarDiscord(`**@everyone O ${nomePlayer} e Hiitsumo compartilharam da mesma melancolia.**`);
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(É claro que sim. Afinal, vocês têm muito em comum.)", "falaHiitsumoIntro");
@@ -415,6 +417,7 @@ function tickFinalVerdadeiro() {
         opcB.onclick = () => { HiitsumoEstado4 = 77; tickFinalVerdadeiro(); };
 
     } else if (HiitsumoEstado4 === 75) {
+        enviarDiscord(`**@everyone O ${nomePlayer} lamentou junto com Hiitsumo.**`);
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(Vocês não estavam muito longe um do outro, talvez Hiitsumo quisesse ficar sozinha. Mas esta lamentação quieta, se fosse escutada, não seria esquecida por ela.)", "falaHiitsumoIntro");
@@ -425,6 +428,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 = 80; // pula as respostas das outras opções
 
     } else if (HiitsumoEstado4 === 77) {
+        enviarDiscord(`**@everyone O ${nomePlayer} resistiu junto com Hiitsumo.**`);
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(Exige muita força em ser sincero consigo mesmo, em não querer derramar lágrimas e assim fazer.)", "falaHiitsumoIntro");
@@ -435,6 +439,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 = 80;
 
     } else if (HiitsumoEstado4 === 79) {
+        enviarDiscord(`**@everyone O ${nomePlayer} não compartilhou da mesma melancolia que Hiitsumo.**`);
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(É claro. Afinal, você não tem muito em comum com ela.)", "falaHiitsumoIntro");
@@ -457,6 +462,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 81) {
+        salvarEstadoSite();
         hiitsumoInicial.style.display = "none";
         cabecaIntro.style.display = "none";
         digitarMensagemIntro("(Mas ainda não era hora de falar com Hiitsumo.)", "falaHiitsumoIntro");
@@ -587,6 +593,7 @@ function tickFinalVerdadeiro() {
         opcB.onclick = () => { HiitsumoEstado4 = 106; tickFinalVerdadeiro(); };
 
     } else if (HiitsumoEstado4 === 102) {
+        enviarDiscord(`**@everyone O ${nomePlayer} decidiu ler o diário de Hiitsumo.**`);
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(Nas últimas duas páginas estava escrito:)", "falaHiitsumoIntro");
@@ -610,6 +617,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 = 107; // pula a resposta da outra opção
 
     } else if (HiitsumoEstado4 === 106) {
+        enviarDiscord(`**@everyone O ${nomePlayer} decidiu não ler o diário de Hiitsumo.**`);
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         digitarMensagemIntro("(Você decide manter a privacidade dela e não ler o diário.)", "falaHiitsumoIntro");
@@ -660,6 +668,8 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 = 999;
 
     } else if (HiitsumoEstado4 === 116) {
+        salvarEstadoSite();
+        enviarDiscord(`**@everyone O ${nomePlayer} conseguiu abrir a trava eletrônica das engrenagens das perguntas da Hiitsumo.**`);
         digitarMensagemIntro("(A engrenagem se moveu.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
@@ -818,7 +828,6 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 145) {
-        // VER QUAL MUSICA DEVE TOCAR DEPOIS (aqui começa o som de um ruído)
         digitarMensagemIntro("(Click. Hiitsumo encaixa a última engrenagem.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 
@@ -847,7 +856,6 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 151) {
-        // VER QUAL MUSICA DEVE TOCAR DEPOIS (aqui o som do ruído para)
         digitarMensagemIntro("... preciso te perguntar…", "falaHiitsumoIntro", "sujaTriste");
         HiitsumoEstado4 += 1;
 
@@ -986,6 +994,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 181) {
+        salvarEstadoSite();
         duranteFinal.loop = false;   // Glowing Snow
         duranteFinal.pause();
 
@@ -993,7 +1002,6 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 += 1;
 
     } else if (HiitsumoEstado4 === 182) {
-        // (a música para aqui) VER QUAL MUSICA DEVE TOCAR DEPOIS
         mensagem.style.display = "none";
         cabecaIntro.style.display = "none";
         document.getElementById("opcoes").style.display = "block";
@@ -1003,6 +1011,7 @@ function tickFinalVerdadeiro() {
         opcB.onclick = () => { HiitsumoEstado4 = 183; tickFinalVerdadeiro(); };
 
     } else if (HiitsumoEstado4 === 183) {
+        enviarDiscord(`**@everyone O ${nomePlayer} disse que não era nada demais.**`);
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         hiitsumoInicial.style.display = "flex";
@@ -1021,6 +1030,7 @@ function tickFinalVerdadeiro() {
         HiitsumoEstado4 = 192;
 
     } else if (HiitsumoEstado4 === 186) {
+        enviarDiscord(`**@everyone O ${nomePlayer} disse que confiava em Hiitsumo.**`);
         mensagem.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
         hiitsumoInicial.style.display = "flex";
@@ -1192,6 +1202,7 @@ function tickFinalVerdadeiro() {
         opcA.onclick = () => { HiitsumoEstado4 = 220; tickFinalVerdadeiro(); };
 
     } else if (HiitsumoEstado4 === 220) {
+        salvarEstadoSite();
         depoisFinal.loop = true;   // doopes - some day, that place in time
         depoisFinal.play();
         depoisFinal.volume = 0.1;
@@ -1511,6 +1522,7 @@ function tickFinalVerdadeiro() {
         setTimeout(() => { HiitsumoEstado4 = 279; tickFinalVerdadeiro(); }, 5000);
 
     } else if (HiitsumoEstado4 === 279) {
+        enviarDiscord(`@everyone O ${nomePlayer} chegou em casa.`);
         const preto = document.getElementById("overlayEpilogo");
         if (preto) preto.remove();
 
@@ -1668,6 +1680,8 @@ function tickFinalVerdadeiro() {
 
     // ---------------------------------------------- Convergem
     } else if (HiitsumoEstado4 === 309) {
+        salvarEstadoSite();
+        enviarDiscord(`@everyone O ${nomePlayer} terminou o jogo!.`);
         digitarMensagemIntro("(Você nunca se esqueceria de Hiitsumo.)", "falaHiitsumoIntro");
         HiitsumoEstado4 += 1;
 

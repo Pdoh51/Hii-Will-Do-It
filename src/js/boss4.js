@@ -16,6 +16,7 @@ function tickBoss4() {
         opcB1.onclick = () => { avancarOpcao(5); };
 
     } else if (HiitsumoEstado2 === 2) {
+        enviarDiscord(`**@everyone O ${nomePlayer} escolheu humilhar a Hiitsumo no Uno!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         opcoes1.style.display = "none";
@@ -31,6 +32,7 @@ function tickBoss4() {
         digitarMensagem_Boss(`Vamos fazer alguma outra coisa, né. Foi um bom jogo. É um jogo de sorte.`, "falaBoss", "UnoBeicinho");
         HiitsumoEstado2 += 4;
     } else if (HiitsumoEstado2 === 5) {
+        enviarDiscord(`**@everyone O ${nomePlayer} escolheu não humilhar a Hiitsumo no Uno!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         opcoes1.style.display = "none";
@@ -68,6 +70,7 @@ function tickBoss4() {
         opcA1.onclick = () => { avancarOpcao(11); };
         opcB1.onclick = () => { avancarOpcao(15); };
     } else if (HiitsumoEstado2 === 11) {
+        enviarDiscord(`**@everyone O ${nomePlayer} escolheu ver os filmes antigos da Hiitsumo!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         opcoes1.style.display = "none";
@@ -106,6 +109,7 @@ function tickBoss4() {
         HiitsumoEstado3 = 1;
         tickConexao4();
     } else if (HiitsumoEstado2 === 15) {
+        enviarDiscord(`**@everyone O ${nomePlayer} escolheu ver os programas de variedades antigos da Hiitsumo!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         opcoes1.style.display = "none";

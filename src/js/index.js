@@ -222,6 +222,22 @@ document.getElementById("botaoIniciar").addEventListener("click", () => {
         retomarConexao2();
         return;
     }
+    if (salvo && faseAtual === 2 && HiitsumoEstado2 > 0) {
+        retomarBoss3();
+        return;
+    }
+    if (salvo && faseAtual === 3 && HiitsumoEstado2 === 0 && HiitsumoEstado3 > 0) {
+        retomarConexao3();
+        return;
+    }
+    if (salvo && faseAtual === 4 && HiitsumoEstado2 === 0 && HiitsumoEstado3 > 0) {
+        retomarConexao4();
+        return;
+    }
+    if (salvo && faseAtual === 5 && HiitsumoEstado2 === 0 && HiitsumoEstado4 > 0) {
+        retomarFinalVerdadeiro();
+        return;
+    }
 
     setTimeout(() => { blang.play(); }, 2000);
     setTimeout(() => { somFundo.loop = true; somFundo.play(); }, 2500);
