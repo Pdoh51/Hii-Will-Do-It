@@ -225,11 +225,12 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 11) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "550px";
         digitarMensagem_Boss(`Se acalme, jovem! Que tal uma bebida gelada para que esse seu enjôo passe?`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 12) {
-        mensagem2.style.maxWidth = "600px";
+        mensagem2.style.maxWidth = "700px";
         digitarMensagem_Boss(`Chá gelado, água com gás, sucos e refrigerantes, também sua graxa para meus companheiros robôs. Tudo gelado em pouco tempo e com gelo extra na minha porta.`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -254,6 +255,7 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 17) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "475px";
         digitarMensagem_Boss(`Quando você era criança, querida? O programa começou esse ano.`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -327,6 +329,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 31) {
+        mensagem2.style.maxWidth = "475px";
         digitarMensagem_Boss(`Temos uma chave de fenda chiquérrima para presentear seus robôs preferidos.`, "falaBoss", "showPremio2");
         HiitsumoEstado2 += 1;
 
@@ -335,6 +338,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 33) {
+        mensagem2.style.maxWidth = "550px";
         digitarMensagem_Boss(`Uma pelúcia para lhe acompanhar na cozinha.`, "falaBoss", "showPremio4");
         HiitsumoEstado2 += 1;
 
@@ -343,6 +347,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 35) {
+        mensagem2.style.maxWidth = "375px";
         digitarMensagem_Boss(`E esse item não identificado que achamos nos bastidores.`, "falaBoss", "showPremio5");
         HiitsumoEstado2 += 1;
 
@@ -367,6 +372,7 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 39) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "575px";
         digitarMensagem_Boss(`Muito bem! Muito bem! Faremos as perguntas primeiro e depois teremos nosso evento de culinária!`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -377,6 +383,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 41) {
+        mensagem2.style.maxWidth = "400px";
         trocarMusicaShow(perguntaShow); // PDF: começa MÚSICA PERGUNTA (depois das palmas)
         document.querySelector(".Hiitsumo").src = "./src/img/hiitsumo.gif";
         digitarMensagem_Boss(`E para a primeira pergunta vamos ver um pouco de história!`, "falaBoss", "show");
@@ -446,11 +453,13 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 51) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "475px";
         digitarMensagem_Boss(`Seria nada, mas ninguém quer essa chave de fenda aqui, então fiquem com ela!`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 52) {
         cabeca1.style.display = "none";
+        mensagem2.style.maxWidth = "325px";
         digitarMensagem_Boss(`(Vocês obtiveram uma chave de fenda, inevitavelmente.)`, "falaBoss", "showPremio2");
         HiitsumoEstado2 += 6;
 
@@ -460,6 +469,7 @@ function tickBoss2() {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         cabeca1.style.display = "flex";
+        mensagem2.style.maxWidth = "800px";
         esconderOpcoes1();
         digitarMensagem_Boss(`Correta a resposta! Vocês acabaram de ganhar uma…`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
@@ -473,6 +483,7 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 55) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "500px";
         digitarMensagem_Boss(`A air fryer era o primeiro prêmio, mas como essa pergunta é ridícula, vocês vão ganhar uma chave de fenda.`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -495,10 +506,12 @@ function tickBoss2() {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         cabeca1.style.display = "flex";
+        mensagem2.style.maxWidth = "500px";
         digitarMensagem_Boss(`Agora para a pergunta da air fryer! Essa especialmente para os gamers dos mais clássicos!`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 59) {
+        mensagem2.style.maxWidth = "425px";
         digitarMensagem_Boss(`Qual animal melhor se associa a essa personagem?`, "falaBoss", "showPersonagem");
         HiitsumoEstado2 += 1;
 
@@ -558,6 +571,7 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 68) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "650px";
         digitarMensagem_Boss(`Tenha calma, querida Hii! Lampyridae significa vagalume, que é a tradução do nome da personagem.`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -666,6 +680,7 @@ function tickBoss2() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 89) {
+        mensagem2.style.maxWidth = "600px";
         digitarMensagem_Boss(`Em Arcane, qual música Heimmerdinger canta quando está em outra linha temporal?`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
 
@@ -746,6 +761,7 @@ function tickBoss2() {
         trocarMusicaShow(duranteShow); // erro P3
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "475px";
         esconderOpcoes1();
         digitarMensagem_Boss(`AHH! Que pena! A resposta correta era "Spin the wheel"!`, "falaBoss", "show");
         HiitsumoEstado2 += 1;
