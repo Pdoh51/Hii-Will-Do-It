@@ -47,6 +47,7 @@ function tickBoss1() {
         HiitsumoEstado2 += 1;
 
     } else if (HiitsumoEstado2 === 8) {
+        mensagem2.style.maxWidth = "375px";
         digitarMensagem_Boss(`Vocês não conseguem me entender, não é mesmo?`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
 
@@ -68,7 +69,7 @@ function tickBoss1() {
     } else if (HiitsumoEstado2 === 12) {
         mensagem2.style.display = "flex";
         mensagem1.style.display = "none";
-        mensagem2.style.maxWidth = "520px";
+        mensagem2.style.maxWidth = "550px";
         digitarMensagem_Boss(`Bruxas que nem você não tem o direito de falar nada, peste! ※⁂⁜ Jymnym! ⁜⁂※`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
 
@@ -157,7 +158,7 @@ function tickBoss1() {
     } else if (HiitsumoEstado2 === 28) {
         mensagem2.style.display = "flex";
         mensagem1.style.display = "none";
-        mensagem2.style.maxWidth = "350px";
+        mensagem2.style.maxWidth = "375px";
         digitarMensagem_Boss(`Sou um ※⁂⁜ Vlori ⁜⁂※, não um ※⁂⁜ Vloru!! ⁜⁂※`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
 
@@ -227,7 +228,7 @@ function tickBoss1() {
         mensagem2.style.display = "flex";
         mensagem1.style.display = "none";
         cabeca1.style.display = "flex";
-        mensagem2.style.maxWidth = "580px";
+        mensagem2.style.maxWidth = "450px";
         digitarMensagem_Boss(`Eu escutei o plano todo de vocês, ※⁂⁜Jymnym!⁜⁂※ E eu desafio vocês a tentarem!`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
 
@@ -376,6 +377,7 @@ function tickBoss1() {
         document.querySelector(".engrenagens").style.opacity = "0";
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "375px";
         cabeca1.style.display = "flex";
         digitarMensagem_Boss(`Muahahahahahahahaha! Nunca conseguirão!`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
@@ -419,6 +421,8 @@ function tickBoss1() {
         cabeca1.style.display = "flex";
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        mensagem2.style.maxWidth = "350px";
+        cabeça1.style.display = "flex";
         digitarMensagem_Boss(`Você decidiu se revelar agora, bruxa.`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
 
@@ -528,6 +532,8 @@ function tickBoss1() {
         introducao.style.pointerEvents = "auto";
         mensagem.style.pointerEvents = "auto";
         carregar.style.display = "none";
+        cabeça1.style.display = "none";
+        cabeca2.style.display = "none";
         digitarMensagemIntro("(Você pisca.)", "falaHiitsumoIntro");
         HiitsumoEstado3 = 1;
         emConexao1 = true;

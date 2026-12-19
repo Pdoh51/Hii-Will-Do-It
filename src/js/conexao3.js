@@ -41,6 +41,7 @@ function tickConexao3() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 3) {
+        salvarEstadoSite();
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
         cabecaIntro.style.display = "flex";

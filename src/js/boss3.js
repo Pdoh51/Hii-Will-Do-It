@@ -362,6 +362,8 @@ function tickBoss3() {
         digitarMensagem_Boss(`.....`, "falaBoss", "dinossauro");
         HiitsumoEstado2 += 1;
     } else if (HiitsumoEstado2 === 61) {
+        salvarEstadoSite();
+        enviarDiscord(`**@everyone O ${nomePlayer} começou o desafio do dinossauro!**`);
         trocarMusicaDino(duranteDinossauro); // PDF: música de faroeste volta
 
         digitarMensagem_Boss(`SE VOCÊS QUISEREM MINHA AJUDA, VÃO PRECISAR ME VENCER EM UM DUELO!`, "falaBoss", "dinossauro");
@@ -750,12 +752,15 @@ function tickBoss3() {
         digitarMensagem_Boss(`Num me lembro de mais nada…`, "falaBoss", "dinossauro");
         HiitsumoEstado2 = 126;
     } else if (HiitsumoEstado2 === 129) {
+        enviarDiscord(`**@everyone O ${nomePlayer} ainda não descobriu a raça do dinossauro!**`);
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
 
         digitarMensagem_Boss(`Não... ainda não é isso...`, "falaBoss", "dinossauro");
         HiitsumoEstado2 = 96;
     } else if (HiitsumoEstado2 === 130) {
+        salvarEstadoSite();
+        enviarDiscord(`**@everyone O ${nomePlayer} descobriu a raça do dinossauro!**`);
         trocarMusicaDino(depoisDinossauro); // PDF: "É isso! É isso!" -> música resolução
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";

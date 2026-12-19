@@ -29,6 +29,7 @@ function tickConexao4() {
     // ============================================================================================================
 
     if (HiitsumoEstado3 === 1) {
+        salvarEstadoSite();
         hiitsumoInicial.style.display = "flex";
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
@@ -103,6 +104,7 @@ function tickConexao4() {
         opcB.onclick = () => { HiitsumoEstado3 = 17; tickConexao4(); };
 
     } else if (HiitsumoEstado3 === 16) {
+        enviarDiscord(`**@everyone O ${nomePlayer} disse que gostou do episódio de The Great Paradox!**`);
         mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
@@ -110,6 +112,7 @@ function tickConexao4() {
         HiitsumoEstado3 = 20;
 
     } else if (HiitsumoEstado3 === 17) {
+        enviarDiscord(`**@everyone O ${nomePlayer} disse que não prestou atenção no episódio de The Great Paradox!**`);
         mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
@@ -159,6 +162,7 @@ function tickConexao4() {
         HiitsumoEstado3 = 100;
 
     } else if (HiitsumoEstado3 === 50) {
+        salvarEstadoSite();
         hiitsumoInicial.style.display = "flex";
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
@@ -209,6 +213,7 @@ function tickConexao4() {
         opcB.onclick = () => { HiitsumoEstado3 = 68; tickConexao4(); };
 
     } else if (HiitsumoEstado3 === 59) {
+        enviarDiscord(`**@everyone O ${nomePlayer} disse que Hiitsumo não precisa se esforçar tanto!**`);
         mensagem.style.display = "flex";
         cabecaIntro.style.display = "flex";
         document.getElementById("opcoes").style.display = "none";
@@ -251,6 +256,7 @@ function tickConexao4() {
         HiitsumoEstado3 = 68;
 
     } else if (HiitsumoEstado3 === 68) {
+        enviarDiscord(`**@everyone O ${nomePlayer} disse que não vai comentar sobre o esforço de Hiitsumo!**`);
         mensagem.style.display = "flex";
         cabecaIntro.style.display = "none";
         hiitsumoInicial.style.display = "none";
@@ -347,6 +353,7 @@ function tickConexao4() {
         setTimeout(() => { HiitsumoEstado3 = 120; tickConexao4(); }, 3000);
 
     } else if (HiitsumoEstado3 === 120) {
+        salvarEstadoSite();
         cabecaIntro.style.display = "flex";
         hiitsumoInicial.style.display = "flex";
         digitarMensagemIntro("METEROROS??????", "falaHiitsumoIntro", "surpresaClassico");
@@ -382,6 +389,7 @@ function tickConexao4() {
             });
         }, 650);
     } else if (HiitsumoEstado3 === 130) {
+        enviarDiscord(`**@everyone O ${nomePlayer} aceitou seu destino e caiu no planeta!**`);
         pararMusicasEspaco();
 
         hiitsumoInicial.style.display = "flex";
@@ -632,6 +640,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 177) {
+        limparSave();   // final alternativo 2: quem perdeu recomeça do início
         HiitsumoEstado3 = 999;
 
         const overlay = document.createElement("div");
@@ -657,6 +666,8 @@ function tickConexao4() {
 
         document.body.appendChild(overlay);
     } else if (HiitsumoEstado3 === 200) {
+        salvarEstadoSite();
+        enviarDiscord(`**@everyone O ${nomePlayer} conseguiu escapar dos meteroros!**`);
         hiitsumoInicial.style.display = "flex";
         hiitsumoInicial.style.opacity = "1";
         hiitsumoInicial.style.visibility = "visible";
@@ -848,6 +859,7 @@ function tickConexao4() {
         HiitsumoEstado3 += 1;
 
     } else if (HiitsumoEstado3 === 239) {
+        salvarEstadoSite();
         digitarMensagemIntro("(E vocês dois entraram na máquina do tempo, prontos para mais uma viagem.)", "falaHiitsumoIntro");
         HiitsumoEstado3 += 1;
 

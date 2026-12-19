@@ -31,14 +31,13 @@ function tickBoss2Pre() {
             HiitsumoEstado3 += 1;
 
         } else if (HiitsumoEstado3 === 1) {
-            hiitsumoInicial.style.display = "flex";
-            hiitsumoInicial.style.opacity = "1";
-            hiitsumoInicial.style.visibility = "visible";
+            hiitsumoInicial.style.display = "none";
             digitarMensagemIntro("(Hiitsumo olha diretamente para você e diz)", "falaHiitsumoIntro", "paradaFeliz");
             HiitsumoEstado3 += 1;
 
         } else if (HiitsumoEstado3 === 2) {
             cabecaIntro.style.display = "flex";
+            hiitsumoInicial.style.display = "flex";
             digitarMensagemIntro("Eu perdi o chapéu.", "falaHiitsumoIntro", "beicinho");
             HiitsumoEstado3 += 1;
 
@@ -722,7 +721,7 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 98) {
         digitarMensagem_Boss(`Vamos lá…`, "falaBoss", "show");
         setTimeout(() => { musicaLol.play(); }, 1000);
-        HiitsumoEstado2 += 1;
+        setTimeout(() => { HiitsumoEstado2 += 1; }, 41000);
 
     } else if (HiitsumoEstado2 === 99) {
         mensagem1.style.display = "flex";
@@ -1397,6 +1396,8 @@ function tickBoss2() {
     } else if (HiitsumoEstado2 === 222) {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
+        cabeca1.style.display = "flex";
+
         digitarMensagem_Boss(`Piscadela.`, "falaBoss", "showPisca");
         HiitsumoEstado2 += 1;
 
@@ -1404,6 +1405,7 @@ function tickBoss2() {
         trocarMusicaShow(posResolucaoShow);
 
         // monta a tela e digita — a troca de fase só acontece no próximo clique (224)
+        cabeca1.style.display = "none";
         cabeca1.style.display = "none";
         mensagem1.style.display = "none";
         mensagem2.style.display = "none";
