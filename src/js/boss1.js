@@ -422,7 +422,6 @@ function tickBoss1() {
         mensagem1.style.display = "none";
         mensagem2.style.display = "flex";
         mensagem2.style.maxWidth = "350px";
-        cabeça1.style.display = "flex";
         digitarMensagem_Boss(`Você decidiu se revelar agora, bruxa.`, "falaBoss", "mago");
         HiitsumoEstado2 += 1;
 
@@ -532,8 +531,7 @@ function tickBoss1() {
         introducao.style.pointerEvents = "auto";
         mensagem.style.pointerEvents = "auto";
         carregar.style.display = "none";
-        cabeça1.style.display = "none";
-        cabeca2.style.display = "none";
+        cabeca1.style.display = "none";
         digitarMensagemIntro("(Você pisca.)", "falaHiitsumoIntro");
         HiitsumoEstado3 = 1;
         emConexao1 = true;
